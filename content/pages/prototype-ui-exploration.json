@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "project": "prototype-ui-exploration",
+  "name": "Visual exploration",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "ui-exploration",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/illustrationvsicon.jpg",
+        "source": "../media/playground/illustrationvsicon.jpg"
+      },
+      "label": {
+        "value": "Explorare vizuală",
+        "source": "Explorare vizuală"
+      },
+      "alt": {
+        "value": "Side by side screens comparing illustrations vs icons.",
+        "source": "Side by side screens comparing illustrations vs icons."
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/illustrationvsicon.jpg",
+        "source": "../../media/playground/illustrationvsicon.jpg"
+      },
+      "label": {
+        "value": "Visual exploration",
+        "source": "Visual exploration"
+      },
+      "alt": {
+        "value": "Side by side screens comparing illustrations vs icons.",
+        "source": "Side by side screens comparing illustrations vs icons."
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-ui-exploration.ro.html",
+    "en": "pages/prototype-ui-exploration.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Explorare vizuală",
+      "description": "Aici este muncă reală pentru client. Arătam diferența dintre folosirea iconurilor și a animațiilor pentru a transmite sens, dar clientul nu avea bugetul necesar pentru direcția asta.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Visual exploration",
+      "description": "This is actual client work. I was showing the difference between using icons and animations to convey meaning. But the client didn't have the budget necessary for it.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-ui-exploration",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Explorare vizuală",
+            "en": "Visual exploration"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Aici este muncă reală pentru client. Arătam diferența dintre folosirea iconurilor și a animațiilor pentru a transmite sens, dar clientul nu avea bugetul necesar pentru direcția asta.",
+            "en": "This is actual client work. I was showing the difference between using icons and animations to convey meaning. But the client didn't have the budget necessary for it."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Explorare vizuală",
+            "en": "Visual exploration"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/playground/illustrationvsicon.jpg",
+            "en": "/media/playground/illustrationvsicon.jpg"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Side by side screens comparing illustrations vs icons.",
+            "en": "Side by side screens comparing illustrations vs icons."
+          }
+        }
+      ]
+    }
+  ]
+}

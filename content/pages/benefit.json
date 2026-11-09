@@ -1,0 +1,733 @@
+{
+  "schema_version": 2,
+  "project": "benefit",
+  "name": "Edenred / Benefit",
+  "kind": "case-study",
+  "outputs": {
+    "ro": "work/benefit/index.html",
+    "en": "en/work/benefit/index.html"
+  },
+  "shells": {
+    "ro": "pages/benefit.ro.html",
+    "en": "pages/benefit.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/benefit.body.ro.html",
+    "en": "pages/benefit.body.en.html"
+  },
+  "original_structure": [
+    {
+      "id": "hero",
+      "template": "import-benefit-hero"
+    },
+    {
+      "id": "section-1",
+      "template": "import-benefit-section-1"
+    },
+    {
+      "id": "section-2",
+      "template": "import-benefit-section-2"
+    },
+    {
+      "id": "section-3",
+      "template": "import-benefit-section-3"
+    },
+    {
+      "id": "section-4",
+      "template": "import-benefit-section-4"
+    },
+    {
+      "id": "section-5",
+      "template": "import-benefit-section-5"
+    },
+    {
+      "id": "section-6",
+      "template": "import-benefit-section-6"
+    },
+    {
+      "id": "section-7",
+      "template": "import-benefit-section-7"
+    },
+    {
+      "id": "section-8",
+      "template": "import-benefit-section-8"
+    },
+    {
+      "id": "section-9",
+      "template": "import-benefit-section-9"
+    },
+    {
+      "id": "section-10",
+      "template": "import-benefit-section-10"
+    },
+    {
+      "id": "section-11",
+      "template": "import-benefit-section-11"
+    },
+    {
+      "id": "section-12",
+      "template": "import-benefit-section-12"
+    },
+    {
+      "id": "section-13",
+      "template": "import-benefit-section-13"
+    }
+  ],
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Benefit",
+      "description": "Studiu de caz: Benefit Systems, o platforma de beneficii pentru angajati.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Benefit",
+      "description": "Case study: Benefit Systems, an employee benefits platform.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Project overview",
+      "layout": "project-hero",
+      "fields": [
+        {
+          "id": "hero.text-1",
+          "label": "Project title",
+          "kind": "text",
+          "values": {
+            "ro": "Benefit",
+            "en": "Benefit"
+          }
+        },
+        {
+          "id": "hero.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "Tip",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "hero.text-3",
+          "label": "Text 3",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, end-to-end",
+            "en": "Product design, end to end"
+          }
+        },
+        {
+          "id": "hero.text-4",
+          "label": "Text 4",
+          "kind": "text",
+          "values": {
+            "ro": "Client",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "hero.text-5",
+          "label": "Text 5",
+          "kind": "text",
+          "values": {
+            "ro": "EdenRed",
+            "en": "EdenRed"
+          }
+        },
+        {
+          "id": "hero.text-6",
+          "label": "Text 6",
+          "kind": "text",
+          "values": {
+            "ro": "Stadiu",
+            "en": "Stage"
+          }
+        },
+        {
+          "id": "hero.text-7",
+          "label": "Text 7",
+          "kind": "text",
+          "values": {
+            "ro": "Internațional",
+            "en": "International"
+          }
+        },
+        {
+          "id": "hero.text-8",
+          "label": "Text 8",
+          "kind": "text",
+          "values": {
+            "ro": "Servicii",
+            "en": "Services"
+          }
+        },
+        {
+          "id": "hero.text-9",
+          "label": "Text 9",
+          "kind": "text",
+          "values": {
+            "ro": "Discovery, design de produs, UX design, UI design",
+            "en": "Discovery, Product, UX Design, UI Design"
+          }
+        },
+        {
+          "id": "hero.text-10",
+          "label": "Text 10",
+          "kind": "text",
+          "values": {
+            "ro": "An",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "hero.text-11",
+          "label": "Text 11",
+          "kind": "text",
+          "values": {
+            "ro": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "hero.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/hero.webm",
+            "en": "/media/work/benefit/hero.webm"
+          }
+        }
+      ],
+      "template": "import-benefit-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Introduction",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-1.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Introducere",
+            "en": "Introduction"
+          }
+        },
+        {
+          "id": "section-1.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Benefit de la Edenred este o platformă integrată de beneficii pentru angajați. Peste 33.000 de companii o folosesc pentru a oferi celor peste 1,5 milioane de angajați acces la beneficii flexibile, de la masă, sănătate și pensie, până la electronice și pachete de vacanță.",
+            "en": "EdenRed`s Benefit, is a all in one employee benefits platform. With over 33K companies in need of flexible benefits to grant their over 1.5M employees, access to a wide range of benefits to choose from. Ranging from food, health and pension to electronics and vacation packages."
+          }
+        }
+      ],
+      "template": "import-benefit-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Int compare",
+      "layout": "cs-int-compare",
+      "fields": [
+        {
+          "id": "section-2.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "ÎNAINTE",
+            "en": "BEFORE"
+          }
+        },
+        {
+          "id": "section-2.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/compare-before.webp",
+            "en": "/media/work/benefit/compare-before.webp"
+          }
+        },
+        {
+          "id": "section-2.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-2.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "DUPĂ",
+            "en": "AFTER"
+          }
+        },
+        {
+          "id": "section-2.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/compare-after.webp",
+            "en": "/media/work/benefit/compare-after.webp"
+          }
+        },
+        {
+          "id": "section-2.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-benefit-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Simplifying regulatory complexity.",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-3.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Simplificarea complexității legislative.",
+            "en": "Simplifying regulatory complexity."
+          }
+        },
+        {
+          "id": "section-3.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Cadrul legislativ din România pentru beneficiile angajaților este strict și complex, cu reguli și niveluri de taxare diferite în funcție de tipul beneficiului.",
+            "en": "The legislative framework in Romania regarding employee benefits is strict and complex. With different rules and taxation levels based on the type of benefit."
+          }
+        }
+      ],
+      "template": "import-benefit-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Fig 1 full right",
+      "layout": "cs-fig-1-full-right",
+      "fields": [
+        {
+          "id": "section-4.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/app.webp",
+            "en": "/media/work/benefit/app.webp"
+          }
+        },
+        {
+          "id": "section-4.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-4.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Cu peste 33.000 de companii care oferă beneficii flexibile pentru mai mult de 1,5 milioane de angajați, Edenred Benefit avea nevoie de o soluție integrată.",
+            "en": "With over 33K companies in need of flexible benefits to grant their over 1.5M employees, Edenred Benefit needed an all-in-one solution."
+          }
+        }
+      ],
+      "template": "import-benefit-section-4"
+    },
+    {
+      "id": "section-5",
+      "label": "Solving one of the biggest pain points.",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-5.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Rezolvarea unuia dintre cele mai mari puncte de fricțiune.",
+            "en": "Solving one of the biggest pain points."
+          }
+        },
+        {
+          "id": "section-5.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Activarea cardurilor era un blocaj major. În sistemul vechi, adăugarea și activarea erau două procese separate. Soluția mea a fost să unific experiența într-un singur flux, fără fricțiune.",
+            "en": "Getting people to activate their cards. In the old system, adding and activation were two separate processes . My solution was to unify this experience into a seamless flow."
+          }
+        }
+      ],
+      "template": "import-benefit-section-5"
+    },
+    {
+      "id": "section-6",
+      "label": "Fig 1 asym left",
+      "layout": "cs-fig-1-asym-left",
+      "fields": [
+        {
+          "id": "section-6.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am proiectat și prototipat un flux robust și intuitiv de activare a cardului. ProtoPie mi-a permis o experiență aproape identică produsului final, inclusiv indicatori de încărcare animați în Lottie și validări pentru câmpurile de date.",
+            "en": "I designed and prototiped a solid and user friendly card activation process, Protopie allowed for a nearly indistinguishable experience and enabled me to add animated Lottie loaders and validate data input fields."
+          }
+        },
+        {
+          "id": "section-6.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/add-card-flow.webm",
+            "en": "/media/work/benefit/add-card-flow.webm"
+          }
+        }
+      ],
+      "template": "import-benefit-section-6"
+    },
+    {
+      "id": "section-7",
+      "label": "Playful visual language",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-7.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Limbaj vizual jucăuș",
+            "en": "Playful visual language"
+          }
+        },
+        {
+          "id": "section-7.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Cum majoritatea utilizatorilor foloseau platforma pe desktop, am ales un limbaj vizual jucăuș, dar curat.",
+            "en": "With most of the user base using the platform on desktop I headed towards a playful and clean design language."
+          }
+        }
+      ],
+      "template": "import-benefit-section-7"
+    },
+    {
+      "id": "section-8",
+      "label": "Fig 1x2 asym left",
+      "layout": "cs-fig-1x2-asym-left",
+      "fields": [
+        {
+          "id": "section-8.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/transactions-history.webm",
+            "en": "/media/work/benefit/transactions-history.webm"
+          }
+        },
+        {
+          "id": "section-8.video-2-src",
+          "label": "Video 2",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/categories.webm",
+            "en": "/media/work/benefit/categories.webm"
+          }
+        },
+        {
+          "id": "section-8.video-3-src",
+          "label": "Video 3",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/chart.webm",
+            "en": "/media/work/benefit/chart.webm"
+          }
+        },
+        {
+          "id": "section-8.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Pentru că majoritatea utilizatorilor erau deja pe web, prioritatea a fost să modernizăm mai întâi platforma web, apoi să introducem aplicația.",
+            "en": "With most of the user already using the web platform, the priority was to refresh this first and later introduce the app."
+          }
+        },
+        {
+          "id": "section-8.text-2",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am mers pe un design curat, cu ilustrații care explică rapid categoriile de beneficii.",
+            "en": "I opted for a clean design with illustrations to showcase the various benefits categories."
+          }
+        }
+      ],
+      "template": "import-benefit-section-8"
+    },
+    {
+      "id": "section-9",
+      "label": "Int drag",
+      "layout": "cs-int-drag",
+      "fields": [
+        {
+          "id": "section-9.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "Trage",
+            "en": "Drag"
+          }
+        },
+        {
+          "id": "section-9.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/drag1.webp",
+            "en": "/media/work/benefit/drag1.webp"
+          }
+        },
+        {
+          "id": "section-9.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-9.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/drag2.webp",
+            "en": "/media/work/benefit/drag2.webp"
+          }
+        },
+        {
+          "id": "section-9.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-9.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/drag3.webp",
+            "en": "/media/work/benefit/drag3.webp"
+          }
+        },
+        {
+          "id": "section-9.image-3-alt",
+          "label": "Image 3 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-9.image-4-src",
+          "label": "Image 4",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/drag4.webp",
+            "en": "/media/work/benefit/drag4.webp"
+          }
+        },
+        {
+          "id": "section-9.image-4-alt",
+          "label": "Image 4 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-benefit-section-9"
+    },
+    {
+      "id": "section-10",
+      "label": "User friendly functionality",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-10.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Funcționalități intuitive",
+            "en": "User friendly functionality"
+          }
+        },
+        {
+          "id": "section-10.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Experiența bună vine din detalii. Am asigurat acces rapid la funcționalitățile cele mai folosite.",
+            "en": "Delight comes from the little things. I made sure to provide quick access to some of the most used functionality."
+          }
+        }
+      ],
+      "template": "import-benefit-section-10"
+    },
+    {
+      "id": "section-11",
+      "label": "Fig 1x1 left",
+      "layout": "cs-fig-1x1-left",
+      "fields": [
+        {
+          "id": "section-11.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/alimentare.webm",
+            "en": "/media/work/benefit/alimentare.webm"
+          }
+        },
+        {
+          "id": "section-11.video-2-src",
+          "label": "Video 2",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/favorite.webm",
+            "en": "/media/work/benefit/favorite.webm"
+          }
+        },
+        {
+          "id": "section-11.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Detaliile bine gândite, care par naturale pentru utilizator, creează acel sentiment de produs „ușor de folosit” pe care îl caută toți clienții. Rentabilitatea investiției se vede în timpul mai mic necesar pentru a înțelege ce face fiecare secțiune și fiecare buton.",
+            "en": "Thought out details that come natural to the user create the delightfulness that all clients seek. The ROI translates into the time it takes the user to identify what a section is and what a button does."
+          }
+        },
+        {
+          "id": "section-11.text-2",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am obținut asta prin decizii UX punctuale, microcopy clar și utilizarea inteligentă a ilustrațiilor.",
+            "en": "I achieved this with with a mix of UX spice here and there, properly written copy and smart illustration usage."
+          }
+        }
+      ],
+      "template": "import-benefit-section-11"
+    },
+    {
+      "id": "section-12",
+      "label": "Fig 1 full right",
+      "layout": "cs-fig-1-full-right",
+      "fields": [
+        {
+          "id": "section-12.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/laptop.webp",
+            "en": "/media/work/benefit/laptop.webp"
+          }
+        },
+        {
+          "id": "section-12.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-12.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Panoul Benefit oferă o vedere completă asupra bugetului, gestionării cardurilor și cheltuielilor.",
+            "en": "Benefit`s user dashboard enabled users to have a comprehensive view on their budget, card management and expenses."
+          }
+        }
+      ],
+      "template": "import-benefit-section-12"
+    },
+    {
+      "id": "section-13",
+      "label": "Testimonial",
+      "layout": "cs-testimonial",
+      "fields": [
+        {
+          "id": "section-13.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "Adrian a înțeles foarte repede afacerea și nevoile noastre, ajutându-ne să găsim răspunsuri la cele mai dificile întrebări.",
+            "en": "We found Adrian understood our business and our needs very quickly, helping us identify answers to the most challenging questions."
+          }
+        },
+        {
+          "id": "section-13.text-2",
+          "label": "Name",
+          "kind": "text",
+          "values": {
+            "ro": "Stefan Toderita",
+            "en": "Stefan Toderita"
+          }
+        },
+        {
+          "id": "section-13.text-3",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Director Strategie și Dezvoltare, Edenred",
+            "en": "Strategy and Development Director, Edenred"
+          }
+        },
+        {
+          "id": "section-13.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/benefit/testimonial.webp",
+            "en": "/media/work/benefit/testimonial.webp"
+          }
+        },
+        {
+          "id": "section-13.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-benefit-section-13"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-app-flow",
+  "name": "Logo animation",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "app-flow",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/5.webm",
+        "source": "../media/playground/5.webm"
+      },
+      "label": {
+        "value": "Animație de logo",
+        "source": "Animație de logo"
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/5.webm",
+        "source": "../../media/playground/5.webm"
+      },
+      "label": {
+        "value": "Logo animation",
+        "source": "Logo animation"
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-app-flow.ro.html",
+    "en": "pages/prototype-app-flow.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Animație de logo",
+      "description": "O explorare rapidă cu animații de logo.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Logo animation",
+      "description": "Played around with logo animations",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-app-flow",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Animație de logo",
+            "en": "Logo animation"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "O explorare rapidă cu animații de logo.",
+            "en": "Played around with logo animations"
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Animație de logo",
+            "en": "Logo animation"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/5.webm",
+            "en": "/media/playground/5.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

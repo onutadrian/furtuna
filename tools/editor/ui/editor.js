@@ -2,6 +2,10 @@
 
 const ui = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), element => [element.id, element]));
 const state = { document: null, saved: null, revision: null, token: null, language: 'ro', section: 'hero', busy: false, width: 1440, media: [], pick: null, previewVersion: 0, editVersion: 0, catalog: {}, past: [], future: [], dragging: null, insertTarget: null, previewReady: false, inlineActive: false, flushCounter: 0, pendingFlush: new Map() };
+state.project = new URLSearchParams(location.search).get('page') || 'agricover';
+if (state.project === 'capabilities') state.project = 'agricover';
+state.pages = [];
+function composable() { return !state.document.kind || state.document.kind === 'case-study'; }
 
 function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -43,15 +47,20 @@ function notice(message = '', error = false) {
 
 function updateStatus() {
     const changed = dirty();
-    ui.save.disabled = state.busy || !changed;
-    ui.discard.disabled = state.busy || !changed;
-    ui['save-status'].textContent = state.busy ? 'Saving locally...' : changed ? 'Unsaved changes' : 'Saved on your Mac';
+    ui.save.disabled = state.loading || state.busy || !changed;
+    ui.discard.disabled = state.loading || state.busy || !changed;
+    const pickerDisabled = state.loading || state.busy || !state.pages.length;
+    ui['page-select'].setAttribute('aria-disabled', String(Boolean(pickerDisabled)));
+    if (pickerDisabled) ui['page-picker'].open = false;
+    ui['new-case'].disabled = state.loading || state.busy;
+    for (const id of ['language-ro', 'language-en', 'desktop', 'mobile', 'add-section']) ui[id].disabled = Boolean(state.loading);
+    ui['save-status'].textContent = state.loading ? 'Loading content...' : state.busy ? 'Saving locally...' : changed ? 'Unsaved changes' : 'Saved on your Mac';
     ui['save-status'].classList.toggle('is-dirty', Boolean(changed));
     const stale = state.editVersion !== state.previewVersion;
     ui['preview-state'].textContent = stale ? 'Preview needs refreshing' : 'Draft preview / not published';
     ui['preview-state'].classList.toggle('is-stale', stale);
-    ui.undo.disabled = !state.past.length;
-    ui.redo.disabled = !state.future.length;
+    ui.undo.disabled = state.loading || !state.past.length;
+    ui.redo.disabled = state.loading || !state.future.length;
 }
 
 async function request(path, payload) {
@@ -71,7 +80,7 @@ function outline() {
     ui['section-count'].textContent = String(state.document.sections.length).padStart(2, '0');
     state.document.sections.forEach((section, index) => {
         const row = element('div', 'section-row');
-        if (index > 0) {
+        if (index > 0 && composable()) {
             const handle = element('button', 'section-drag', '::');
             handle.draggable = true;
             handle.setAttribute('aria-label', 'Drag ' + section.label);
@@ -102,11 +111,13 @@ function outline() {
         row.append(button);
         ui.sections.append(row);
     });
-    const search = element('button', 'section-link is-search');
-    search.dataset.section = 'seo';
-    search.append(element('span', '', 'S'), element('span', '', 'Search & sharing'));
-    search.addEventListener('click', () => chooseSection('seo'));
-    ui.sections.append(search);
+    if (!state.document.virtual) {
+        const search = element('button', 'section-link is-search');
+        search.dataset.section = 'seo';
+        search.append(element('span', '', 'S'), element('span', '', 'Search & sharing'));
+        search.addEventListener('click', () => chooseSection('seo'));
+        ui.sections.append(search);
+    }
 }
 
 function focusPreview(scroll = true) {
@@ -131,6 +142,7 @@ function uniqueId() { return 'section-' + crypto.randomUUID(); }
 
 async function moveSection(id, direction) {
     if (!await flushInlineEdit()) return;
+    if (!composable()) return;
     const index = state.document.sections.findIndex(section => section.id === id);
     const target = index + direction;
     if (index < 1 || target < 1 || target >= state.document.sections.length) return;
@@ -143,6 +155,7 @@ async function moveSection(id, direction) {
 
 async function dropSection(id, targetId, placement) {
     if (!await flushInlineEdit()) return;
+    if (!composable()) return;
     if (id === targetId || id === 'hero' || targetId === 'hero' || !['before', 'after'].includes(placement)) return;
     const index = state.document.sections.findIndex(section => section.id === id);
     if (index < 1 || !state.document.sections.some(section => section.id === targetId)) return;
@@ -164,6 +177,7 @@ function makeSection(template, id = uniqueId()) {
 
 async function duplicateSection(id) {
     if (!await flushInlineEdit()) return;
+    if (!composable()) return;
     const index = state.document.sections.findIndex(section => section.id === id);
     if (index < 1 || state.document.sections.length >= 80) return;
     remember();
@@ -177,6 +191,7 @@ async function duplicateSection(id) {
 
 async function removeSection(id) {
     if (!await flushInlineEdit()) return;
+    if (!composable()) return;
     const index = state.document.sections.findIndex(section => section.id === id);
     if (index < 1 || !confirm('Remove this section from both languages? You can undo this change.')) return;
     remember();
@@ -187,6 +202,7 @@ async function removeSection(id) {
 
 async function changeLayout(id, template) {
     if (!await flushInlineEdit()) return;
+    if (!composable()) return;
     const index = state.document.sections.findIndex(section => section.id === id);
     const old = state.document.sections[index];
     if (index < 1 || !state.catalog[template] || state.catalog[template].hidden || old.template === template) return;
@@ -208,6 +224,7 @@ async function changeLayout(id, template) {
 
 async function openSectionLibrary(target = state.section, placement = 'after') {
     if (!await flushInlineEdit()) return;
+    if (!composable()) return;
     if (!state.document || state.document.sections.length >= 80) { notice('This pilot supports up to 80 sections.', true); return; }
     state.insertTarget = target === 'seo' ? state.document.sections.at(-1).id : target;
     ui['insert-placement'].value = placement;
@@ -246,6 +263,7 @@ function renderCompositionControls() {
     panel.replaceChildren();
     panel.hidden = state.section === 'seo';
     if (panel.hidden) return;
+    if (!composable()) { panel.append(element('p', 'field-help', 'This page keeps its existing layout. Edit its copy, media, and links below; double-click text in the preview to edit it directly.')); return; }
     const index = state.document.sections.findIndex(section => section.id === state.section);
     const section = state.document.sections[index];
     const locked = index === 0;
@@ -308,13 +326,13 @@ function addField(field, getter, setter) {
     wrapper.append(heading);
     const value = getter(state.language);
     const isMedia = ['image', 'video'].includes(field.kind);
-    const multiline = field.kind === 'text' && (value.length > 90 || ['Heading', 'Description', 'Search description'].includes(field.label));
+    const multiline = field.kind === 'text' && (value.length > 90 || value.includes('\n') || ['Heading', 'Description', 'Search description'].includes(field.label));
     const input = element(multiline ? 'textarea' : 'input');
     input.id = id;
     if (!multiline) input.type = 'text';
     input.lang = state.language;
     input.value = value;
-    input.spellcheck = !isMedia;
+    input.spellcheck = !isMedia && field.kind !== 'link';
     input.maxLength = field.limit || 20000;
     if (multiline) input.rows = Math.max(3, Math.min(9, Math.ceil(value.length / 42)));
     const updateCounter = () => { counter.textContent = isMedia ? '' : input.value.length + ' characters'; };
@@ -378,8 +396,8 @@ function renderFields() {
         'cs-fig-1x1-left': 'Two side-by-side media items.', 'cs-fig-1x1-asym-left': 'An asymmetric pair with a left-hand caption.',
         'cs-fig-1x2-asym-right': 'One large visual and two smaller supporting visuals.', 'cs-int-drag': 'Two visuals in the existing draggable gallery.'
     };
-    ui['section-layout'].textContent = layouts[section.layout.split(' ')[0]] || 'Existing case-study section.';
-    section.fields.forEach(field => addField(field, language => field.values[language], (language, value) => { field.values[language] = value; }));
+    ui['section-layout'].textContent = layouts[section.layout.split(' ')[0]] || (composable() ? 'Existing case-study section.' : 'Existing page layout.');
+    section.fields.filter(field => !field.languages || field.languages.includes(state.language)).forEach(field => addField(field, language => field.values[language], (language, value) => { field.values[language] = value; }));
 }
 
 function scalePreview() {
@@ -402,7 +420,7 @@ async function refreshPreview() {
     ui['preview-loading'].hidden = false;
     state.previewReady = false;
     try {
-        const result = await request('preview', { revision: state.revision, edits: edits(), language: state.language });
+        const result = await request('preview', { project: state.project, revision: state.revision, edits: edits(), language: state.language });
         if (requestId !== previewRequest) return;
         state.previewVersion = editVersion;
         ui.preview.src = result.url;
@@ -415,6 +433,7 @@ async function refreshPreview() {
 }
 
 async function save() {
+    if (state.loading) return;
     if (!await flushInlineEdit()) return;
     if (state.busy || !dirty()) return;
     state.busy = true;
@@ -423,7 +442,7 @@ async function save() {
     const submitted = structuredClone(state.document);
     try {
         const values = edits(submitted);
-        const result = await request('save', { revision: state.revision, edits: values });
+        const result = await request('save', { project: state.project, revision: state.revision, edits: values });
         state.revision = result.revision;
         state.saved = structuredClone(result.document);
         notice('Saved on your Mac. Both language pages are updated. Nothing has been committed or published.');
@@ -438,7 +457,7 @@ async function openLibrary(kind, pick) {
     ui['library-title'].textContent = kind === 'video' ? 'Choose a video' : 'Choose an image';
     ui['media-results'].replaceChildren();
     ui['library-status'].textContent = 'Reading your media folder...';
-    ui['media-search'].value = 'agricover';
+    ui['media-search'].value = state.document.kind === 'playground-item' ? 'playground' : composable() && !state.document.new_case ? state.project : '';
     ui['media-library'].showModal();
     ui['media-search'].focus();
     try {
@@ -503,8 +522,9 @@ ui['media-search'].addEventListener('input', renderMedia);
 window.addEventListener('beforeunload', event => { if (dirty()) { event.preventDefault(); event.returnValue = ''; } });
 window.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') { event.preventDefault(); save(); } });
 window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.source !== ui.preview.contentWindow || !state.document) return;
+    if (event.origin !== location.origin || event.source !== ui.preview.contentWindow || !state.document || state.loading) return;
     const message = event.data;
+    if (message?.type === 'furtuna-open-page' && state.pages.some(page => page.id === message.project)) { switchPage(message.project); return; }
     if (message?.type === 'furtuna-preview-ready') { state.previewReady = true; focusPreview(); return; }
     if (message?.type === 'furtuna-editor-flushed') {
         const resolve = state.pendingFlush.get(message.request);
@@ -542,17 +562,107 @@ window.addEventListener('message', event => {
 });
 new ResizeObserver(scalePreview).observe(ui['preview-viewport']);
 
+function renderPagePicker() {
+    ui['page-options'].replaceChildren();
+    const groups = [['case-study', 'Case studies'], ['page', 'Main pages'], ['playground-item', 'Prototypes']];
+    for (const [kind, label] of groups) {
+        const pages = state.pages.filter(page => kind === 'page' ? !['case-study', 'playground-item'].includes(page.kind) : page.kind === kind);
+        if (!pages.length) continue;
+        const group = element('section', 'page-group');
+        group.append(element('h3', 'eyebrow', label));
+        for (const page of pages) {
+            const choice = element('button', 'page-choice', page.name + (page.draft ? ' / draft' : ''));
+            choice.type = 'button';
+            if (page.id === state.project) choice.setAttribute('aria-current', 'true');
+            choice.addEventListener('click', () => { closePagePicker(true); switchPage(page.id); });
+            group.append(choice);
+        }
+        ui['page-options'].append(group);
+    }
+}
+
 async function load() {
+    state.loading = true;
+    previewRequest += 1;
+    state.previewReady = false;
+    ui['form-scroll'].inert = true;
+    ui.sections.inert = true;
+    ui.preview.src = 'about:blank';
+    updateStatus();
     try {
-        const result = await request('project');
+        const result = await request('project?project=' + encodeURIComponent(state.project));
         state.document = result.document;
         state.catalog = result.catalog;
         state.saved = structuredClone(result.document);
         state.revision = result.revision;
         state.token = result.token;
+        state.past = []; state.future = []; state.inlineActive = false;
+        state.editVersion = 0; state.previewVersion = 0; state.previewReady = false;
+        ui['page-name'].textContent = result.document.name;
+        const kind = composable() ? 'Case study' : result.document.kind === 'playground-item' ? 'Prototype' : 'Main page';
+        ui['page-kind'].textContent = kind + (result.pages.find(page => page.id === state.project)?.draft ? ' / draft' : '');
+        ui.preview.title = result.document.name + ' draft preview';
+        ui['add-section'].hidden = !composable();
+        state.pages = result.pages;
+        renderPagePicker();
+        history.replaceState(null, '', '/__editor/?page=' + encodeURIComponent(state.project));
+        document.title = 'FURTUNA / ' + result.document.name + ' editor';
+        notice();
         ui.workspace.setAttribute('aria-busy', 'false');
         outline(); chooseSection('hero'); updateStatus();
+        state.loading = false;
+        updateStatus();
         await refreshPreview();
-    } catch (error) { notice(error.message, true); ui['save-status'].textContent = 'Editor unavailable'; }
+        return true;
+    } catch (error) { notice(error.message, true); return false; }
+    finally {
+        state.loading = false;
+        ui['form-scroll'].inert = false;
+        ui.sections.inert = false;
+        updateStatus();
+    }
 }
+async function switchPage(project) {
+    if (state.loading || state.busy || project === state.project) return;
+    if (!await flushInlineEdit() || dirty() && !confirm('Switch pages and discard the unsaved draft? Save locally first if you want to keep it.')) return;
+    const previous = state.project;
+    state.project = project;
+    if (!await load()) state.project = previous;
+}
+function closePagePicker(restoreFocus = false) {
+    ui['page-picker'].open = false;
+    if (restoreFocus) ui['page-select'].focus();
+}
+ui['page-select'].addEventListener('click', event => {
+    if (ui['page-select'].getAttribute('aria-disabled') === 'true') event.preventDefault();
+});
+ui['page-picker'].addEventListener('keydown', event => {
+    if (event.key === 'Escape' && ui['page-picker'].open) {
+        event.preventDefault();
+        closePagePicker(true);
+    }
+});
+ui['page-picker'].addEventListener('focusout', event => {
+    if (!ui['page-picker'].contains(event.relatedTarget)) closePagePicker();
+});
+document.addEventListener('pointerdown', event => {
+    if (ui['page-picker'].open && !ui['page-picker'].contains(event.target)) closePagePicker();
+});
+ui['new-case'].addEventListener('click', () => { ui['new-case-error'].textContent = ''; ui['new-case-dialog'].showModal(); });
+ui['close-new-case'].addEventListener('click', () => ui['new-case-dialog'].close());
+ui['new-case-name'].addEventListener('input', () => {
+    if (!ui['new-case-slug'].dataset.edited) ui['new-case-slug'].value = ui['new-case-name'].value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+});
+ui['new-case-slug'].addEventListener('input', () => { ui['new-case-slug'].dataset.edited = 'true'; });
+ui['new-case-form'].addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!await flushInlineEdit() || dirty() && !confirm('Create a new case study and discard the current unsaved draft?')) return;
+    ui['create-case'].disabled = true;
+    try {
+        const result = await request('create', {name:ui['new-case-name'].value, slug:ui['new-case-slug'].value});
+        ui['new-case-dialog'].close(); ui['new-case-form'].reset(); delete ui['new-case-slug'].dataset.edited;
+        state.project = result.project; await load();
+    } catch (error) { ui['new-case-error'].textContent = error.message; }
+    finally { ui['create-case'].disabled = false; }
+});
 load();

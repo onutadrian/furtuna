@@ -20,11 +20,13 @@ class EditorTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name).resolve()
         shutil.copytree(model.ROOT / "content", self.root / "content")
-        for path in model.OUTPUTS.values():
+        documents = [model.load_document(item["id"]) for item in model.list_documents()]
+        output_paths = {path for document in documents for path in model.output_paths(document).values()}
+        output_paths.add(Path("scripts/script.js"))
+        for path in output_paths:
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(model.ROOT / path, self.root / path)
-        document = model.load_document()
-        assets = {field["values"][language] for field in model.fields(document) if field["kind"] in {"image", "video"} for language in ("ro", "en")}
+        assets = {field["values"][language] for document in documents for field in model.fields(document) if field["kind"] in {"image", "video"} for language in ("ro", "en") if field["values"][language]}
         assets.add("/media/og-image.webp")
         for asset in assets:
             path = self.root / asset.lstrip("/")
@@ -309,6 +311,126 @@ class EditorTests(unittest.TestCase):
         parser.feed(model.render(updated, "ro"))
         self.assertNotEqual(parser.gallery_parent, "full-width-grid")
         self.assertEqual(parser.stack, [])
+
+    def test_imported_pages_preserve_original_body_markup(self):
+        for item in model.list_documents():
+            document = model.load_document(item["id"])
+            if document.get("virtual"):
+                continue
+            for language, path in model.output_paths(document).items():
+                with self.subTest(page=item["id"], language=language):
+                    original = model.read_file(self.original_root / path)
+                    generated = model.render(document, language)
+                    self.assertEqual(original.split("<body", 1)[1], generated.split("<body", 1)[1])
+
+    def test_project_selector_and_nondefault_page_preview(self):
+        self.start_server()
+        status, result, _ = self.request("GET", "/__editor/api/project?project=suvoda")
+        self.assertEqual(status, 200)
+        self.assertEqual(result["document"]["project"], "suvoda")
+        self.assertGreater(len(result["pages"]), 15)
+        payload = {"project": "suvoda", "revision": result["revision"], "edits": model.editable_values(result["document"]), "language": "en"}
+        status, preview, _ = self.request("POST", "/__editor/api/preview", payload)
+        self.assertEqual(status, 200)
+        self.assertTrue(preview["url"].startswith("/en/work/suvoda/"))
+        self.assertEqual(self.request("GET", preview["url"])[0], 200)
+
+    def test_retired_capabilities_page_is_not_served_or_editable(self):
+        self.start_server()
+        _, result, _ = self.request("GET", "/__editor/api/project")
+        self.assertNotIn("capabilities", {page["id"] for page in result["pages"]})
+        for route in ("capabilities/index.html", "en/capabilities/index.html"):
+            with self.subTest(route=route):
+                self.assertFalse((self.original_root / route).exists())
+                self.assertEqual(self.request("GET", "/" + route)[0], 404)
+        with self.assertRaises(model.ContentError):
+            model.load_document("capabilities")
+
+    def test_regular_pages_keep_their_layouts_and_edit_bilingual_content(self):
+        document = model.load_document("home")
+        edits = copy.deepcopy(model.editable_values(document))
+        heading = next(field for field in model.fields(document) if field["kind"] == "text")
+        edits["fields"][heading["id"]]["en"] = "Updated English home heading"
+        updated = model.apply_edits(document, edits)
+        self.assertIn("Updated English home heading", model.render(updated, "en"))
+        self.assertNotIn("Updated English home heading", model.render(updated, "ro"))
+        edits["sections"].reverse()
+        with self.assertRaises(model.ContentError):
+            model.apply_edits(document, edits)
+
+    def test_new_case_study_draft_and_listing_generation(self):
+        document = model.create_case_study("new-test-case", "New test case")
+        self.assertTrue(model.content_path("new-test-case").is_file())
+        self.assertFalse((self.root / "work/new-test-case/index.html").exists())
+        self.assertIn("Choose video in the editor", model.render(document, "ro", preview=True))
+        edits = copy.deepcopy(model.editable_values(document))
+        edits["fields"]["hero.text-5"] = {"ro": "Client test", "en": "Test client"}
+        edits["fields"]["hero.card-description"] = {"ro": "Rezumat test", "en": "Test summary"}
+        edits["fields"]["hero.video-1-src"] = {"ro": "/media/work/agricover/hero.webm", "en": "/media/work/agricover/hero.webm"}
+        updated = model.apply_edits(document, edits)
+        model.save_document(updated, model.revision("new-test-case"))
+        for language, path in model.output_paths(updated).items():
+            self.assertIn("New test case", model.read_file(self.root / path))
+        listing = model.read_file(self.root / "en/work/all/index.html")
+        self.assertIn('href="/en/work/new-test-case/"', listing)
+        self.assertIn("Test summary", listing)
+        self.assertIn("Test client", listing)
+        with self.assertRaises(model.ConflictError):
+            model.create_case_study("new-test-case", "Another project")
+        with self.assertRaises(model.ConflictError):
+            model.create_case_study("suvoda", "Another project")
+
+    def test_prototype_edits_update_runtime_and_gallery_without_rewriting_detail_shell(self):
+        import playground_content
+
+        document = model.load_document("prototype-interaction-study")
+        detail = model.read_file(self.root / "playground/detail/index.html")
+        edits = copy.deepcopy(model.editable_values(document))
+        edits["fields"]["hero.description"]["en"] = "Updated prototype description"
+        edits["fields"]["hero.gallery-label"]["en"] = "Updated Govee label"
+        updated = model.apply_edits(document, edits)
+        model.save_document(updated, model.revision(document["project"]))
+        items = playground_content.runtime_items()
+        self.assertEqual(items["interaction-study"]["description"], "Updated prototype description")
+        self.assertEqual(items["interaction-study"]["descriptionRo"], edits["fields"]["hero.description"]["ro"])
+        self.assertIn("Updated prototype description", model.read_file(self.root / "scripts/script.js"))
+        self.assertIn("Updated Govee label", model.read_file(self.root / "en/playground/index.html"))
+        self.assertNotIn("Updated Govee label", model.read_file(self.root / "playground/index.html"))
+        self.assertEqual(detail, model.read_file(self.root / "playground/detail/index.html"))
+
+    def test_prototype_draft_uses_current_copy_and_original_item_route(self):
+        document = model.load_document("prototype-interaction-study")
+        edits = copy.deepcopy(model.editable_values(document))
+        edits["fields"]["hero.title"]["en"] = "Draft prototype title"
+        updated = model.apply_edits(document, edits)
+        page = server.preview_html(updated, "en")
+        self.assertIn("window.FurtunaPlaygroundDraft=", page)
+        self.assertIn("Draft prototype title", page)
+        self.start_server()
+        payload = {"project": document["project"], "revision": model.revision(document["project"]), "edits": edits, "language": "en"}
+        status, result, _ = self.request("POST", "/__editor/api/preview", payload)
+        self.assertEqual(status, 200)
+        self.assertIn("&item=interaction-study", result["url"])
+        self.assertEqual(self.request("GET", result["url"])[0], 200)
+
+    def test_creation_api_does_not_publish_incomplete_case(self):
+        self.start_server()
+        status, result, _ = self.request("POST", "/__editor/api/create", {"slug": "draft-case", "name": "Draft case"})
+        self.assertEqual(status, 201)
+        self.assertEqual(result["project"], "draft-case")
+        status, project, _ = self.request("GET", "/__editor/api/project?project=draft-case")
+        self.assertEqual(status, 200)
+        payload = {"project": "draft-case", "revision": project["revision"], "edits": model.editable_values(project["document"]), "language": "ro"}
+        status, preview, _ = self.request("POST", "/__editor/api/preview", payload)
+        self.assertEqual(status, 200)
+        self.assertEqual(self.request("GET", preview["url"])[0], 200)
+        self.assertEqual(self.request("POST", "/__editor/api/save", payload)[0], 400)
+        self.assertFalse((self.root / "work/draft-case/index.html").exists())
+
+    def test_unsafe_links_are_rejected(self):
+        for value in ("javascript:alert(1)", "data:text/html,hello", "//example.com", "/page\\other"):
+            with self.subTest(value=value), self.assertRaises(model.ContentError):
+                model.link_value(value)
 
 
 if __name__ == "__main__":

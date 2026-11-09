@@ -1,0 +1,532 @@
+{
+  "schema_version": 2,
+  "project": "suvoda",
+  "name": "Suvoda",
+  "kind": "case-study",
+  "outputs": {
+    "ro": "work/suvoda/index.html",
+    "en": "en/work/suvoda/index.html"
+  },
+  "shells": {
+    "ro": "pages/suvoda.ro.html",
+    "en": "pages/suvoda.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/suvoda.body.ro.html",
+    "en": "pages/suvoda.body.en.html"
+  },
+  "original_structure": [
+    {
+      "id": "hero",
+      "template": "import-suvoda-hero"
+    },
+    {
+      "id": "section-1",
+      "template": "import-suvoda-section-1"
+    },
+    {
+      "id": "section-2",
+      "template": "import-suvoda-section-2"
+    },
+    {
+      "id": "section-3",
+      "template": "import-suvoda-section-3"
+    },
+    {
+      "id": "section-4",
+      "template": "import-suvoda-section-4"
+    },
+    {
+      "id": "section-5",
+      "template": "import-suvoda-section-5"
+    },
+    {
+      "id": "section-6",
+      "template": "import-suvoda-section-6"
+    },
+    {
+      "id": "section-7",
+      "template": "import-suvoda-section-7"
+    },
+    {
+      "id": "section-8",
+      "template": "import-suvoda-section-8"
+    },
+    {
+      "id": "section-9",
+      "template": "import-suvoda-section-9"
+    }
+  ],
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Suvoda App",
+      "description": "Studiu de caz: Suvoda Patient App, o experienta pentru pacienti in studii clinice.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Suvoda App",
+      "description": "Case study: Suvoda Patient App, a patient experience product for clinical trials.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Project overview",
+      "layout": "project-hero",
+      "fields": [
+        {
+          "id": "hero.text-1",
+          "label": "Project title",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda App",
+            "en": "Suvoda App"
+          }
+        },
+        {
+          "id": "hero.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "Tip",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "hero.text-3",
+          "label": "Text 3",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, end-to-end",
+            "en": "Product design, end to end"
+          }
+        },
+        {
+          "id": "hero.text-4",
+          "label": "Text 4",
+          "kind": "text",
+          "values": {
+            "ro": "Client",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "hero.text-5",
+          "label": "Text 5",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda",
+            "en": "Suvoda"
+          }
+        },
+        {
+          "id": "hero.text-6",
+          "label": "Text 6",
+          "kind": "text",
+          "values": {
+            "ro": "Stadiu",
+            "en": "Stage"
+          }
+        },
+        {
+          "id": "hero.text-7",
+          "label": "Text 7",
+          "kind": "text",
+          "values": {
+            "ro": "Internațional",
+            "en": "International"
+          }
+        },
+        {
+          "id": "hero.text-8",
+          "label": "Text 8",
+          "kind": "text",
+          "values": {
+            "ro": "Servicii",
+            "en": "Services"
+          }
+        },
+        {
+          "id": "hero.text-9",
+          "label": "Text 9",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, gândire sistemică, strategie UX",
+            "en": "Product Design, System Thinking, UX Strategy"
+          }
+        },
+        {
+          "id": "hero.text-10",
+          "label": "Text 10",
+          "kind": "text",
+          "values": {
+            "ro": "An",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "hero.text-11",
+          "label": "Text 11",
+          "kind": "text",
+          "values": {
+            "ro": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "id": "hero.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/suvoda/SuvodaHeader-ro.webm",
+            "en": "/media/work/suvoda/SuvodaHeader.webm"
+          }
+        }
+      ],
+      "template": "import-suvoda-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Beinging patients a sense of calm and control",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-1.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Oferind pacienților un sentiment de calm și control",
+            "en": "Beinging patients a sense of calm and control"
+          }
+        },
+        {
+          "id": "section-1.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "O aplicație unică și intuitivă în care pacienții își pot programa vizitele, trimite deconturi, primi plăți, completa chestionare, vedea detaliile de călătorie și primi notificări.",
+            "en": "A single, intuitive app where patients can schedule visits, submit receipts and receive payments, answer questionnaires, view travel details, and receive reminders."
+          }
+        }
+      ],
+      "template": "import-suvoda-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Fig 1x1 right",
+      "layout": "cs-fig-1x1-right",
+      "fields": [
+        {
+          "id": "section-2.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/SignIn.webp",
+            "en": "/media/work/suvoda/SignIn.webp"
+          }
+        },
+        {
+          "id": "section-2.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-2.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/suvoda/suvodaapp-preview-ro.webm",
+            "en": "/media/work/suvoda/suvodaapp-preview.webm"
+          }
+        },
+        {
+          "id": "section-2.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda m-a contactat pentru a construi o aplicație de plăți pentru pacienți, un produs care, la momentul respectiv, nu exista pe piață. Ulterior, aplicația a evoluat într-o soluție completă pentru plăți, chestionare, călătorii, programări și multe altele.",
+            "en": "Suvoda reached out help them build a patient payments app. Which, at the time, nobody had. The app evolved into a complete solution for patients with payments, questionnaires, travel, scheduling and more."
+          }
+        }
+      ],
+      "template": "import-suvoda-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Real-time, local currency payments through the patient’s preferred method.",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-3.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Plăți în timp real, în moneda locală, prin metoda preferată de pacient.",
+            "en": "Real-time, local currency payments through the patient’s preferred method."
+          }
+        },
+        {
+          "id": "section-3.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicația Suvoda este proiectată pentru oameni reali, pe principii centrate pe utilizator, folosind tehnologii moderne pentru o experiență simplă și intuitivă. Fiecare interacțiune este gândită să susțină pacienții și să îi mențină implicați pe tot parcursul studiului clinic.",
+            "en": "Suvoda’s patient app is designed with real people in mind, using user-centered design principles and the latest in consumer technology to create a streamlined, intuitive experience. Every interaction is thoughtfully designed to support patients, helping them stay engaged throughout their trial experience."
+          }
+        }
+      ],
+      "template": "import-suvoda-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Fig 1x1 asym left",
+      "layout": "cs-fig-1x1-asym-left",
+      "fields": [
+        {
+          "id": "section-4.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/scard.webp",
+            "en": "/media/work/suvoda/scard.webp"
+          }
+        },
+        {
+          "id": "section-4.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-4.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Nu este despre explicații complicate. Este despre a întâlni utilizatorul acolo unde este și despre a-i oferi instrumente simple pentru decizii mai bune, zi de zi.",
+            "en": "It’s not about lectures or guilt trips. It’s about meeting people where they are and giving them the tools to make smarter financial decisions every day."
+          }
+        },
+        {
+          "id": "section-4.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/spayments.webp",
+            "en": "/media/work/suvoda/spayments.webp"
+          }
+        },
+        {
+          "id": "section-4.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-suvoda-section-4"
+    },
+    {
+      "id": "section-5",
+      "label": "Easy, Elegant, Flexible.",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-5.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Ușor, elegant, flexibil.",
+            "en": "Easy, Elegant, Flexible."
+          }
+        },
+        {
+          "id": "section-5.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Fiecare interacțiune este gândită atent pentru a susține pacienții, printr-un sistem vizual coerent și clar.",
+            "en": "Every interaction is thoughtfully designed to support patients through a well designed visual system."
+          }
+        }
+      ],
+      "template": "import-suvoda-section-5"
+    },
+    {
+      "id": "section-6",
+      "label": "Fig 1x2 asym left",
+      "layout": "cs-fig-1x2-asym-left",
+      "fields": [
+        {
+          "id": "section-6.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/stock.webp",
+            "en": "/media/work/suvoda/stock.webp"
+          }
+        },
+        {
+          "id": "section-6.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/appicondesktop.webp",
+            "en": "/media/work/suvoda/appicondesktop.webp"
+          }
+        },
+        {
+          "id": "section-6.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/applaunchbar.webp",
+            "en": "/media/work/suvoda/applaunchbar.webp"
+          }
+        },
+        {
+          "id": "section-6.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Movul Suvoda transmite calm și încredere, susținând în același timp un limbaj cromatic modern în tot produsul.",
+            "en": "The Suvoda purple inspires a calm and hopeful feeling while enabling a modern chromatic through it’s product line."
+          }
+        }
+      ],
+      "template": "import-suvoda-section-6"
+    },
+    {
+      "id": "section-7",
+      "label": "Fig 1 full left",
+      "layout": "cs-fig-1-full-left",
+      "fields": [
+        {
+          "id": "section-7.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/DS.webp",
+            "en": "/media/work/suvoda/DS.webp"
+          }
+        },
+        {
+          "id": "section-7.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-suvoda-section-7"
+    },
+    {
+      "id": "section-8",
+      "label": "Fig 1x2 asym left",
+      "layout": "cs-fig-1x2-asym-left",
+      "fields": [
+        {
+          "id": "section-8.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/travelcard.webp",
+            "en": "/media/work/suvoda/travelcard.webp"
+          }
+        },
+        {
+          "id": "section-8.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/travelemptystate.webp",
+            "en": "/media/work/suvoda/travelemptystate.webp"
+          }
+        },
+        {
+          "id": "section-8.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/payments.webp",
+            "en": "/media/work/suvoda/payments.webp"
+          }
+        }
+      ],
+      "template": "import-suvoda-section-8"
+    },
+    {
+      "id": "section-9",
+      "label": "Int compare",
+      "layout": "cs-int-compare",
+      "fields": [
+        {
+          "id": "section-9.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "MOD ÎNTUNECAT",
+            "en": "DARK MODE"
+          }
+        },
+        {
+          "id": "section-9.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/dark.webp",
+            "en": "/media/work/suvoda/dark.webp"
+          }
+        },
+        {
+          "id": "section-9.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-9.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "MOD LUMINOS",
+            "en": "LIGHT MODE"
+          }
+        },
+        {
+          "id": "section-9.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/suvoda/light.webp",
+            "en": "/media/work/suvoda/light.webp"
+          }
+        },
+        {
+          "id": "section-9.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-suvoda-section-9"
+    }
+  ]
+}

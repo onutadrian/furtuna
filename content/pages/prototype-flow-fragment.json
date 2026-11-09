@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-flow-fragment",
+  "name": "Glitch navigation",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "flow-fragment",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/screen-recording-2025-10-27-13-16-16.webm",
+        "source": "../media/playground/screen-recording-2025-10-27-13-16-16.webm"
+      },
+      "label": {
+        "value": "Navigație glitch",
+        "source": "Navigație glitch"
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/screen-recording-2025-10-27-13-16-16.webm",
+        "source": "../../media/playground/screen-recording-2025-10-27-13-16-16.webm"
+      },
+      "label": {
+        "value": "Glitch navigation",
+        "source": "Glitch navigation"
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-flow-fragment.ro.html",
+    "en": "pages/prototype-flow-fragment.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Navigație glitch",
+      "description": "Explorare timpurie pentru https://furtune.design/. Făcută cu Figma, Jitter și Unicorn Studio.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Glitch navigation",
+      "description": "Early exploration for https://furtune.design/. Done with Figma, Jitter, and Unicorn Studio.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-flow-fragment",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Navigație glitch",
+            "en": "Glitch navigation"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Explorare timpurie pentru https://furtune.design/. Făcută cu Figma, Jitter și Unicorn Studio.",
+            "en": "Early exploration for https://furtune.design/. Done with Figma, Jitter, and Unicorn Studio."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Navigație glitch",
+            "en": "Glitch navigation"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/screen-recording-2025-10-27-13-16-16.webm",
+            "en": "/media/playground/screen-recording-2025-10-27-13-16-16.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

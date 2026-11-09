@@ -1,0 +1,586 @@
+{
+  "schema_version": 2,
+  "project": "sanopass",
+  "name": "Medlife / SanoPass",
+  "kind": "case-study",
+  "outputs": {
+    "ro": "work/sanopass/index.html",
+    "en": "en/work/sanopass/index.html"
+  },
+  "shells": {
+    "ro": "pages/sanopass.ro.html",
+    "en": "pages/sanopass.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/sanopass.body.ro.html",
+    "en": "pages/sanopass.body.en.html"
+  },
+  "original_structure": [
+    {
+      "id": "hero",
+      "template": "import-sanopass-hero"
+    },
+    {
+      "id": "section-1",
+      "template": "import-sanopass-section-1"
+    },
+    {
+      "id": "section-2",
+      "template": "import-sanopass-section-2"
+    },
+    {
+      "id": "section-3",
+      "template": "import-sanopass-section-3"
+    },
+    {
+      "id": "section-4",
+      "template": "import-sanopass-section-4"
+    },
+    {
+      "id": "section-5",
+      "template": "import-sanopass-section-5"
+    },
+    {
+      "id": "section-6",
+      "template": "import-sanopass-section-6"
+    },
+    {
+      "id": "section-7",
+      "template": "import-sanopass-section-7"
+    },
+    {
+      "id": "section-8",
+      "template": "import-sanopass-section-8"
+    },
+    {
+      "id": "section-9",
+      "template": "import-sanopass-section-9"
+    }
+  ],
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - SanoPass",
+      "description": "Studiu de caz: SanoPass, o platforma digitala pentru beneficii si sanatate.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - SanoPass",
+      "description": "Case study: SanoPass, a digital platform for health and employee benefits.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Project overview",
+      "layout": "project-hero",
+      "fields": [
+        {
+          "id": "hero.text-1",
+          "label": "Project title",
+          "kind": "text",
+          "values": {
+            "ro": "SanoPass",
+            "en": "SanoPass"
+          }
+        },
+        {
+          "id": "hero.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "Tip",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "hero.text-3",
+          "label": "Text 3",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, end-to-end",
+            "en": "Product design, end to end"
+          }
+        },
+        {
+          "id": "hero.text-4",
+          "label": "Text 4",
+          "kind": "text",
+          "values": {
+            "ro": "Client",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "hero.text-5",
+          "label": "Text 5",
+          "kind": "text",
+          "values": {
+            "ro": "Medlife",
+            "en": "Medlife"
+          }
+        },
+        {
+          "id": "hero.text-6",
+          "label": "Text 6",
+          "kind": "text",
+          "values": {
+            "ro": "Stadiu",
+            "en": "Stage"
+          }
+        },
+        {
+          "id": "hero.text-7",
+          "label": "Text 7",
+          "kind": "text",
+          "values": {
+            "ro": "Achiziționat",
+            "en": "Acquired"
+          }
+        },
+        {
+          "id": "hero.text-8",
+          "label": "Text 8",
+          "kind": "text",
+          "values": {
+            "ro": "Servicii",
+            "en": "Services"
+          }
+        },
+        {
+          "id": "hero.text-9",
+          "label": "Text 9",
+          "kind": "text",
+          "values": {
+            "ro": "Discovery, design de produs, UX design, UI design",
+            "en": "Discovery, Product, UX Design, UI Design"
+          }
+        },
+        {
+          "id": "hero.text-10",
+          "label": "Text 10",
+          "kind": "text",
+          "values": {
+            "ro": "An",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "hero.text-11",
+          "label": "Text 11",
+          "kind": "text",
+          "values": {
+            "ro": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "hero.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/sanopass/hero.webm",
+            "en": "/media/work/sanopass/hero.webm"
+          }
+        }
+      ],
+      "template": "import-sanopass-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Introduction",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-1.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Introducere",
+            "en": "Introduction"
+          }
+        },
+        {
+          "id": "section-1.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "SanoPass a venit cu o idee mare și fără un plan clar de produs: un abonament care oferea utilizatorilor acces la o rețea de clinici.",
+            "en": "SanoPass came to me with a big idea and no roadmap: subscription that gives users access to a network of clinics."
+          }
+        },
+        {
+          "id": "section-1.text-3",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Am construit UX-ul de la zero, am livrat MVP-ul într-un weekend și am continuat să dezvolt produsul. În timp, a evoluat într-o platformă integrată pentru servicii medicale, fitness și nutriție și a contribuit la o achiziție de 5 milioane de euro de către MedLife, cel mai mare furnizor privat de sănătate din România.",
+            "en": "I mapped their UX from scratch, delivered the MVP over a weekend, and kept building from there. Resulting in a product that evolved into an all-in-one platform for medical services, fitness, and nutrition, and helped land a €5M acquisition by MedLife, Romania’s largest private healthcare provider."
+          }
+        }
+      ],
+      "template": "import-sanopass-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Making healthcare scheduling work like it should",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-2.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Programări medicale care chiar funcționează",
+            "en": "Making healthcare scheduling work like it should"
+          }
+        },
+        {
+          "id": "section-2.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Sunat la clinici, disponibilitate fragmentată și fluxuri de programare greoaie?\nAm eliminat tot acest proces.\n",
+            "en": "Calling clinics, juggling availability, and messy booking flows?\nI killed all of that.\n"
+          }
+        }
+      ],
+      "template": "import-sanopass-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Fig 1x1 right",
+      "layout": "cs-fig-1x1-right",
+      "fields": [
+        {
+          "id": "section-3.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass1.webp",
+            "en": "/media/work/sanopass/sanopass1.webp"
+          }
+        },
+        {
+          "id": "section-3.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass2.mp4",
+            "en": "/media/work/sanopass/sanopass2.mp4"
+          }
+        }
+      ],
+      "template": "import-sanopass-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Int drag",
+      "layout": "cs-int-drag",
+      "fields": [
+        {
+          "id": "section-4.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "Trage",
+            "en": "Drag"
+          }
+        },
+        {
+          "id": "section-4.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass3-1.webp",
+            "en": "/media/work/sanopass/sanopass3-1.webp"
+          }
+        },
+        {
+          "id": "section-4.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-4.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass4-1.webp",
+            "en": "/media/work/sanopass/sanopass4-1.webp"
+          }
+        },
+        {
+          "id": "section-4.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-4.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass5.webp",
+            "en": "/media/work/sanopass/sanopass5.webp"
+          }
+        },
+        {
+          "id": "section-4.image-3-alt",
+          "label": "Image 3 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-sanopass-section-4"
+    },
+    {
+      "id": "section-5",
+      "label": "Fig 1x1 asym left",
+      "layout": "cs-fig-1x1-asym-left",
+      "fields": [
+        {
+          "id": "section-5.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass6.webp",
+            "en": "/media/work/sanopass/sanopass6.webp"
+          }
+        },
+        {
+          "id": "section-5.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "SanoPass a crescut rapid, de la sănătate către fitness și mai departe. Am proiectat un flux de onboarding pentru fitness, bazat pe obiective, care potrivea utilizatorii cu planul potrivit în câteva secunde. Te prezinți, scanezi codul QR și începi.",
+            "en": "SanoPass expanded quickly, from healthcare to fitness and beyond. I designed a goal-based fitness onboarding that matched users with the right plan in seconds. Show up, scan a QR code, and get moving."
+          }
+        },
+        {
+          "id": "section-5.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass7.webp",
+            "en": "/media/work/sanopass/sanopass7.webp"
+          }
+        },
+        {
+          "id": "section-5.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-sanopass-section-5"
+    },
+    {
+      "id": "section-6",
+      "label": "Fig 1x1 right",
+      "layout": "cs-fig-1x1-right",
+      "fields": [
+        {
+          "id": "section-6.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass8.webp",
+            "en": "/media/work/sanopass/sanopass8.webp"
+          }
+        },
+        {
+          "id": "section-6.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-6.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass9.webp",
+            "en": "/media/work/sanopass/sanopass9.webp"
+          }
+        },
+        {
+          "id": "section-6.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-6.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "La început, SanoPass își dorea doar o interfață frumoasă. În practică, au primit un partener complet de UX. Am mapat parcursurile utilizatorilor, am clarificat arhitectura și am colaborat cu o echipă de dezvoltare care, la propriu, nu vorbea aceeași limbă.",
+            "en": "At first, SanoPass just wanted a good-looking UI. What they got was a full UX partner. I mapped journeys, clarified the architecture, and collaborated with a dev team that didn’t even speak the same language; literally."
+          }
+        }
+      ],
+      "template": "import-sanopass-section-6"
+    },
+    {
+      "id": "section-7",
+      "label": "Fig 1 asym left",
+      "layout": "cs-fig-1-asym-left",
+      "fields": [
+        {
+          "id": "section-7.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am susținut produsul până la achiziție: am testat funcționalități, am rezolvat cazuri-limită și am menținut experiența coerentă și robustă.",
+            "en": "I supported the product until the acquisition, testing features, fixing edge cases, and keeping the experience tight."
+          }
+        },
+        {
+          "id": "section-7.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass10.webp",
+            "en": "/media/work/sanopass/sanopass10.webp"
+          }
+        },
+        {
+          "id": "section-7.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-sanopass-section-7"
+    },
+    {
+      "id": "section-8",
+      "label": "Fig 1 asym right",
+      "layout": "cs-fig-1-asym-right",
+      "fields": [
+        {
+          "id": "section-8.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/sanopass11.webp",
+            "en": "/media/work/sanopass/sanopass11.webp"
+          }
+        },
+        {
+          "id": "section-8.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-8.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am făcut simplă găsirea unei săli, a unei clinici sau a unui serviciu în apropiere, printr-o hartă integrată și curată. Filtrezi după locație, disponibilitate sau tip de serviciu, fără confuzie. Apeși și mergi mai departe.",
+            "en": "I made it easy to find a gym, clinic, or service nearby with a clean, built-in map. Filter by location, availability, or service type, no digging, no confusion. Just tap and go."
+          }
+        }
+      ],
+      "template": "import-sanopass-section-8"
+    },
+    {
+      "id": "section-9",
+      "label": "Testimonial",
+      "layout": "cs-testimonial",
+      "fields": [
+        {
+          "id": "section-9.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "\"Adrian a fost esențial pentru succesul SanoPass. Datorită creativității și abilităților lui remarcabile de design de produs, ne-a ajutat să creștem de la 200k la 2M euro.\"",
+            "en": "\"Adrian has been essential for the success of SanoPass. Due to his creativity and remarkable product design abilities, he helped us grow from 200k to 2M Euro.\""
+          }
+        },
+        {
+          "id": "section-9.text-2",
+          "label": "Name",
+          "kind": "text",
+          "values": {
+            "ro": "Andrei Vasile",
+            "en": "Andrei Vasile"
+          }
+        },
+        {
+          "id": "section-9.text-3",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "CEO SanoPass, Medlife",
+            "en": "CEO SanoPass, Medlife"
+          }
+        },
+        {
+          "id": "section-9.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/sanopass/testimonial.webp",
+            "en": "/media/work/sanopass/testimonial.webp"
+          }
+        },
+        {
+          "id": "section-9.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-sanopass-section-9"
+    }
+  ]
+}

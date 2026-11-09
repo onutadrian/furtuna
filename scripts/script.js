@@ -858,6 +858,63 @@ function caseStudyProgressBar(container = document) {
 
 }
 
+const caseStudyRevealWidthLocks = new WeakMap();
+
+function lockCaseStudyRevealWidth(box) {
+    if (!box) return () => {};
+
+    let lock = caseStudyRevealWidthLocks.get(box);
+    if (!lock) {
+        // Splitting text can shrink its container, shifting end-aligned text.
+        lock = { tween: gsap.set(box, { width: getComputedStyle(box).width, maxWidth: '100%' }), users: 0 };
+        caseStudyRevealWidthLocks.set(box, lock);
+    }
+    lock.users++;
+
+    return () => {
+        if (--lock.users === 0) {
+            lock.tween.revert();
+            caseStudyRevealWidthLocks.delete(box);
+        }
+    };
+}
+
+function revealCaseStudyLines(target, trigger, delay = 0) {
+    const paragraphs = gsap.utils.toArray(target).filter(paragraph => paragraph.textContent.trim());
+    if (!paragraphs.length) return;
+
+    // Keep natural wrapping until the reveal starts, then measure with the loaded font.
+    const hidden = gsap.set(paragraphs, { opacity: 0 });
+    ScrollTrigger.create({
+        trigger,
+        start: 'top 70%',
+        once: true,
+        async onEnter() {
+            await document.fonts.ready;
+            hidden.revert();
+            if (!paragraphs[0].isConnected) return;
+
+            const layoutBox = paragraphs[0].closest('._description, .cs-txt-main-left > ._content, .cs-txt-main-right > ._content');
+            const releaseWidth = lockCaseStudyRevealWidth(layoutBox);
+            SplitText.create(paragraphs, {
+                type: 'lines',
+                autoSplit: true,
+                onSplit: split => gsap.from(split.lines, {
+                    y: 5,
+                    opacity: 0,
+                    duration: 0.3,
+                    stagger: 0.1,
+                    delay,
+                    onComplete() {
+                        split.revert();
+                        releaseWidth();
+                    }
+                })
+            });
+        }
+    });
+}
+
 function caseStudyAnimations(container = document) {
     if (!container || container.dataset.caseStudyAnimationsInitialized === `true`) {
         return;
@@ -882,10 +939,6 @@ function caseStudyAnimations(container = document) {
             if (!markCaseStudySplitElement(preHeadingParagraph)) return;
             Array.from(headingParagraph).forEach(markCaseStudySplitElement);
 
-            let split = SplitText.create(headingParagraph, {
-                type: "lines"
-            });
-
             gsap.from(preHeadingParagraph, {
                 x: -40,
                 opacity: 0,
@@ -897,18 +950,7 @@ function caseStudyAnimations(container = document) {
                 }
             })
 
-            gsap.from(split.lines, {
-                y: 5,
-                opacity: 0,
-                duration: 0.3,
-                stagger: 0.1,
-                delay: 0.1,
-
-                scrollTrigger: {
-                    trigger: headingParagraph,
-                    start: 'top 70%',
-                }
-            })
+            revealCaseStudyLines(headingParagraph, headingParagraph[0], 0.1);
         });
     }
 
@@ -944,22 +986,7 @@ function caseStudyAnimations(container = document) {
             Array.from(descriptionParagraphs).forEach(descriptionParagraph => {
                 if (!markCaseStudySplitElement(descriptionParagraph)) return;
 
-                let split = SplitText.create(descriptionParagraph, {
-                    type: "lines"
-                });
-
-                gsap.from(split.lines, {
-                    y: 5,
-                    opacity: 0,
-                    duration: 0.3,
-                    stagger: 0.1,
-
-                    scrollTrigger: {
-                        trigger: descriptionParagraph,
-                        start: 'top 70%',
-                        //markers: true,
-                    }
-                })
+                revealCaseStudyLines(descriptionParagraph, descriptionParagraph);
             })
 
         })
@@ -997,21 +1024,7 @@ function caseStudyAnimations(container = document) {
             Array.from(descriptionParagraphs).forEach(descriptionParagraph => {
                 if (!markCaseStudySplitElement(descriptionParagraph)) return;
 
-                let split = SplitText.create(descriptionParagraph, {
-                    type: "lines"
-                });
-
-                gsap.from(split.lines, {
-                    y: 5,
-                    opacity: 0,
-                    duration: 0.3,
-                    stagger: 0.1,
-
-                    scrollTrigger: {
-                        trigger: descriptionParagraph,
-                        start: 'top 70%',
-                    }
-                })
+                revealCaseStudyLines(descriptionParagraph, descriptionParagraph);
             })
         })
     }
@@ -1049,21 +1062,7 @@ function caseStudyAnimations(container = document) {
             Array.from(descriptionParagraphs).forEach(descriptionParagraph => {
                 if (!markCaseStudySplitElement(descriptionParagraph)) return;
 
-                let split = SplitText.create(descriptionParagraph, {
-                    type: "lines"
-                });
-
-                gsap.from(split.lines, {
-                    y: 5,
-                    opacity: 0,
-                    duration: 0.3,
-                    stagger: 0.1,
-
-                    scrollTrigger: {
-                        trigger: descriptionParagraph,
-                        start: 'top 70%',
-                    }
-                })
+                revealCaseStudyLines(descriptionParagraph, descriptionParagraph);
             })
         })
     }
@@ -1102,21 +1101,7 @@ function caseStudyAnimations(container = document) {
             Array.from(descriptionParagraphs).forEach(descriptionParagraph => {
                 if (!markCaseStudySplitElement(descriptionParagraph)) return;
 
-                let split = SplitText.create(descriptionParagraph, {
-                    type: "lines"
-                });
-
-                gsap.from(split.lines, {
-                    y: 5,
-                    opacity: 0,
-                    duration: 0.3,
-                    stagger: 0.1,
-
-                    scrollTrigger: {
-                        trigger: descriptionParagraph,
-                        start: 'top 70%',
-                    }
-                })
+                revealCaseStudyLines(descriptionParagraph, descriptionParagraph);
             })
         })
     }
@@ -1155,21 +1140,7 @@ function caseStudyAnimations(container = document) {
             Array.from(descriptionParagraphs).forEach(descriptionParagraph => {
                 if (!markCaseStudySplitElement(descriptionParagraph)) return;
 
-                let split = SplitText.create(descriptionParagraph, {
-                    type: "lines"
-                });
-
-                gsap.from(split.lines, {
-                    y: 5,
-                    opacity: 0,
-                    duration: 0.3,
-                    stagger: 0.1,
-
-                    scrollTrigger: {
-                        trigger: descriptionParagraph,
-                        start: 'top 70%',
-                    }
-                })
+                revealCaseStudyLines(descriptionParagraph, descriptionParagraph);
             })
         })
     }
@@ -1288,117 +1259,6 @@ function resetProjectViewportTransition() {
         autoAlpha: 0,
         display: `none`
     });
-}
-
-function capabilitiesOverlay(container = document) {
-    let tellMeMoreButtons = container.querySelectorAll(`.capabilities section ._button`)
-
-    if (tellMeMoreButtons.length === 0) return;
-
-    let capabilitiesOverlayElement = container.querySelector(`.capabilities-overlay`)
-
-    let capabilitiesOverlayAppendIn = capabilitiesOverlayElement.querySelector(`.width-limiter`)
-    let capabilitiesOverlayContent = capabilitiesOverlayElement.querySelector(`._content`)
-    let overlayBorder;
-    let lastTellMeMoreButton = null;
-
-    let capabilitiesOverlayTitleElement = capabilitiesOverlayElement.querySelector(`._title`)
-    let capabilitiesOverlayParagraphsElement = capabilitiesOverlayElement.querySelector(`._paragraphs`)
-
-    let tellMeLessButton = capabilitiesOverlayElement.querySelector(`._button`)
-    let outsideClickElement = capabilitiesOverlayElement.querySelector(`._outside-click`)
-
-    Array.from(tellMeMoreButtons).forEach(button => {
-        button.addEventListener(`click`, () => {
-
-            lenis.stop()
-
-            let itemContent = button.parentNode
-
-            capabilitiesOverlayTitleElement.innerHTML = itemContent.querySelector(`._overlay-content ._title`).innerHTML
-            capabilitiesOverlayParagraphsElement.innerHTML = itemContent.querySelector(`._overlay-content ._paragraphs`).innerHTML
-
-
-            capabilitiesOverlayContent.scrollTo(0, 0);
-
-            let buttonContent = button.querySelector(`._content`)
-
-            lastTellMeMoreButton = button;
-
-            overlayBorder = button.querySelector(`._overlay-border`)
-            let state = Flip.getState(overlayBorder)
-            capabilitiesOverlayAppendIn.insertBefore(overlayBorder, capabilitiesOverlayContent)
-
-            let animationTimeline = gsap.timeline()
-
-            animationTimeline.to(capabilitiesOverlayElement, {
-                    autoAlpha: 0,
-                    display: `block`,
-                    duration: 0
-                })
-                .to(capabilitiesOverlayElement, {
-                    autoAlpha: 1,
-                    duration: 0.2,
-                })
-                .to(capabilitiesOverlayContent, {
-                    y: 0,
-                    autoAlpha: 1,
-                    duration: 0.2
-                }, `<+=0.45`)
-                .to(buttonContent, {
-                    autoAlpha: 0
-                })
-
-            Flip.from(state, {
-                duration: .6,
-                ease: `power3.inOut`
-            })
-        })
-    })
-
-    function closeOverlay() {
-
-        lenis.start()
-
-        overlayBorder = capabilitiesOverlayElement.querySelector(`._overlay-border`)
-        let state = Flip.getState(overlayBorder)
-        lastTellMeMoreButton.appendChild(overlayBorder)
-
-        let buttonContent = lastTellMeMoreButton.querySelector(`._content`)
-
-        let animationTimeline = gsap.timeline()
-
-        animationTimeline.to(capabilitiesOverlayContent, {
-                autoAlpha: 0,
-                duration: 0.2
-            })
-            .to(capabilitiesOverlayElement, {
-                autoAlpha: 0,
-                duration: 0.2,
-            })
-            .to(capabilitiesOverlayElement, {
-                autoAlpha: 0,
-                display: `block`,
-                duration: 0
-            })
-            .to(buttonContent, {
-                autoAlpha: 1,
-                duration: 0.1
-            }, `<+=0.1`)
-
-        Flip.from(state, {
-            duration: .6,
-            ease: `power3.inOut`
-        })
-    }
-
-    tellMeLessButton.addEventListener(`click`, () => {
-        closeOverlay()
-    })
-
-    outsideClickElement.addEventListener(`click`, () => {
-        closeOverlay()
-    })
 }
 
 let mobileMenuOpen = false;
@@ -1693,98 +1553,106 @@ function workPage(container = document) {
     })
 }
 
-const playgroundItems = {
-    'motion-systems': {
-        title: 'Animated landing page intro.',
-        titleRo: 'Intro animat pentru landing page.',
-        description: 'This was an actual landing page for one of the BlackRock companies. They wanted to make use of the video behind, so I animated the header and demo dashboard to build the landing page nicely.',
-        descriptionRo: 'A fost un landing page real pentru una dintre companiile BlackRock. Voiau să folosească video-ul din fundal, așa că am animat headerul și dashboardul demo ca să construiesc mai natural pagina.',
-        type: 'video',
-        src: '/media/playground/6.webm',
+const playgroundItems = window.FurtunaPlaygroundDraft || {
+    "motion-systems": {
+        "title": "Animated landing page intro.",
+        "titleRo": "Intro animat pentru landing page.",
+        "description": "This was an actual landing page for one of the BlackRock companies. They wanted to make use of the video behind, so I animated the header and demo dashboard to build the landing page nicely.",
+        "descriptionRo": "A fost un landing page real pentru una dintre companiile BlackRock. Voiau să folosească video-ul din fundal, așa că am animat headerul și dashboardul demo ca să construiesc mai natural pagina.",
+        "type": "video",
+        "src": "/media/playground/6.webm",
+        "alt": ""
     },
-    'interaction-study': {
-        title: 'macOS app for my Govee lights',
-        titleRo: 'Aplicație macOS pentru luminile mele Govee',
-        description: 'Govee doesn\'t have a macOS app to control their lights, so I designed and built one tailored to my needs, with functionality for both LAN and Cloud using the Govee API.',
-        descriptionRo: 'Govee nu are o aplicație macOS pentru controlul luminilor, așa că am designuit și construit una adaptată nevoilor mele, cu funcționalitate atât prin LAN, cât și prin Cloud, folosind API-ul Govee.',
-        type: 'video',
-        src: '/media/playground/govee.webm',
+    "interaction-study": {
+        "title": "macOS app for my Govee lights",
+        "titleRo": "Aplicație macOS pentru luminile mele Govee",
+        "description": "Govee doesn't have a macOS app to control their lights, so I designed and built one tailored to my needs, with functionality for both LAN and Cloud using the Govee API.",
+        "descriptionRo": "Govee nu are o aplicație macOS pentru controlul luminilor, așa că am designuit și construit una adaptată nevoilor mele, cu funcționalitate atât prin LAN, cât și prin Cloud, folosind API-ul Govee.",
+        "type": "video",
+        "src": "/media/playground/govee.webm",
+        "alt": ""
     },
-    'visual-direction': {
-        title: 'Coffee shop branding',
-        titleRo: 'Branding pentru coffee shop',
-        description: 'I don\'t really do branding, but this one was for a friend, and I liked the outcome.',
-        descriptionRo: 'Nu prea fac branding, dar acesta a fost pentru un prieten și mi-a plăcut direcția în care a ieșit.',
-        type: 'image',
-        src: '/media/playground/pungicafea-az.jpg',
-        alt: 'Two bags of coffee on an espresso machine.',
+    "visual-direction": {
+        "title": "Coffee shop branding",
+        "titleRo": "Branding pentru coffee shop",
+        "description": "I don't really do branding, but this one was for a friend, and I liked the outcome.",
+        "descriptionRo": "Nu prea fac branding, dar acesta a fost pentru un prieten și mi-a plăcut direcția în care a ieșit.",
+        "type": "image",
+        "src": "/media/playground/pungicafea-az.jpg",
+        "alt": "Two bags of coffee on an espresso machine."
     },
-    'hero-prototype': {
-        title: 'Projects with testimonials',
-        titleRo: 'Proiecte cu testimoniale',
-        description: 'Had a lot of fun with this one. The idea was to build a project portfolio with testimonials. On hover, the background shows the featured video, the view project button behaves like a blob with GSAP, and the testimonials work like a WhatsApp-style conversation.',
-        descriptionRo: 'M-am distrat destul de mult cu explorarea asta. Ideea era să construiesc un portofoliu de proiecte cu testimoniale. La hover, fundalul arată video-ul proiectului, butonul de view project se comportă ca un blob construit cu GSAP, iar testimonialele funcționează ca o conversație în stil WhatsApp.',
-        type: 'video',
-        src: '/media/playground/portfolio-background-hero-testimonials.webm',
+    "hero-prototype": {
+        "title": "Projects with testimonials",
+        "titleRo": "Proiecte cu testimoniale",
+        "description": "Had a lot of fun with this one. The idea was to build a project portfolio with testimonials. On hover, the background shows the featured video, the view project button behaves like a blob with GSAP, and the testimonials work like a WhatsApp-style conversation.",
+        "descriptionRo": "M-am distrat destul de mult cu explorarea asta. Ideea era să construiesc un portofoliu de proiecte cu testimoniale. La hover, fundalul arată video-ul proiectului, butonul de view project se comportă ca un blob construit cu GSAP, iar testimonialele funcționează ca o conversație în stil WhatsApp.",
+        "type": "video",
+        "src": "/media/playground/portfolio-background-hero-testimonials.webm",
+        "alt": ""
     },
-    'app-flow': {
-        title: 'Logo animation',
-        titleRo: 'Animație de logo',
-        description: 'Played around with logo animations',
-        descriptionRo: 'O explorare rapidă cu animații de logo.',
-        type: 'video',
-        src: '/media/playground/5.webm',
+    "app-flow": {
+        "title": "Logo animation",
+        "titleRo": "Animație de logo",
+        "description": "Played around with logo animations",
+        "descriptionRo": "O explorare rapidă cu animații de logo.",
+        "type": "video",
+        "src": "/media/playground/5.webm",
+        "alt": ""
     },
-    'ui-exploration': {
-        title: 'Visual exploration',
-        titleRo: 'Explorare vizuală',
-        description: 'This is actual client work. I was showing the difference between using icons and animations to convey meaning. But the client didn\'t have the budget necessary for it.',
-        descriptionRo: 'Aici este muncă reală pentru client. Arătam diferența dintre folosirea iconurilor și a animațiilor pentru a transmite sens, dar clientul nu avea bugetul necesar pentru direcția asta.',
-        type: 'image',
-        src: '/media/playground/illustrationvsicon.jpg',
-        alt: 'Side by side screens comparing illustrations vs icons.',
+    "ui-exploration": {
+        "title": "Visual exploration",
+        "titleRo": "Explorare vizuală",
+        "description": "This is actual client work. I was showing the difference between using icons and animations to convey meaning. But the client didn't have the budget necessary for it.",
+        "descriptionRo": "Aici este muncă reală pentru client. Arătam diferența dintre folosirea iconurilor și a animațiilor pentru a transmite sens, dar clientul nu avea bugetul necesar pentru direcția asta.",
+        "type": "image",
+        "src": "/media/playground/illustrationvsicon.jpg",
+        "alt": "Side by side screens comparing illustrations vs icons."
     },
-    'prototype-pass': {
-        title: 'Shader interactive footer',
-        titleRo: 'Footer interactiv cu shader',
-        description: 'I was experimenting with one of the designs for my footers. Designed in Figma and built with GSAP and Unicorn Studio for the glitch text shader animation.',
-        descriptionRo: 'Experimentam cu una dintre direcțiile de footer. Design în Figma, apoi construit cu GSAP și Unicorn Studio pentru animația glitch pe text.',
-        type: 'video',
-        src: '/media/playground/screen-recording-2025-05-23-11-41-42.webm',
+    "prototype-pass": {
+        "title": "Shader interactive footer",
+        "titleRo": "Footer interactiv cu shader",
+        "description": "I was experimenting with one of the designs for my footers. Designed in Figma and built with GSAP and Unicorn Studio for the glitch text shader animation.",
+        "descriptionRo": "Experimentam cu una dintre direcțiile de footer. Design în Figma, apoi construit cu GSAP și Unicorn Studio pentru animația glitch pe text.",
+        "type": "video",
+        "src": "/media/playground/screen-recording-2025-05-23-11-41-42.webm",
+        "alt": ""
     },
-    'mobile-detail': {
-        title: 'Card animation',
-        titleRo: 'Animație de card',
-        description: 'Did this animation in Jitter to show the client how we might animate charts like these',
-        descriptionRo: 'Am făcut animația în Jitter ca să-i arăt clientului cum am putea anima grafice de genul acesta.',
-        type: 'video',
-        src: '/media/playground/4.webm',
+    "mobile-detail": {
+        "title": "Card animation",
+        "titleRo": "Animație de card",
+        "description": "Did this animation in Jitter to show the client how we might animate charts like these",
+        "descriptionRo": "Am făcut animația în Jitter ca să-i arăt clientului cum am putea anima grafice de genul acesta.",
+        "type": "video",
+        "src": "/media/playground/4.webm",
+        "alt": ""
     },
-    'identity-study': {
-        title: 'Identity study',
-        titleRo: 'Studiu de identitate',
-        description: 'Played around in Photoshop to test an announcement banner',
-        descriptionRo: 'M-am jucat în Photoshop ca să testez un banner de anunț.',
-        type: 'image',
-        src: '/media/playground/furtuna0525.webp',
-        alt: 'Man walking by a billboard.',
+    "identity-study": {
+        "title": "Identity study",
+        "titleRo": "Studiu de identitate",
+        "description": "Played around in Photoshop to test an announcement banner",
+        "descriptionRo": "M-am jucat în Photoshop ca să testez un banner de anunț.",
+        "type": "image",
+        "src": "/media/playground/furtuna0525.webp",
+        "alt": "Man walking by a billboard."
     },
-    'system-prototype': {
-        title: 'Portfolio showcase section.',
-        titleRo: 'Secțiune de prezentare pentru portofoliu.',
-        description: 'Built a portfolio showcase section with a video background. Designed in Figma and built with Codex for static HTML and as a Framer component.',
-        descriptionRo: 'Am construit o secțiune de showcase pentru portofoliu, cu video în fundal. Designul a fost făcut în Figma, apoi construit cu Codex pentru static HTML și ca componentă Framer.',
-        type: 'video',
-        src: '/media/playground/screen-recording-2026-02-09-13-32-35.webm',
+    "system-prototype": {
+        "title": "Portfolio showcase section.",
+        "titleRo": "Secțiune de prezentare pentru portofoliu.",
+        "description": "Built a portfolio showcase section with a video background. Designed in Figma and built with Codex for static HTML and as a Framer component.",
+        "descriptionRo": "Am construit o secțiune de showcase pentru portofoliu, cu video în fundal. Designul a fost făcut în Figma, apoi construit cu Codex pentru static HTML și ca componentă Framer.",
+        "type": "video",
+        "src": "/media/playground/screen-recording-2026-02-09-13-32-35.webm",
+        "alt": ""
     },
-    'flow-fragment': {
-        title: 'Glitch navigation',
-        titleRo: 'Navigație glitch',
-        description: 'Early exploration for https://furtune.design/. Done with Figma, Jitter, and Unicorn Studio.',
-        descriptionRo: 'Explorare timpurie pentru https://furtune.design/. Făcută cu Figma, Jitter și Unicorn Studio.',
-        type: 'video',
-        src: '/media/playground/screen-recording-2025-10-27-13-16-16.webm',
-    },
+    "flow-fragment": {
+        "title": "Glitch navigation",
+        "titleRo": "Navigație glitch",
+        "description": "Early exploration for https://furtune.design/. Done with Figma, Jitter, and Unicorn Studio.",
+        "descriptionRo": "Explorare timpurie pentru https://furtune.design/. Făcută cu Figma, Jitter și Unicorn Studio.",
+        "type": "video",
+        "src": "/media/playground/screen-recording-2025-10-27-13-16-16.webm",
+        "alt": ""
+    }
 };
 
 let playgroundDetailTransitionItem = null;
@@ -1807,6 +1675,8 @@ function getPlaygroundDetailCopy(item) {
 }
 
 function createPlaygroundDetailMedia(item) {
+    const isRomanian = window.location.pathname.startsWith('/playground/');
+    item = { ...item, src: isRomanian ? item.srcRo || item.src : item.src, alt: isRomanian ? item.altRo || item.alt : item.alt };
     const media = document.createElement(item.type === 'video' ? 'video' : 'img');
     media.className = 'playground-detail-media';
 
@@ -2065,7 +1935,7 @@ async function playgroundDetailTransitionEnter(data) {
     playgroundDetailTransitionScrollTop = 0;
 }
 
-const mainNavTransitionNamespaces = ['home', 'allWork', 'capabilities', 'playground', 'resume'];
+const mainNavTransitionNamespaces = ['home', 'allWork', 'playground', 'resume'];
 const mainNavTransitionDefaults = {
     scale: 0.78,
     yVh: -30,
@@ -2551,30 +2421,6 @@ async function runViewInitializers(namespace, container) {
             })
             break;
 
-        case 'capabilities':
-            cookiesConsent(container)
-            headerScrollAnimation(container)
-            toggleMobileMenu(container)
-            initBlobs(container);
-            capabilitiesOverlay(container)
-
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    ScrollTrigger.refresh();
-                });
-            });
-
-            await sleep(500)
-
-            isScrollProgrammatic = true;
-            lenis.scrollTo(0, {
-                immediate: true,
-                onComplete: () => {
-                    isScrollProgrammatic = false;
-                }
-            })
-            break;
-
         case 'playground':
             cookiesConsent(container)
             headerScrollAnimation(container);
@@ -2693,12 +2539,6 @@ if (window.location.protocol === 'file:') {
                 namespace: 'allWork',
                 async afterEnter(data) {
                     await runViewInitializers('allWork', data.next.container);
-                }
-            },
-            {
-                namespace: `capabilities`,
-                async afterEnter(data) {
-                    await runViewInitializers('capabilities', data.next.container);
                 }
             },
             {

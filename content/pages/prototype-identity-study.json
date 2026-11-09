@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "project": "prototype-identity-study",
+  "name": "Identity study",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "identity-study",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/furtuna0525.webp",
+        "source": "../media/playground/furtuna0525.webp"
+      },
+      "label": {
+        "value": "Studiu de identitate",
+        "source": "Studiu de identitate"
+      },
+      "alt": {
+        "value": "Man walking by a billboard.",
+        "source": "Man walking by a billboard."
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/furtuna0525.webp",
+        "source": "../../media/playground/furtuna0525.webp"
+      },
+      "label": {
+        "value": "Identity study",
+        "source": "Identity study"
+      },
+      "alt": {
+        "value": "Man walking by a billboard.",
+        "source": "Man walking by a billboard."
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-identity-study.ro.html",
+    "en": "pages/prototype-identity-study.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Studiu de identitate",
+      "description": "M-am jucat în Photoshop ca să testez un banner de anunț.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Identity study",
+      "description": "Played around in Photoshop to test an announcement banner",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-identity-study",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Studiu de identitate",
+            "en": "Identity study"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "M-am jucat în Photoshop ca să testez un banner de anunț.",
+            "en": "Played around in Photoshop to test an announcement banner"
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Studiu de identitate",
+            "en": "Identity study"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/playground/furtuna0525.webp",
+            "en": "/media/playground/furtuna0525.webp"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Man walking by a billboard.",
+            "en": "Man walking by a billboard."
+          }
+        }
+      ]
+    }
+  ]
+}

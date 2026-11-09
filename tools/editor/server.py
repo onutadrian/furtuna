@@ -17,10 +17,11 @@ import webbrowser
 from model import (
     CONTENT, ROOT, OUTPUTS, IMAGE_EXTENSIONS, VIDEO_EXTENSIONS,
     ConflictError, ContentError, apply_edits, load_catalog, load_document, render, revision, save_document,
+    list_documents, output_paths, create_case_study,
 )
 
 UI = Path(__file__).resolve().parent / "ui"
-PUBLIC_DIRECTORIES = {"media", "styles", "scripts", "vendor", "work", "en", "resume", "capabilities", "playground"}
+PUBLIC_DIRECTORIES = {"media", "styles", "scripts", "vendor", "work", "en", "resume", "playground"}
 PUBLIC_EXTENSIONS = {".html", ".css", ".js", ".mjs", ".woff", ".woff2", ".ttf", ".ico", *IMAGE_EXTENSIONS, *VIDEO_EXTENSIONS}
 MAX_BODY = 512 * 1024
 
@@ -32,12 +33,17 @@ def preview_html(document, language):
         marker in match.group(0) for marker in ("googletagmanager.com", "gtag(", "h._hjSettings")
     ) else match.group(0), page, flags=re.S)
     configuration = json.dumps({
+        "composable": document.get("kind", "case-study") == "case-study",
         "language": language,
         "texts": {field["id"]: {"value": field["values"][language], "label": field["label"]} for section in document["sections"] for field in section["fields"] if field["kind"] == "text"},
         "sections": [{"id": section["id"], "template": section["template"], "label": section["label"]} for section in document["sections"]],
         "layouts": [{"id": key, "label": item["label"]} for key, item in load_catalog().items() if not item["hidden"]],
     }, ensure_ascii=False).replace("<", "\\u003c")
     preview_script = '<link rel="stylesheet" href="/__editor/preview.css">\n<script id="editor-preview-data" type="application/json">' + configuration + '</script>\n<script src="/__editor/preview.js" defer></script>\n'
+    if document.get("kind") == "playground-item":
+        from playground_content import runtime_items
+        data = json.dumps(runtime_items({document["project"]: document}), ensure_ascii=False).replace("<", "\\u003c")
+        preview_script = '<script>window.FurtunaPlaygroundDraft=' + data + ';</script>\n' + preview_script
     return page.replace("</head>", preview_script + "</head>")
 
 
@@ -87,7 +93,11 @@ class EditorHandler(SimpleHTTPRequestHandler):
         parts = urlsplit(self.path)
         if parts.path == "/__editor/api/project":
             with self.server.lock:
-                self.send_json({"document": load_document(), "revision": revision(), "token": self.server.token, "catalog": load_catalog()})
+                try:
+                    project = parse_qs(parts.query).get("project", ["agricover"])[0]
+                    self.send_json({"document": load_document(project), "revision": revision(project), "token": self.server.token, "catalog": load_catalog(), "pages": list_documents()})
+                except ContentError as error:
+                    self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
             return
         if parts.path == "/__editor/api/media":
             kind = parse_qs(parts.query).get("kind", ["image"])[0]
@@ -117,7 +127,7 @@ class EditorHandler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.FORBIDDEN, "Reload the editor before saving.")
             return
         route = urlsplit(self.path).path
-        if route not in {"/__editor/api/preview", "/__editor/api/save"}:
+        if route not in {"/__editor/api/preview", "/__editor/api/save", "/__editor/api/create"}:
             self.send_error(HTTPStatus.NOT_FOUND)
             return
         try:
@@ -128,9 +138,14 @@ class EditorHandler(SimpleHTTPRequestHandler):
             if not isinstance(request, dict):
                 raise ContentError("The editing request must be an object.")
             with self.server.lock:
-                if request.get("revision") != revision():
+                if route.endswith("/create"):
+                    document = create_case_study(request.get("slug"), request.get("name"))
+                    self.send_json({"project": document["project"]}, HTTPStatus.CREATED)
+                    return
+                project = request.get("project", "agricover")
+                if request.get("revision") != revision(project):
                     raise ConflictError("Files changed outside this editor. Reload to avoid overwriting newer changes.")
-                document = apply_edits(load_document(), request.get("edits"), allow_incomplete=route.endswith("/preview"))
+                document = apply_edits(load_document(project), request.get("edits"), allow_incomplete=route.endswith("/preview"))
                 if route.endswith("/save"):
                     current_revision = save_document(document, request.get("revision"))
                     self.send_json({"document": document, "revision": current_revision})
@@ -139,10 +154,16 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     if language not in OUTPUTS:
                         raise ContentError("Choose Romanian or English.")
                     draft = secrets.token_urlsafe(16)
-                    self.server.drafts[draft] = (language, preview_html(document, language))
+                    output = output_paths(document)[language]
+                    self.server.drafts[draft] = (output, preview_html(document, language))
                     while len(self.server.drafts) > 32:
                         self.server.drafts.popitem(last=False)
-                    url = "/" + OUTPUTS[language].parent.as_posix() + "/?editor-preview=" + draft
+                    url = "/" + ("" if output.parent == Path(".") else output.parent.as_posix() + "/")
+                    if not (ROOT / output).parent.is_dir():
+                        url = "/" + output.as_posix()
+                    url += "?editor-preview=" + draft
+                    if document.get("item_slug"):
+                        url += "&item=" + document["item_slug"]
                     self.send_json({"url": url})
         except ConflictError as error:
             self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
@@ -174,19 +195,19 @@ class EditorHandler(SimpleHTTPRequestHandler):
             if relative.parts and relative.parts[0] not in PUBLIC_DIRECTORIES and relative.as_posix() != "index.html":
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return None
-            if path.is_dir():
+            if path.is_dir() or pathname.endswith("/"):
                 path = path / "index.html"
-            if path.suffix.lower() not in PUBLIC_EXTENSIONS or not path.is_file():
-                self.send_error(HTTPStatus.NOT_FOUND)
-                return None
             draft = parse_qs(urlsplit(self.path).query).get("editor-preview", [None])[0]
             if draft:
                 with self.server.lock:
                     entry = self.server.drafts.get(draft)
-                if not entry or path != ROOT / OUTPUTS[entry[0]]:
+                if not entry or path != ROOT / entry[0]:
                     self.send_error(HTTPStatus.NOT_FOUND, "This preview expired. Refresh it in the editor.")
                     return None
                 self.send_bytes(entry[1].encode("utf-8"), "text/html; charset=utf-8")
+                return None
+            if path.suffix.lower() not in PUBLIC_EXTENSIONS or not path.is_file():
+                self.send_error(HTTPStatus.NOT_FOUND)
                 return None
             range_header = self.headers.get("Range")
             if range_header and path.suffix.lower() in VIDEO_EXTENSIONS:

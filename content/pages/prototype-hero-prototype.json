@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-hero-prototype",
+  "name": "Projects with testimonials",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "hero-prototype",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/portfolio-background-hero-testimonials.webm",
+        "source": "../media/playground/portfolio-background-hero-testimonials.webm"
+      },
+      "label": {
+        "value": "Proiecte cu testimoniale",
+        "source": "Proiecte cu testimoniale"
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/portfolio-background-hero-testimonials.webm",
+        "source": "../../media/playground/portfolio-background-hero-testimonials.webm"
+      },
+      "label": {
+        "value": "Projects with testimonials",
+        "source": "Projects with testimonials"
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-hero-prototype.ro.html",
+    "en": "pages/prototype-hero-prototype.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Proiecte cu testimoniale",
+      "description": "M-am distrat destul de mult cu explorarea asta. Ideea era să construiesc un portofoliu de proiecte cu testimoniale. La hover, fundalul arată video-ul proiectului, butonul de view project se comportă ca un blob construit cu GSAP, iar testimonialele funcționează ca o conversație în stil WhatsApp.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Projects with testimonials",
+      "description": "Had a lot of fun with this one. The idea was to build a project portfolio with testimonials. On hover, the background shows the featured video, the view project button behaves like a blob with GSAP, and the testimonials work like a WhatsApp-style conversation.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-hero-prototype",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Proiecte cu testimoniale",
+            "en": "Projects with testimonials"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "M-am distrat destul de mult cu explorarea asta. Ideea era să construiesc un portofoliu de proiecte cu testimoniale. La hover, fundalul arată video-ul proiectului, butonul de view project se comportă ca un blob construit cu GSAP, iar testimonialele funcționează ca o conversație în stil WhatsApp.",
+            "en": "Had a lot of fun with this one. The idea was to build a project portfolio with testimonials. On hover, the background shows the featured video, the view project button behaves like a blob with GSAP, and the testimonials work like a WhatsApp-style conversation."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Proiecte cu testimoniale",
+            "en": "Projects with testimonials"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/portfolio-background-hero-testimonials.webm",
+            "en": "/media/playground/portfolio-background-hero-testimonials.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "project": "prototype-visual-direction",
+  "name": "Coffee shop branding",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "visual-direction",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/pungicafea-az.jpg",
+        "source": "../media/playground/pungicafea-az.jpg"
+      },
+      "label": {
+        "value": "Branding pentru coffee shop",
+        "source": "Branding pentru coffee shop"
+      },
+      "alt": {
+        "value": "Two bags of coffee on an espresso machine.",
+        "source": "Two bags of coffee on an espresso machine."
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/pungicafea-az.jpg",
+        "source": "../../media/playground/pungicafea-az.jpg"
+      },
+      "label": {
+        "value": "Coffee shop branding",
+        "source": "Coffee shop branding"
+      },
+      "alt": {
+        "value": "Two bags of coffee on an espresso machine.",
+        "source": "Two bags of coffee on an espresso machine."
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-visual-direction.ro.html",
+    "en": "pages/prototype-visual-direction.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Branding pentru coffee shop",
+      "description": "Nu prea fac branding, dar acesta a fost pentru un prieten și mi-a plăcut direcția în care a ieșit.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Coffee shop branding",
+      "description": "I don't really do branding, but this one was for a friend, and I liked the outcome.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-visual-direction",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Branding pentru coffee shop",
+            "en": "Coffee shop branding"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Nu prea fac branding, dar acesta a fost pentru un prieten și mi-a plăcut direcția în care a ieșit.",
+            "en": "I don't really do branding, but this one was for a friend, and I liked the outcome."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Branding pentru coffee shop",
+            "en": "Coffee shop branding"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/playground/pungicafea-az.jpg",
+            "en": "/media/playground/pungicafea-az.jpg"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Two bags of coffee on an espresso machine.",
+            "en": "Two bags of coffee on an espresso machine."
+          }
+        }
+      ]
+    }
+  ]
+}

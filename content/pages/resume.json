@@ -1,0 +1,1294 @@
+{
+  "schema_version": 2,
+  "project": "resume",
+  "name": "CV / Resume",
+  "kind": "page",
+  "outputs": {
+    "ro": "resume/index.html",
+    "en": "en/resume/index.html"
+  },
+  "shells": {
+    "ro": "pages/resume.ro.html",
+    "en": "pages/resume.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/resume.body.ro.html",
+    "en": "pages/resume.body.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - CV",
+      "description": "Parcurs profesional, colaborari si scris despre product design, de la roluri full-time la consultanta si contracte.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Resume",
+      "description": "Work history, contracts, and writing about product design, from full-time roles to consulting engagements.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Profile introduction",
+      "layout": "resume-hero",
+      "fields": [
+        {
+          "id": "hero.text-95cc4ad47a3a",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Istoric profesional",
+            "en": "Work history"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "hero.text-03eda0a720af",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Despre",
+            "en": "About"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "hero.text-12abe28aee96",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Cea mai mare parte a muncii mele se află la intersecția dintre arhitectura sistemelor, constrângerile tehnice și execuția atentă. Am lucrat ca freelancer, consultant, contractor și designer in-house pentru câteva companii excelente.",
+            "en": "Most of my work lives at the intersection of systems thinking, technical constraints, and polished execution. I’ve worked as freelancer, consultant, contractor and in house designer for some great companies."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-resume-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Full-time experience",
+      "layout": "resume-section resume-section--fulltime",
+      "fields": [
+        {
+          "id": "section-1.text-dc96328e0854",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Full-time",
+            "en": "Full time"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-78ff4dff0797",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2024 - Acum",
+            "en": "2024 - Now"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-f3c10909f54e",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la Suvoda",
+            "en": "Product designer at Suvoda"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-1116ff4c0dea",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-bbd0332b7da4",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2016 - 2021",
+            "en": "2016 - 2021"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-b565a305521c",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Lead product design consultant la IBM",
+            "en": "Lead product design consultant at IBM"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-67a1f12f2b27",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "București",
+            "en": "Bucharest"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-060bd9557897",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2015 - 2016",
+            "en": "2015 - 2016"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-bdde2a0159f2",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "UTI Research",
+            "en": "UTI Research"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-89365ac3148e",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "București",
+            "en": "Bucharest"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-7e44f647fb25",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2012 - 2015",
+            "en": "2012 - 2015"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-b1d2768ee684",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Webdesigner la Ubisoft",
+            "en": "Webdesigner at Ubisoft"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-a6434a3cfce7",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "București",
+            "en": "Bucharest"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-resume-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Contract experience",
+      "layout": "resume-section resume-section--contract",
+      "fields": [
+        {
+          "id": "section-2.text-dc96328e0854",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Contract",
+            "en": "Contract"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-78ff4dff0797",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2024 - 2026",
+            "en": "2024 - 2026"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-f3c10909f54e",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la Agricover",
+            "en": "Product designer at Agricover"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-1116ff4c0dea",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-bbd0332b7da4",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2023 - 2024",
+            "en": "2023 - 2024"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-b565a305521c",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la Suvoda",
+            "en": "Product designer at Suvoda"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-67a1f12f2b27",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-060bd9557897",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2023 - 2024",
+            "en": "2023 - 2024"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-bdde2a0159f2",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la BlackRock",
+            "en": "Product designer at BlackRock"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-89365ac3148e",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-7e44f647fb25",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2022 - 2023",
+            "en": "2022 - 2023"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-b1d2768ee684",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la Lantum",
+            "en": "Product designer at Lantum"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-a6434a3cfce7",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-57fd1b6b6bc5",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2021 - 2022",
+            "en": "2021 - 2022"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-672db14c99b5",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la Ascential",
+            "en": "Product designer at Ascential"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-f651245525cc",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-0b69e874c350",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2021 - 2022",
+            "en": "2021 - 2022"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-e9e68bf87caa",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Product designer la EdenRed",
+            "en": "Product designer at EdenRed"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-a0801d090fb5",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-2dd5112106e0",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2021 - 2024",
+            "en": "2021 - 2024"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-dcf6581e6012",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Consultant Product Design la SanoPass",
+            "en": "Product design consultant at SanoPass"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-15d042bb5bd0",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Remote",
+            "en": "Remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-120bf450b6fc",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2008 - 2013",
+            "en": "2008 - 2013"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-9eac7e726ca8",
+          "label": "Role",
+          "kind": "text",
+          "values": {
+            "ro": "Designer freelance pe Elance/UpWork",
+            "en": "Freelance designer at Elance/UpWork"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-a189aff02412",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "București",
+            "en": "Bucharest"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-resume-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Writing",
+      "layout": "resume-section resume-section--writing",
+      "fields": [
+        {
+          "id": "section-3.text-dc96328e0854",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Scris",
+            "en": "Writing"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-2a7bd9473cb9",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2023",
+            "en": "2023"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-d2e4c4f2e075",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://medium.com/@onutadrian/two-things-that-make-a-better-designer-2cd215d1e838",
+            "en": "https://medium.com/@onutadrian/two-things-that-make-a-better-designer-2cd215d1e838"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-5bb65cf9830e",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "How community driven education will form better designers.",
+            "en": "How community driven education will form better designers."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-4b27067daab4",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/community-driven-education.webp",
+            "en": "/media/resume/community-driven-education.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-a96aad9b1c76",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-ab8f7d3011eb",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2022",
+            "en": "2022"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-8e564d1aba5c",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://medium.com/design-bootcamp/how-to-start-as-a-ux-ui-designer-e2e37b250d18",
+            "en": "https://medium.com/design-bootcamp/how-to-start-as-a-ux-ui-designer-e2e37b250d18"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-1a97078c9bf7",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "How to start as a UX & UI designer.",
+            "en": "How to start as a UX & UI designer."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-d0c449dc8151",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/how-to-start.webp",
+            "en": "/media/resume/how-to-start.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-c3403ae1c238",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-521989db4aa2",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2019",
+            "en": "2019"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-850127933810",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://medium.com/@onutadrian/the-geriatric-design-wing-b32aea4efe94",
+            "en": "https://medium.com/@onutadrian/the-geriatric-design-wing-b32aea4efe94"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-5339e1b161c8",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "A tale of design.",
+            "en": "A tale of design."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-916698442f83",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/a-tale-of-design.webp",
+            "en": "/media/resume/a-tale-of-design.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-09b0734e2357",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-a9561573a83d",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2019",
+            "en": "2019"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-7b0af96f9d51",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://medium.com/@onutadrian/inside-ibms-accelerated-ux-ui-learning-program-f54bdec7f515",
+            "en": "https://medium.com/@onutadrian/inside-ibms-accelerated-ux-ui-learning-program-f54bdec7f515"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-254aee35cc80",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "Inside IBM’s accelerated UX/UI learning program.",
+            "en": "Inside IBM’s accelerated UX/UI learning program."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-43772b1f92b6",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/inside-ibm-ux-ui-learning.webp",
+            "en": "/media/resume/inside-ibm-ux-ui-learning.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-17b116902b60",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-d4551b9aeb1e",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2019",
+            "en": "2019"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-db0ccc265bd2",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://medium.com/swlh/design-influencers-114f0200557",
+            "en": "https://medium.com/swlh/design-influencers-114f0200557"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-1eaab5533714",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "Design “influencers”.",
+            "en": "Design “influencers”."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-eec1d8cdecc8",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/design-influencers.webp",
+            "en": "/media/resume/design-influencers.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-5a9766a71b9c",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-f6670b5b984a",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2019",
+            "en": "2019"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-c3400d0e5e2e",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://uxdesign.cc/tailored-design-thinking-and-process-for-at-scale-engagements-87217f9adc07",
+            "en": "https://uxdesign.cc/tailored-design-thinking-and-process-for-at-scale-engagements-87217f9adc07"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-6cd9a060753c",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "Tailored design thinking and process for at scale engagements.",
+            "en": "Tailored design thinking and process for at scale engagements."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-cdebaf391bba",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/tailored-design-thinking.webp",
+            "en": "/media/resume/tailored-design-thinking.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-4c683564dcd0",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-7b4ed9221330",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "2018",
+            "en": "2018"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-0fb82608a068",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://uxdesign.cc/the-reality-of-being-a-ux-designer-db8154a56536",
+            "en": "https://uxdesign.cc/the-reality-of-being-a-ux-designer-db8154a56536"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-93645515b0b1",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "The realities of being a UX designer.",
+            "en": "The realities of being a UX designer."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-3a93316c9cf8",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/resume/realities-of-being-a-ux-designer.webp",
+            "en": "/media/resume/realities-of-being-a-ux-designer.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-74f23259e36e",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-resume-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Footer",
+      "layout": "home-footer",
+      "fields": [
+        {
+          "id": "section-4.image-1fb071bf2e3a",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/adrian.webp",
+            "en": "/media/home/adrian.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.alt-86d871202e12",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Adrian Furtuna",
+            "en": "Adrian Furtuna"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-61896724b074",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "mailto:adrian@furtuna.ro",
+            "en": "mailto:adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-c19953987a20",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "adrian@furtuna.ro",
+            "en": "adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-e68ed094f3c6",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Din România & remote",
+            "en": "Based in Romania & remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-9698d5e6f666",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://www.linkedin.com/in/adrian-furtuna/",
+            "en": "https://www.linkedin.com/in/adrian-furtuna/"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-dd79263caf26",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "LinkedIn",
+            "en": "LinkedIn"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-7039779ccb0b",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://github.com/onutadrian",
+            "en": "https://github.com/onutadrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-b9cb3197c87f",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "GitHub",
+            "en": "GitHub"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-b7473ad9c852",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://x.com/OnutAdrian",
+            "en": "https://x.com/OnutAdrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-68dd20a15d48",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "X",
+            "en": "X"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-9a92788f5497",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Informații legale",
+            "en": "Legal info"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-55b83b758e1e",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Copyright furtuna.ro 2026",
+            "en": "Copyright furtuna.ro 2026"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.image-db01d499bc3c",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-left.webp",
+            "en": "/media/home/footer-left.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.alt-44cc689407d4",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.image-514c244da5e2",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-right.webp",
+            "en": "/media/home/footer-right.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.alt-582af7ca9fc1",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-resume-section-4"
+    }
+  ]
+}

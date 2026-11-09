@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-prototype-pass",
+  "name": "Shader interactive footer",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "prototype-pass",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/screen-recording-2025-05-23-11-41-42.webm",
+        "source": "../media/playground/screen-recording-2025-05-23-11-41-42.webm"
+      },
+      "label": {
+        "value": "Footer interactiv cu shader",
+        "source": "Footer interactiv cu shader"
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/screen-recording-2025-05-23-11-41-42.webm",
+        "source": "../../media/playground/screen-recording-2025-05-23-11-41-42.webm"
+      },
+      "label": {
+        "value": "Shader interactive footer",
+        "source": "Shader interactive footer"
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-prototype-pass.ro.html",
+    "en": "pages/prototype-prototype-pass.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Footer interactiv cu shader",
+      "description": "Experimentam cu una dintre direcțiile de footer. Design în Figma, apoi construit cu GSAP și Unicorn Studio pentru animația glitch pe text.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Shader interactive footer",
+      "description": "I was experimenting with one of the designs for my footers. Designed in Figma and built with GSAP and Unicorn Studio for the glitch text shader animation.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-prototype-pass",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Footer interactiv cu shader",
+            "en": "Shader interactive footer"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Experimentam cu una dintre direcțiile de footer. Design în Figma, apoi construit cu GSAP și Unicorn Studio pentru animația glitch pe text.",
+            "en": "I was experimenting with one of the designs for my footers. Designed in Figma and built with GSAP and Unicorn Studio for the glitch text shader animation."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Footer interactiv cu shader",
+            "en": "Shader interactive footer"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/screen-recording-2025-05-23-11-41-42.webm",
+            "en": "/media/playground/screen-recording-2025-05-23-11-41-42.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

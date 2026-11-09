@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-motion-systems",
+  "name": "Animated landing page intro.",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "motion-systems",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/6.webm",
+        "source": "../media/playground/6.webm"
+      },
+      "label": {
+        "value": "Intro animat pentru landing page.",
+        "source": "Intro animat pentru landing page."
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/6.webm",
+        "source": "../../media/playground/6.webm"
+      },
+      "label": {
+        "value": "Animated landing page intro.",
+        "source": "Animated landing page intro."
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-motion-systems.ro.html",
+    "en": "pages/prototype-motion-systems.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Intro animat pentru landing page.",
+      "description": "A fost un landing page real pentru una dintre companiile BlackRock. Voiau să folosească video-ul din fundal, așa că am animat headerul și dashboardul demo ca să construiesc mai natural pagina.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Animated landing page intro.",
+      "description": "This was an actual landing page for one of the BlackRock companies. They wanted to make use of the video behind, so I animated the header and demo dashboard to build the landing page nicely.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-motion-systems",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Intro animat pentru landing page.",
+            "en": "Animated landing page intro."
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "A fost un landing page real pentru una dintre companiile BlackRock. Voiau să folosească video-ul din fundal, așa că am animat headerul și dashboardul demo ca să construiesc mai natural pagina.",
+            "en": "This was an actual landing page for one of the BlackRock companies. They wanted to make use of the video behind, so I animated the header and demo dashboard to build the landing page nicely."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Intro animat pentru landing page.",
+            "en": "Animated landing page intro."
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/6.webm",
+            "en": "/media/playground/6.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

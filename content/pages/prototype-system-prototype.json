@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-system-prototype",
+  "name": "Portfolio showcase section.",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "system-prototype",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/screen-recording-2026-02-09-13-32-35.webm",
+        "source": "../media/playground/screen-recording-2026-02-09-13-32-35.webm"
+      },
+      "label": {
+        "value": "Secțiune de prezentare pentru portofoliu.",
+        "source": "Secțiune de prezentare pentru portofoliu."
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/screen-recording-2026-02-09-13-32-35.webm",
+        "source": "../../media/playground/screen-recording-2026-02-09-13-32-35.webm"
+      },
+      "label": {
+        "value": "Portfolio showcase section.",
+        "source": "Portfolio showcase section."
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-system-prototype.ro.html",
+    "en": "pages/prototype-system-prototype.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Secțiune de prezentare pentru portofoliu.",
+      "description": "Am construit o secțiune de showcase pentru portofoliu, cu video în fundal. Designul a fost făcut în Figma, apoi construit cu Codex pentru static HTML și ca componentă Framer.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Portfolio showcase section.",
+      "description": "Built a portfolio showcase section with a video background. Designed in Figma and built with Codex for static HTML and as a Framer component.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-system-prototype",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Secțiune de prezentare pentru portofoliu.",
+            "en": "Portfolio showcase section."
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am construit o secțiune de showcase pentru portofoliu, cu video în fundal. Designul a fost făcut în Figma, apoi construit cu Codex pentru static HTML și ca componentă Framer.",
+            "en": "Built a portfolio showcase section with a video background. Designed in Figma and built with Codex for static HTML and as a Framer component."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Secțiune de prezentare pentru portofoliu.",
+            "en": "Portfolio showcase section."
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/screen-recording-2026-02-09-13-32-35.webm",
+            "en": "/media/playground/screen-recording-2026-02-09-13-32-35.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

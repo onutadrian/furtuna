@@ -1,0 +1,93 @@
+{
+  "motion-systems": {
+    "title": "Animated landing page intro.",
+    "titleRo": "Intro animat pentru landing page.",
+    "description": "This was an actual landing page for one of the BlackRock companies. They wanted to make use of the video behind, so I animated the header and demo dashboard to build the landing page nicely.",
+    "descriptionRo": "A fost un landing page real pentru una dintre companiile BlackRock. Voiau să folosească video-ul din fundal, așa că am animat headerul și dashboardul demo ca să construiesc mai natural pagina.",
+    "type": "video",
+    "src": "/media/playground/6.webm"
+  },
+  "interaction-study": {
+    "title": "macOS app for my Govee lights",
+    "titleRo": "Aplicație macOS pentru luminile mele Govee",
+    "description": "Govee doesn't have a macOS app to control their lights, so I designed and built one tailored to my needs, with functionality for both LAN and Cloud using the Govee API.",
+    "descriptionRo": "Govee nu are o aplicație macOS pentru controlul luminilor, așa că am designuit și construit una adaptată nevoilor mele, cu funcționalitate atât prin LAN, cât și prin Cloud, folosind API-ul Govee.",
+    "type": "video",
+    "src": "/media/playground/govee.webm"
+  },
+  "visual-direction": {
+    "title": "Coffee shop branding",
+    "titleRo": "Branding pentru coffee shop",
+    "description": "I don't really do branding, but this one was for a friend, and I liked the outcome.",
+    "descriptionRo": "Nu prea fac branding, dar acesta a fost pentru un prieten și mi-a plăcut direcția în care a ieșit.",
+    "type": "image",
+    "src": "/media/playground/pungicafea-az.jpg",
+    "alt": "Two bags of coffee on an espresso machine."
+  },
+  "hero-prototype": {
+    "title": "Projects with testimonials",
+    "titleRo": "Proiecte cu testimoniale",
+    "description": "Had a lot of fun with this one. The idea was to build a project portfolio with testimonials. On hover, the background shows the featured video, the view project button behaves like a blob with GSAP, and the testimonials work like a WhatsApp-style conversation.",
+    "descriptionRo": "M-am distrat destul de mult cu explorarea asta. Ideea era să construiesc un portofoliu de proiecte cu testimoniale. La hover, fundalul arată video-ul proiectului, butonul de view project se comportă ca un blob construit cu GSAP, iar testimonialele funcționează ca o conversație în stil WhatsApp.",
+    "type": "video",
+    "src": "/media/playground/portfolio-background-hero-testimonials.webm"
+  },
+  "app-flow": {
+    "title": "Logo animation",
+    "titleRo": "Animație de logo",
+    "description": "Played around with logo animations",
+    "descriptionRo": "O explorare rapidă cu animații de logo.",
+    "type": "video",
+    "src": "/media/playground/5.webm"
+  },
+  "ui-exploration": {
+    "title": "Visual exploration",
+    "titleRo": "Explorare vizuală",
+    "description": "This is actual client work. I was showing the difference between using icons and animations to convey meaning. But the client didn't have the budget necessary for it.",
+    "descriptionRo": "Aici este muncă reală pentru client. Arătam diferența dintre folosirea iconurilor și a animațiilor pentru a transmite sens, dar clientul nu avea bugetul necesar pentru direcția asta.",
+    "type": "image",
+    "src": "/media/playground/illustrationvsicon.jpg",
+    "alt": "Side by side screens comparing illustrations vs icons."
+  },
+  "prototype-pass": {
+    "title": "Shader interactive footer",
+    "titleRo": "Footer interactiv cu shader",
+    "description": "I was experimenting with one of the designs for my footers. Designed in Figma and built with GSAP and Unicorn Studio for the glitch text shader animation.",
+    "descriptionRo": "Experimentam cu una dintre direcțiile de footer. Design în Figma, apoi construit cu GSAP și Unicorn Studio pentru animația glitch pe text.",
+    "type": "video",
+    "src": "/media/playground/screen-recording-2025-05-23-11-41-42.webm"
+  },
+  "mobile-detail": {
+    "title": "Card animation",
+    "titleRo": "Animație de card",
+    "description": "Did this animation in Jitter to show the client how we might animate charts like these",
+    "descriptionRo": "Am făcut animația în Jitter ca să-i arăt clientului cum am putea anima grafice de genul acesta.",
+    "type": "video",
+    "src": "/media/playground/4.webm"
+  },
+  "identity-study": {
+    "title": "Identity study",
+    "titleRo": "Studiu de identitate",
+    "description": "Played around in Photoshop to test an announcement banner",
+    "descriptionRo": "M-am jucat în Photoshop ca să testez un banner de anunț.",
+    "type": "image",
+    "src": "/media/playground/furtuna0525.webp",
+    "alt": "Man walking by a billboard."
+  },
+  "system-prototype": {
+    "title": "Portfolio showcase section.",
+    "titleRo": "Secțiune de prezentare pentru portofoliu.",
+    "description": "Built a portfolio showcase section with a video background. Designed in Figma and built with Codex for static HTML and as a Framer component.",
+    "descriptionRo": "Am construit o secțiune de showcase pentru portofoliu, cu video în fundal. Designul a fost făcut în Figma, apoi construit cu Codex pentru static HTML și ca componentă Framer.",
+    "type": "video",
+    "src": "/media/playground/screen-recording-2026-02-09-13-32-35.webm"
+  },
+  "flow-fragment": {
+    "title": "Glitch navigation",
+    "titleRo": "Navigație glitch",
+    "description": "Early exploration for https://furtune.design/. Done with Figma, Jitter, and Unicorn Studio.",
+    "descriptionRo": "Explorare timpurie pentru https://furtune.design/. Făcută cu Figma, Jitter și Unicorn Studio.",
+    "type": "video",
+    "src": "/media/playground/screen-recording-2025-10-27-13-16-16.webm"
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "schema_version": 2,
+  "project": "ibm-comprehend",
+  "name": "IBM / Comprehend",
+  "kind": "case-study",
+  "outputs": {
+    "ro": "work/ibm-comprehend/index.html",
+    "en": "en/work/ibm-comprehend/index.html"
+  },
+  "shells": {
+    "ro": "pages/ibm-comprehend.ro.html",
+    "en": "pages/ibm-comprehend.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/ibm-comprehend.body.ro.html",
+    "en": "pages/ibm-comprehend.body.en.html"
+  },
+  "original_structure": [
+    {
+      "id": "hero",
+      "template": "import-ibm-comprehend-hero"
+    },
+    {
+      "id": "section-1",
+      "template": "import-ibm-comprehend-section-1"
+    },
+    {
+      "id": "section-2",
+      "template": "import-ibm-comprehend-section-2"
+    },
+    {
+      "id": "section-3",
+      "template": "import-ibm-comprehend-section-3"
+    },
+    {
+      "id": "section-4",
+      "template": "import-ibm-comprehend-section-4"
+    },
+    {
+      "id": "section-5",
+      "template": "import-ibm-comprehend-section-5"
+    },
+    {
+      "id": "section-6",
+      "template": "import-ibm-comprehend-section-6"
+    },
+    {
+      "id": "section-7",
+      "template": "import-ibm-comprehend-section-7"
+    },
+    {
+      "id": "section-8",
+      "template": "import-ibm-comprehend-section-8"
+    },
+    {
+      "id": "section-9",
+      "template": "import-ibm-comprehend-section-9"
+    },
+    {
+      "id": "section-10",
+      "template": "import-ibm-comprehend-section-10"
+    },
+    {
+      "id": "section-11",
+      "template": "import-ibm-comprehend-section-11"
+    },
+    {
+      "id": "section-12",
+      "template": "import-ibm-comprehend-section-12"
+    }
+  ],
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - IBM Comprehend",
+      "description": "Studiu de caz: IBM Comprehend, un produs AI pentru intelegerea limbajului natural.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - IBM Comprehend",
+      "description": "Case study: IBM Comprehend, an AI product for natural language understanding.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Project overview",
+      "layout": "project-hero",
+      "fields": [
+        {
+          "id": "hero.text-1",
+          "label": "Project title",
+          "kind": "text",
+          "values": {
+            "ro": "IBM Comprehend",
+            "en": "IBM Comprehend"
+          }
+        },
+        {
+          "id": "hero.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "Tip",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "hero.text-3",
+          "label": "Text 3",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, end-to-end",
+            "en": "Product design, end to end"
+          }
+        },
+        {
+          "id": "hero.text-4",
+          "label": "Text 4",
+          "kind": "text",
+          "values": {
+            "ro": "Client",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "hero.text-5",
+          "label": "Text 5",
+          "kind": "text",
+          "values": {
+            "ro": "IBM",
+            "en": "IBM"
+          }
+        },
+        {
+          "id": "hero.text-6",
+          "label": "Text 6",
+          "kind": "text",
+          "values": {
+            "ro": "Stadiu",
+            "en": "Stage"
+          }
+        },
+        {
+          "id": "hero.text-7",
+          "label": "Text 7",
+          "kind": "text",
+          "values": {
+            "ro": "Internațional",
+            "en": "International"
+          }
+        },
+        {
+          "id": "hero.text-8",
+          "label": "Text 8",
+          "kind": "text",
+          "values": {
+            "ro": "Servicii",
+            "en": "Services"
+          }
+        },
+        {
+          "id": "hero.text-9",
+          "label": "Text 9",
+          "kind": "text",
+          "values": {
+            "ro": "Discovery, design de produs, UX design, UI design",
+            "en": "Discovery, Product, UX Design, UI Design"
+          }
+        },
+        {
+          "id": "hero.text-10",
+          "label": "Text 10",
+          "kind": "text",
+          "values": {
+            "ro": "An",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "hero.text-11",
+          "label": "Text 11",
+          "kind": "text",
+          "values": {
+            "ro": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "hero.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/hero.webm",
+            "en": "/media/work/ibm-comprehend/hero.webm"
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "The opportunity",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-1.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Oportunitatea",
+            "en": "The opportunity"
+          }
+        },
+        {
+          "id": "section-1.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Companiile investesc masiv în training, dar multe platforme încă par o obligație. IBM Comprehend și-a propus să schimbe asta, repoziționând învățarea ca motor de creștere, nu doar ca proces de conformitate. În culise însă, produsul rămăsese în urmă: lent, greoi și prea rigid pentru nevoile clienților. Echipa știa că era momentul unei transformări.",
+            "en": "Enterprises invest heavily in training, but most platforms still feel like homework. IBM Comprehend set out to change that, reimagining learning as a core driver of business growth, not just compliance. But behind the scenes, the product had fallen behind, slow, clunky, and too rigid to evolve with client needs. The team knew it was time for a transformation."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "The challenge",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-2.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Provocarea",
+            "en": "The challenge"
+          }
+        },
+        {
+          "id": "section-2.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Comprehend era un concept puternic blocat într-un produs moștenit: vizual învechit, inconsistent funcțional și greu de scalat. Designul nu era tratat ca un activ strategic, iar UX-ul platformei reflecta exact asta.",
+            "en": "Comprehend was a powerful concept trapped in a legacy shell. It was visually dated, functionally inconsistent, and difficult to scale. Design wasn’t treated as a strategic asset, and the platform’s UX reflected that."
+          }
+        },
+        {
+          "id": "section-2.text-3",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Nu exista un sistem. Nici un limbaj de design coerent. Nicio fundație pe care să construiești. Era nevoie de o reproiectare completă, de la tabloul de bord al cursantului la site-ul de prezentare, de la cardurile de învățare la navigarea cursurilor.",
+            "en": "There was no system. No real design language. No foundation to build on. It needed a complete rethink; from the student dashboard to the marketing site, from learning cards to course navigation."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Fig 1x1 right",
+      "layout": "cs-fig-1x1-right",
+      "fields": [
+        {
+          "id": "section-3.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend1.webp",
+            "en": "/media/work/ibm-comprehend/comprehend1.webp"
+          }
+        },
+        {
+          "id": "section-3.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend2.webm",
+            "en": "/media/work/ibm-comprehend/comprehend2.webm"
+          }
+        },
+        {
+          "id": "section-3.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am redesenat Comprehend de la zero, transformând un produs fragmentat într-un ecosistem de învățare scalabil.",
+            "en": "Redesigned Comprehend from the ground up, turning a scattered product into a scalable learning ecosystem."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "What I built",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-4.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Ce am construit",
+            "en": "What I built"
+          }
+        },
+        {
+          "id": "section-4.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Am introdus o versiune personalizată a IBM Carbon Design System, Comprehend Carbon, care a adus consistență vizuală, standarde UX și reutilizare de componente în tot produsul. Doar această schimbare a crescut semnificativ viteza echipei de dezvoltare.",
+            "en": "Introduced a customized version of IBM’s Carbon Design System: Comprehend Carbon, bringing visual consistency, UX standards, and component reuse across every surface. This alone 10x’d developer velocity."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-4"
+    },
+    {
+      "id": "section-5",
+      "label": "Fig 1 full right",
+      "layout": "cs-fig-1-full-right",
+      "fields": [
+        {
+          "id": "section-5.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend3.webp",
+            "en": "/media/work/ibm-comprehend/comprehend3.webp"
+          }
+        },
+        {
+          "id": "section-5.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Comprehend Carbon a adus consistență vizuală, standarde UX și un sistem clar de componente, crescând considerabil viteza de implementare în dezvoltare.",
+            "en": "Introduced a customized version of IBM’s Carbon Design System: Comprehend Carbon, bringing visual consistency, UX standards, and component reuse across every surface. This alone 10x’d developer velocity."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-5"
+    },
+    {
+      "id": "section-6",
+      "label": "An experience that adapts to role and context",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-6.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "O experiență care se adaptează rolului și contextului",
+            "en": "An experience that adapts to role and context"
+          }
+        },
+        {
+          "id": "section-6.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Conținutul de învățare este organizat pe trasee bazate pe rol, astfel încât managerii, de exemplu, văd direct conținut relevant pentru responsabilitățile lor. Fiecare traseu include programe (grupuri de conținut), care includ la rândul lor cursuri și certificări.",
+            "en": "Learning is organized by role-based paths, so managers, for example, see content that maps to their responsibilities. Each path houses programs (content clusters), which in turn house courses and certifications."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-6"
+    },
+    {
+      "id": "section-7",
+      "label": "Fig 1 asym left",
+      "layout": "cs-fig-1-asym-left",
+      "fields": [
+        {
+          "id": "section-7.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am refăcut site-ul de prezentare și am schimbat narațiunea din „managementul învățării” în „transformare digitală în învățare”. Această repoziționare a fost critică pentru atragerea clienților mari.",
+            "en": "Overhauled the marketing site, shifting the narrative from “learning management” to “digital transformation in learning.” This repositioning was critical in attracting larger clients."
+          }
+        },
+        {
+          "id": "section-7.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend4.webp",
+            "en": "/media/work/ibm-comprehend/comprehend4.webp"
+          }
+        },
+        {
+          "id": "section-7.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-7"
+    },
+    {
+      "id": "section-8",
+      "label": "A modern student experience",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-8.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "O experiență modernă pentru cursanți",
+            "en": "A modern student experience"
+          }
+        },
+        {
+          "id": "section-8.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "După autentificare, utilizatorii ajung într-un tablou de bord inteligent și motivant, cu progres la zi, recomandări de învățare și acces rapid la cursurile în desfășurare.",
+            "en": "Upon login, users land on a dashboard that’s equal parts intelligent and motivating, featuring progress tracking, learning suggestions, and quick access to in-progress courses."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-8"
+    },
+    {
+      "id": "section-9",
+      "label": "Int compare",
+      "layout": "cs-int-compare",
+      "fields": [
+        {
+          "id": "section-9.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "ÎNAINTE",
+            "en": "BEFORE"
+          }
+        },
+        {
+          "id": "section-9.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/compare1.webp",
+            "en": "/media/work/ibm-comprehend/compare1.webp"
+          }
+        },
+        {
+          "id": "section-9.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-9.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "DUPĂ",
+            "en": "AFTER"
+          }
+        },
+        {
+          "id": "section-9.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/compare2.webp",
+            "en": "/media/work/ibm-comprehend/compare2.webp"
+          }
+        },
+        {
+          "id": "section-9.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-9"
+    },
+    {
+      "id": "section-10",
+      "label": "Fig 1x2 asym right",
+      "layout": "cs-fig-1x2-asym-right",
+      "fields": [
+        {
+          "id": "section-10.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend6.webp",
+            "en": "/media/work/ibm-comprehend/comprehend6.webp"
+          }
+        },
+        {
+          "id": "section-10.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend7.webp",
+            "en": "/media/work/ibm-comprehend/comprehend7.webp"
+          }
+        },
+        {
+          "id": "section-10.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend8.webp",
+            "en": "/media/work/ibm-comprehend/comprehend8.webp"
+          }
+        },
+        {
+          "id": "section-10.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Lecțiile urmează o structură ușor de parcurs, cu secțiuni clare, verificări de cunoștințe și un sistem de progres care motivează utilizatorul.",
+            "en": "Lessons follow an easy to follow layout together with section, knowledge checks and subtly incentivized progress system."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-10"
+    },
+    {
+      "id": "section-11",
+      "label": "The outcome",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "section-11.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Rezultatul",
+            "en": "The outcome"
+          }
+        },
+        {
+          "id": "section-11.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Creștere de 400% a înscrierilor de clienți, direct legată de reproiectare. Predare mai rapidă către dezvoltare și livrare mai fluentă. Iar la final, un produs care a ajuns la nivelul ambiției afacerii.",
+            "en": "A 400% increase in client sign-ups, directly tied to the product redesign. Faster, smoother developer handoff and delivery. And a product that finally matched the ambition of the business."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-11"
+    },
+    {
+      "id": "section-12",
+      "label": "Fig 1 full right",
+      "layout": "cs-fig-1-full-right",
+      "fields": [
+        {
+          "id": "section-12.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/comprehend9.webp",
+            "en": "/media/work/ibm-comprehend/comprehend9.webp"
+          }
+        },
+        {
+          "id": "section-12.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-12.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am proiectat Comprehend ca o experiență complet modulară, care permite cursanților să previzualizeze programele și să-și evalueze progresul, cu acces la cursuri prerechizite și module suport.",
+            "en": "Designed Comprehend to be a fully modular experience. Enabling the students to preview a program and assess their progress. By enabling access to prerequisite courses and supporting modules."
+          }
+        }
+      ],
+      "template": "import-ibm-comprehend-section-12"
+    }
+  ]
+}

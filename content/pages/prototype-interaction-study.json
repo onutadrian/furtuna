@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-interaction-study",
+  "name": "macOS app for my Govee lights",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "interaction-study",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/govee.webm",
+        "source": "../media/playground/govee.webm"
+      },
+      "label": {
+        "value": "Aplicație macOS pentru luminile mele Govee",
+        "source": "Aplicație macOS pentru luminile mele Govee"
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/govee.webm",
+        "source": "../../media/playground/govee.webm"
+      },
+      "label": {
+        "value": "macOS app for my Govee lights",
+        "source": "macOS app for my Govee lights"
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-interaction-study.ro.html",
+    "en": "pages/prototype-interaction-study.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Aplicație macOS pentru luminile mele Govee",
+      "description": "Govee nu are o aplicație macOS pentru controlul luminilor, așa că am designuit și construit una adaptată nevoilor mele, cu funcționalitate atât prin LAN, cât și prin Cloud, folosind API-ul Govee.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - macOS app for my Govee lights",
+      "description": "Govee doesn't have a macOS app to control their lights, so I designed and built one tailored to my needs, with functionality for both LAN and Cloud using the Govee API.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-interaction-study",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicație macOS pentru luminile mele Govee",
+            "en": "macOS app for my Govee lights"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Govee nu are o aplicație macOS pentru controlul luminilor, așa că am designuit și construit una adaptată nevoilor mele, cu funcționalitate atât prin LAN, cât și prin Cloud, folosind API-ul Govee.",
+            "en": "Govee doesn't have a macOS app to control their lights, so I designed and built one tailored to my needs, with functionality for both LAN and Cloud using the Govee API."
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicație macOS pentru luminile mele Govee",
+            "en": "macOS app for my Govee lights"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/govee.webm",
+            "en": "/media/playground/govee.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

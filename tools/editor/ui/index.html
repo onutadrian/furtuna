@@ -23,7 +23,16 @@
     <div id="notice" class="notice" role="status" hidden></div>
     <div class="workspace" id="workspace" aria-busy="true">
         <aside class="outline" aria-label="Project sections">
-            <div class="outline-heading"><span class="eyebrow">Case study / 01</span><h1>Agricover Pay</h1><p>One layout. Two languages.</p></div>
+            <div class="outline-heading">
+                <span class="eyebrow">Your website</span>
+                <details id="page-picker">
+                    <summary id="page-select" class="button button--outline" aria-controls="page-options" aria-disabled="true"><h1 id="page-name">Agricover Pay</h1></summary>
+                    <div id="page-options"></div>
+                </details>
+                <span class="eyebrow" id="page-kind">Case study</span>
+                <button id="new-case" class="button button--outline">+ New case study</button>
+                <p>One layout. Two languages.</p>
+            </div>
             <div class="outline-label"><span>Sections</span><span id="section-count"></span></div>
             <button id="add-section" class="button button--outline add-section">+ Add section</button>
             <nav id="sections" aria-label="Choose a section"></nav>
@@ -45,5 +54,6 @@
 
     <dialog id="media-library" aria-labelledby="library-title"><div class="library-heading"><div><span class="eyebrow">Existing project assets</span><h2 id="library-title">Choose media</h2></div><button class="button button--outline" id="close-library">Close</button></div><label class="library-search-label" for="media-search">Search files or folders</label><input id="media-search" type="search" placeholder="Try agricover, onboarding, or wallet"><p id="library-status" role="status"></p><div id="media-results" class="media-results"></div></dialog>
     <dialog id="section-library" aria-labelledby="section-library-title"><div class="library-heading"><div><span class="eyebrow">Your existing design system</span><h2 id="section-library-title">Insert a section</h2></div><button class="button button--outline" id="close-section-library">Close</button></div><div class="insertion-controls"><label for="insert-placement">Position</label><select id="insert-placement"><option value="after">After the selected section</option><option value="before">Before the selected section</option></select><span>Structure is shared by RO and EN.</span></div><div id="section-layouts" class="section-layouts"></div></dialog>
+    <dialog id="new-case-dialog" aria-labelledby="new-case-title"><div class="library-heading"><div><span class="eyebrow">Start with your section library</span><h2 id="new-case-title">New case study</h2></div><button class="button button--outline" id="close-new-case">Close</button></div><form id="new-case-form"><label for="new-case-name">Project name</label><input id="new-case-name" required maxlength="100" placeholder="Project name"><label for="new-case-slug">Page address</label><input id="new-case-slug" required maxlength="80" pattern="[a-z][a-z0-9-]*" placeholder="project-name"><p class="field-help">Creates Romanian and English drafts under /work/project-name/ and /en/work/project-name/. Nothing is published. Add the hero media and your sections, then save locally.</p><p id="new-case-error" role="status"></p><button id="create-case" class="button button--primary" type="submit">Create draft</button></form></dialog>
 </body>
 </html>

@@ -1,0 +1,730 @@
+{
+  "schema_version": 2,
+  "project": "elifinty",
+  "name": "Elifinty / EliHub",
+  "kind": "case-study",
+  "outputs": {
+    "ro": "work/elifinty/index.html",
+    "en": "en/work/elifinty/index.html"
+  },
+  "shells": {
+    "ro": "pages/elifinty.ro.html",
+    "en": "pages/elifinty.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/elifinty.body.ro.html",
+    "en": "pages/elifinty.body.en.html"
+  },
+  "original_structure": [
+    {
+      "id": "hero",
+      "template": "import-elifinty-hero"
+    },
+    {
+      "id": "section-1",
+      "template": "import-elifinty-section-1"
+    },
+    {
+      "id": "section-2",
+      "template": "import-elifinty-section-2"
+    },
+    {
+      "id": "section-3",
+      "template": "import-elifinty-section-3"
+    },
+    {
+      "id": "section-4",
+      "template": "import-elifinty-section-4"
+    },
+    {
+      "id": "section-5",
+      "template": "import-elifinty-section-5"
+    },
+    {
+      "id": "section-6",
+      "template": "import-elifinty-section-6"
+    },
+    {
+      "id": "section-7",
+      "template": "import-elifinty-section-7"
+    },
+    {
+      "id": "section-8",
+      "template": "import-elifinty-section-8"
+    },
+    {
+      "id": "section-9",
+      "template": "import-elifinty-section-9"
+    },
+    {
+      "id": "section-10",
+      "template": "import-elifinty-section-10"
+    },
+    {
+      "id": "section-11",
+      "template": "import-elifinty-section-11"
+    },
+    {
+      "id": "section-12",
+      "template": "import-elifinty-section-12"
+    }
+  ],
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - EliHub",
+      "description": "Studiu de caz: EliHub, un produs de sanatate financiara pentru gospodarii vulnerabile.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - EliHub",
+      "description": "Case study: EliHub, a financial wellbeing product for vulnerable households.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Project overview",
+      "layout": "project-hero",
+      "fields": [
+        {
+          "id": "hero.text-1",
+          "label": "Project title",
+          "kind": "text",
+          "values": {
+            "ro": "EliHub",
+            "en": "EliHub"
+          }
+        },
+        {
+          "id": "hero.text-2",
+          "label": "Text 2",
+          "kind": "text",
+          "values": {
+            "ro": "Tip",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "hero.text-3",
+          "label": "Text 3",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, end-to-end",
+            "en": "Product design, end to end"
+          }
+        },
+        {
+          "id": "hero.text-4",
+          "label": "Text 4",
+          "kind": "text",
+          "values": {
+            "ro": "Client",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "hero.text-5",
+          "label": "Text 5",
+          "kind": "text",
+          "values": {
+            "ro": "Elifinty",
+            "en": "Elifinty"
+          }
+        },
+        {
+          "id": "hero.text-6",
+          "label": "Text 6",
+          "kind": "text",
+          "values": {
+            "ro": "Stadiu",
+            "en": "Stage"
+          }
+        },
+        {
+          "id": "hero.text-7",
+          "label": "Text 7",
+          "kind": "text",
+          "values": {
+            "ro": "Start-up",
+            "en": "Start-up"
+          }
+        },
+        {
+          "id": "hero.text-8",
+          "label": "Text 8",
+          "kind": "text",
+          "values": {
+            "ro": "Servicii",
+            "en": "Services"
+          }
+        },
+        {
+          "id": "hero.text-9",
+          "label": "Text 9",
+          "kind": "text",
+          "values": {
+            "ro": "Discovery, design de produs, UX design, UI design",
+            "en": "Discovery, Product, UX Design, UI Design"
+          }
+        },
+        {
+          "id": "hero.text-10",
+          "label": "Text 10",
+          "kind": "text",
+          "values": {
+            "ro": "An",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "hero.text-11",
+          "label": "Text 11",
+          "kind": "text",
+          "values": {
+            "ro": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "hero.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/hero.webm",
+            "en": "/media/work/elihub/hero.webm"
+          }
+        }
+      ],
+      "template": "import-elifinty-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Introduction",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-1.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Introducere",
+            "en": "Introduction"
+          }
+        },
+        {
+          "id": "section-1.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Elifinty este o companie aflată la început de drum, cu misiunea de a îmbunătăți sănătatea financiară a gospodăriilor cu venituri reduse și vulnerabile financiar. Platforma conectează persoane, creditori și consultanți în datorii într-un spațiu digital comun, unde planurile de rambursare, bugetarea și obiectivele financiare lucrează împreună pentru rezultate mai bune.",
+            "en": "Elifinty is an early-stage startup on a mission to improve financial health for low-income and financially vulnerable households. Their platform connects individuals, creditors, and debt advisors in one shared digital space, where repayment plans, budgeting, and goal-setting work together toward better outcomes for everyone involved."
+          }
+        }
+      ],
+      "template": "import-elifinty-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Fig 1 full right",
+      "layout": "cs-fig-1-full-right",
+      "fields": [
+        {
+          "id": "section-2.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/elihub1.webm",
+            "en": "/media/work/elihub/elihub1.webm"
+          }
+        },
+        {
+          "id": "section-2.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Când Elifinty a obținut finanțarea inițială, avea un produs funcțional, dar fără o strategie UX reală. Am fost adus să schimb asta prin definirea experienței de produs.",
+            "en": "When Elifinty secured seed funding, they had a working product but no real UX strategy. I was brought in to change that by shaping the product experience."
+          }
+        }
+      ],
+      "template": "import-elifinty-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Fig 1x1 asym left",
+      "layout": "cs-fig-1x1-asym-left",
+      "fields": [
+        {
+          "id": "section-3.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub2.webp",
+            "en": "/media/work/elihub/elihub2.webp"
+          }
+        },
+        {
+          "id": "section-3.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Nu e despre predici sau presiune. E despre a întâlni oamenii acolo unde sunt și a le oferi instrumentele potrivite pentru decizii financiare mai bune, zi de zi.",
+            "en": "It’s not about lectures or guilt trips. It’s about meeting people where they are and giving them the tools to make smarter financial decisions every day."
+          }
+        },
+        {
+          "id": "section-3.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub3.webp",
+            "en": "/media/work/elihub/elihub3.webp"
+          }
+        },
+        {
+          "id": "section-3.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-elifinty-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Setting goals users can actually reach",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-4.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Obiective pe care utilizatorii le pot atinge",
+            "en": "Setting goals users can actually reach"
+          }
+        },
+        {
+          "id": "section-4.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Managerul de obiective (Goal Manager) le permite utilizatorilor să planifice și să economisească pentru nevoi concrete, fie că vorbim de cumpărăturile lunii sau de un avans pentru o mutare. Utilizatorii setează suma țintă și perioada, iar platforma alocă inteligent fondurile în funcție de comportamentul de cheltuire și de celelalte obligații.",
+            "en": "The Goal Manager gives users the ability to plan and save for specific needs—whether that’s groceries for the month or a deposit for a future move. Users set a target amount and timeframe, and the platform intelligently allocates funds, factoring in spending behavior and other obligations.."
+          }
+        }
+      ],
+      "template": "import-elifinty-section-4"
+    },
+    {
+      "id": "section-5",
+      "label": "Int drag",
+      "layout": "cs-int-drag",
+      "fields": [
+        {
+          "id": "section-5.text-1",
+          "label": "Text 1",
+          "kind": "text",
+          "values": {
+            "ro": "Trage",
+            "en": "Drag"
+          }
+        },
+        {
+          "id": "section-5.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag1.webp",
+            "en": "/media/work/elihub/drag1.webp"
+          }
+        },
+        {
+          "id": "section-5.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag2.webp",
+            "en": "/media/work/elihub/drag2.webp"
+          }
+        },
+        {
+          "id": "section-5.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag3.webp",
+            "en": "/media/work/elihub/drag3.webp"
+          }
+        },
+        {
+          "id": "section-5.image-3-alt",
+          "label": "Image 3 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-4-src",
+          "label": "Image 4",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag4.webp",
+            "en": "/media/work/elihub/drag4.webp"
+          }
+        },
+        {
+          "id": "section-5.image-4-alt",
+          "label": "Image 4 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-5-src",
+          "label": "Image 5",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag5.webp",
+            "en": "/media/work/elihub/drag5.webp"
+          }
+        },
+        {
+          "id": "section-5.image-5-alt",
+          "label": "Image 5 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-6-src",
+          "label": "Image 6",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag6.webp",
+            "en": "/media/work/elihub/drag6.webp"
+          }
+        },
+        {
+          "id": "section-5.image-6-alt",
+          "label": "Image 6 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-7-src",
+          "label": "Image 7",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag7.webp",
+            "en": "/media/work/elihub/drag7.webp"
+          }
+        },
+        {
+          "id": "section-5.image-7-alt",
+          "label": "Image 7 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-5.image-8-src",
+          "label": "Image 8",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/drag8.webp",
+            "en": "/media/work/elihub/drag8.webp"
+          }
+        },
+        {
+          "id": "section-5.image-8-alt",
+          "label": "Image 8 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-elifinty-section-5"
+    },
+    {
+      "id": "section-6",
+      "label": "Fig 1x2 asym right",
+      "layout": "cs-fig-1x2-asym-right",
+      "fields": [
+        {
+          "id": "section-6.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub6.webp",
+            "en": "/media/work/elihub/elihub6.webp"
+          }
+        },
+        {
+          "id": "section-6.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-6.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/elihub4.webm",
+            "en": "/media/work/elihub/elihub4.webm"
+          }
+        },
+        {
+          "id": "section-6.video-2-src",
+          "label": "Video 2",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/elihub5.webm",
+            "en": "/media/work/elihub/elihub5.webm"
+          }
+        },
+        {
+          "id": "section-6.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Când apar depășiri de buget, sistemul AI recalculează automat alocările utilizatorului, ca să-l mențină pe direcția corectă. Acest model adaptiv a fost esențial pentru un public cu venituri fluctuante și nevoi urgente.",
+            "en": "When overspending occurs, the AI recalibrates the user’s budget automatically, helping them stay on track. This adaptive model was key for a user base with inconsistent income and urgent needs."
+          }
+        }
+      ],
+      "template": "import-elifinty-section-6"
+    },
+    {
+      "id": "section-7",
+      "label": "Turning data into clarity",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-7.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Transformarea datelor în claritate",
+            "en": "Turning data into clarity"
+          }
+        },
+        {
+          "id": "section-7.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Pentru a evita supraîncărcarea informațională, am proiectat un tablou de bord simplu, cu analize care chiar ajută. Utilizatorii văd cât au câștigat, cheltuit sau depășit în fiecare lună, într-un grafic clar și ușor de parcurs.",
+            "en": "To avoid information overload, I designed a simple dashboard with analytics that actually help. Users can see how much they’ve earned, spent, or overspent across any given month—visualized in a clean, easy-to-scan chart."
+          }
+        }
+      ],
+      "template": "import-elifinty-section-7"
+    },
+    {
+      "id": "section-8",
+      "label": "Fig 1x1 left",
+      "layout": "cs-fig-1x1-left",
+      "fields": [
+        {
+          "id": "section-8.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub7.webp",
+            "en": "/media/work/elihub/elihub7.webp"
+          }
+        },
+        {
+          "id": "section-8.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-8.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub8.webp",
+            "en": "/media/work/elihub/elihub8.webp"
+          }
+        },
+        {
+          "id": "section-8.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-elifinty-section-8"
+    },
+    {
+      "id": "section-9",
+      "label": "Built to scale from day one",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "section-9.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Construit pentru scalare din prima zi",
+            "en": "Built to scale from day one"
+          }
+        },
+        {
+          "id": "section-9.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Nu am livrat doar ecrane, am livrat structură. Pe lângă designul de produs, am construit o bibliotecă de interfață flexibilă, care permite Elifinty să crească rapid și coerent.",
+            "en": "I didn’t just deliver screens, I delivered structure. Alongside the core product design, I created a flexible UI kit to help Elifinty grow with consistency and speed."
+          }
+        }
+      ],
+      "template": "import-elifinty-section-9"
+    },
+    {
+      "id": "section-10",
+      "label": "Fig 1 asym left",
+      "layout": "cs-fig-1-asym-left",
+      "fields": [
+        {
+          "id": "section-10.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Limbajul vizual al produsului a fost construit pentru încredere, calm și claritate, trei elemente esențiale când proiectezi pentru oameni aflați sub presiune financiară.",
+            "en": "The product’s visual language was designed to instill trust, calm, and clarity—three essentials when you’re designing for people facing financial pressure."
+          }
+        },
+        {
+          "id": "section-10.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub9.webp",
+            "en": "/media/work/elihub/elihub9.webp"
+          }
+        },
+        {
+          "id": "section-10.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-elifinty-section-10"
+    },
+    {
+      "id": "section-11",
+      "label": "Fig 1 full left",
+      "layout": "cs-fig-1-full-left",
+      "fields": [
+        {
+          "id": "section-11.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub10.webp",
+            "en": "/media/work/elihub/elihub10.webp"
+          }
+        },
+        {
+          "id": "section-11.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-elifinty-section-11"
+    },
+    {
+      "id": "section-12",
+      "label": "Fig 1 full left",
+      "layout": "cs-fig-1-full-left",
+      "fields": [
+        {
+          "id": "section-12.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/elihub/elihub11.webp",
+            "en": "/media/work/elihub/elihub11.webp"
+          }
+        },
+        {
+          "id": "section-12.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ],
+      "template": "import-elifinty-section-12"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "project": "prototype-mobile-detail",
+  "name": "Card animation",
+  "kind": "playground-item",
+  "virtual": true,
+  "item_slug": "mobile-detail",
+  "gallery_originals": {
+    "ro": {
+      "src": {
+        "value": "/media/playground/4.webm",
+        "source": "../media/playground/4.webm"
+      },
+      "label": {
+        "value": "Animație de card",
+        "source": "Animație de card"
+      }
+    },
+    "en": {
+      "src": {
+        "value": "/media/playground/4.webm",
+        "source": "../../media/playground/4.webm"
+      },
+      "label": {
+        "value": "Card animation",
+        "source": "Card animation"
+      }
+    }
+  },
+  "dependencies": [
+    "scripts/script.js",
+    "playground/index.html",
+    "en/playground/index.html",
+    "content/pages/playground.json"
+  ],
+  "outputs": {
+    "ro": "playground/detail/index.html",
+    "en": "en/playground/detail/index.html"
+  },
+  "shells": {
+    "ro": "pages/prototype-mobile-detail.ro.html",
+    "en": "pages/prototype-mobile-detail.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Animație de card",
+      "description": "Am făcut animația în Jitter ca să-i arăt clientului cum am putea anima grafice de genul acesta.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Card animation",
+      "description": "Did this animation in Jitter to show the client how we might animate charts like these",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Prototype content",
+      "layout": "playground-detail-page",
+      "template": "entry-mobile-detail",
+      "fields": [
+        {
+          "id": "hero.title",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Animație de card",
+            "en": "Card animation"
+          }
+        },
+        {
+          "id": "hero.description",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am făcut animația în Jitter ca să-i arăt clientului cum am putea anima grafice de genul acesta.",
+            "en": "Did this animation in Jitter to show the client how we might animate charts like these"
+          }
+        },
+        {
+          "id": "hero.gallery-label",
+          "label": "Gallery label",
+          "kind": "text",
+          "values": {
+            "ro": "Animație de card",
+            "en": "Card animation"
+          }
+        },
+        {
+          "id": "hero.media-src",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/playground/4.webm",
+            "en": "/media/playground/4.webm"
+          }
+        },
+        {
+          "id": "hero.media-alt",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,832 @@
+{
+  "schema_version": 2,
+  "project": "work",
+  "name": "Projects",
+  "kind": "page",
+  "outputs": {
+    "ro": "work/all/index.html",
+    "en": "en/work/all/index.html"
+  },
+  "shells": {
+    "ro": "pages/work.ro.html",
+    "en": "pages/work.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/work.body.ro.html",
+    "en": "pages/work.body.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Toate proiectele",
+      "description": "Studii de caz din produse complexe pentru sănătate, fintech, beneficii și enterprise.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - All Work",
+      "description": "Case studies from complex products across healthcare, fintech, benefits, and enterprise.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Page introduction",
+      "layout": "all-work-hero",
+      "fields": [
+        {
+          "id": "hero.text-2ae3d631a1f6",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Produse complexe, proiectate să performeze.",
+            "en": "Complex products, designed to perform."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Project card 1",
+      "layout": "_item",
+      "fields": [
+        {
+          "id": "section-1.link-959bf38f4137",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/suvoda/index.html",
+            "en": "/en/work/suvoda/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.video-77de1605940e",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/suvoda/SuvodaHeader.webm",
+            "en": "/media/work/suvoda/SuvodaHeader.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-7f764f4f0341",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda",
+            "en": "Suvoda"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-df503e83f72f",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Patient Experience",
+            "en": "Patient Experience"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-accbd90c3778",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Experiență pentru pacienți în studii clinice",
+            "en": "Patient experience for clinical trials"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Project card 2",
+      "layout": "_item",
+      "fields": [
+        {
+          "id": "section-2.link-959bf38f4137",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/agricover/index.html",
+            "en": "/en/work/agricover/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.video-77de1605940e",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/agricover/hero.webm",
+            "en": "/media/work/agricover/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-7f764f4f0341",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover",
+            "en": "Agricover"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-df503e83f72f",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover Pay",
+            "en": "Agricover Pay"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.text-accbd90c3778",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicație financiară pentru fermieri",
+            "en": "Financial app for farmers"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Project card 3",
+      "layout": "_item",
+      "fields": [
+        {
+          "id": "section-3.link-959bf38f4137",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/benefit/index.html",
+            "en": "/en/work/benefit/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.video-77de1605940e",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/hero.webm",
+            "en": "/media/work/benefit/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-7f764f4f0341",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "EdenRed",
+            "en": "EdenRed"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-df503e83f72f",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Benefit",
+            "en": "Benefit"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-accbd90c3778",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Platformă de beneficii pentru angajați",
+            "en": "Employee benefits platform"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Project card 4",
+      "layout": "_item",
+      "fields": [
+        {
+          "id": "section-4.link-959bf38f4137",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/ibm-comprehend/index.html",
+            "en": "/en/work/ibm-comprehend/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.video-77de1605940e",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/ibm-comprehend/hero.webm",
+            "en": "/media/work/ibm-comprehend/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-7f764f4f0341",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "IBM",
+            "en": "IBM"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-df503e83f72f",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Comprehend",
+            "en": "Comprehend"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-accbd90c3778",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Corporate workforce training",
+            "en": "Corporate workforce training"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-4"
+    },
+    {
+      "id": "section-5",
+      "label": "Project card 5",
+      "layout": "_item",
+      "fields": [
+        {
+          "id": "section-5.link-959bf38f4137",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/sanopass/index.html",
+            "en": "/en/work/sanopass/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-5.video-77de1605940e",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/sanopass/hero.webm",
+            "en": "/media/work/sanopass/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-5.text-7f764f4f0341",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Medlife",
+            "en": "Medlife"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-5.text-df503e83f72f",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "SanoPass",
+            "en": "SanoPass"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-5.text-accbd90c3778",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Subscription based wellness app",
+            "en": "Subscription based wellness app"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-5"
+    },
+    {
+      "id": "section-6",
+      "label": "Project card 6",
+      "layout": "_item",
+      "fields": [
+        {
+          "id": "section-6.link-959bf38f4137",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/elifinty/index.html",
+            "en": "/en/work/elifinty/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-6.video-77de1605940e",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/hero.webm",
+            "en": "/media/work/elihub/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-6.text-7f764f4f0341",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Elifinty",
+            "en": "Elifinty"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-6.text-df503e83f72f",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "EliHub",
+            "en": "EliHub"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-6.text-accbd90c3778",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Sănătate financiară pentru gospodării vulnerabile",
+            "en": "Financial health for vulnerable households"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-6"
+    },
+    {
+      "id": "section-7",
+      "label": "Industries",
+      "layout": "industries",
+      "fields": [
+        {
+          "id": "section-7.text-4ef336b5fc1b",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Proiectez pentru industrii în care UX-ul slab nu este o opțiune.",
+            "en": "I design for industries where bad UX isn’t an option."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-c62e115e42d7",
+          "label": "Subheading",
+          "kind": "text",
+          "values": {
+            "ro": "În fintech, sănătate și tech, fricțiunea costă bani, timp și încredere.",
+            "en": "In fintech, healthcare, and tech, friction costs money, time, and trust."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-7e8f3b9c98d8",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Fintech",
+            "en": "Fintech"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-e8306df5e6dd",
+          "label": "Companies",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover, Elifinty, EdenRed, BlackRock, Salarium, SwissRe, MunichRe",
+            "en": "Agricover, Elifinty, EdenRed, BlackRock, Salarium, SwissRe, MunichRe"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-5389f6258025",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Tehnologie",
+            "en": "Technology"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-33b786d0594d",
+          "label": "Companies",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda, Sanopass, Carescribe, Lantum, Ascential, IBM, UTI, Ubisoft, IBM, BP, Vodafone, Atlantic Groupa, SwissRe, MunichRe",
+            "en": "Suvoda, Sanopass, Carescribe, Lantum, Ascential, IBM, UTI, Ubisoft, IBM, BP, Vodafone, Atlantic Groupa, SwissRe, MunichRe"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-6b8adfd49e84",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Sănătate",
+            "en": "Health"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-7.text-cdc45b67778a",
+          "label": "Companies",
+          "kind": "text",
+          "values": {
+            "ro": "Sanopass, Carescribe, Lantum, Cleaveland Clinic",
+            "en": "Sanopass, Carescribe, Lantum, Cleaveland Clinic"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-7"
+    },
+    {
+      "id": "section-8",
+      "label": "Footer",
+      "layout": "home-footer",
+      "fields": [
+        {
+          "id": "section-8.image-1fb071bf2e3a",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/adrian.webp",
+            "en": "/media/home/adrian.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.alt-86d871202e12",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Adrian Furtuna",
+            "en": "Adrian Furtuna"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.link-61896724b074",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "mailto:adrian@furtuna.ro",
+            "en": "mailto:adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-c19953987a20",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "adrian@furtuna.ro",
+            "en": "adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-e68ed094f3c6",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Din România & remote",
+            "en": "Based in Romania & remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.link-9698d5e6f666",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://www.linkedin.com/in/adrian-furtuna/",
+            "en": "https://www.linkedin.com/in/adrian-furtuna/"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-dd79263caf26",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "LinkedIn",
+            "en": "LinkedIn"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.link-7039779ccb0b",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://github.com/onutadrian",
+            "en": "https://github.com/onutadrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-b9cb3197c87f",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "GitHub",
+            "en": "GitHub"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.link-b7473ad9c852",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://x.com/OnutAdrian",
+            "en": "https://x.com/OnutAdrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-68dd20a15d48",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "X",
+            "en": "X"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-9a92788f5497",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Informații legale",
+            "en": "Legal info"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.text-55b83b758e1e",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Copyright furtuna.ro 2026",
+            "en": "Copyright furtuna.ro 2026"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.image-db01d499bc3c",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-left.webp",
+            "en": "/media/home/footer-left.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.alt-44cc689407d4",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.image-514c244da5e2",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-right.webp",
+            "en": "/media/home/footer-right.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-8.alt-582af7ca9fc1",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-work-section-8"
+    }
+  ]
+}

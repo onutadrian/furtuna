@@ -1,0 +1,812 @@
+{
+  "schema_version": 2,
+  "project": "home",
+  "name": "Homepage",
+  "kind": "page",
+  "outputs": {
+    "ro": "index.html",
+    "en": "en/index.html"
+  },
+  "shells": {
+    "ro": "pages/home.ro.html",
+    "en": "pages/home.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/home.body.ro.html",
+    "en": "pages/home.body.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA",
+      "description": "Product Designer din Romania. Traduc fluxuri tehnice complexe in produse rapide, intuitive si placute de folosit.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA",
+      "description": "Product Designer based in Romania. I translate complex technical workflows into fast, intuitive, delightful products.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Hero",
+      "layout": "home-hero",
+      "fields": [
+        {
+          "id": "hero.image-75ef56843393",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/hero.webp",
+            "en": "/media/home/hero.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "hero.alt-b85f49784468",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "hero.text-5bb052ece40c",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Gândesc sisteme ce susțin produse reale.",
+            "en": "I design systems,"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "hero.text-6fc838a72bc9",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Muncă ancorată în lumea reală, în comportamentul oamenilor, dincolo de scenarii artificiale.",
+            "en": "Work grounded in the real world for people's behavior, not artificial scenarios."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "hero.text-213fff19f210",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "",
+            "en": "not just screens."
+          },
+          "languages": [
+            "en"
+          ]
+        }
+      ],
+      "template": "page-home-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Introduction",
+      "layout": "home-intro",
+      "fields": [
+        {
+          "id": "section-1.text-46b6ca549987",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Între logică de sistem și implementare reală.",
+            "en": "At the intersection of systems thinking, & technical constraints."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-1.text-4456109618ec",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Colaborez aproape de produs și de dezvoltare, astfel încât designul să clarifice din timp deciziile importante, fără a lăsa ambiguități pentru mai târziu.",
+            "en": "Technically, I speak the same language as engineering. I design around real APIs to remove ambiguity before it becomes rework."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-home-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Client logos",
+      "layout": "home-social-proof",
+      "fields": [
+        {
+          "id": "section-2.image-de01cb071198",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/logo-agricover.svg",
+            "en": "/media/logo-agricover.svg"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.alt-27b1f696438e",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Agricover",
+            "en": "Agricover"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.image-929c619c4c4b",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/logo-medlife.svg",
+            "en": "/media/logo-medlife.svg"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.alt-29acc8d84068",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "MedLife",
+            "en": "MedLife"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.image-1766193d440d",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/logo-edenred.svg",
+            "en": "/media/logo-edenred.svg"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.alt-6e2b2431d679",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Edenred",
+            "en": "Edenred"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.image-b97a236fbdcf",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/logo-blackrock.svg",
+            "en": "/media/logo-blackrock.svg"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.alt-a60603dbe5bd",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "BlackRock",
+            "en": "BlackRock"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.image-4749497a62a2",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/logo-suvoda.svg",
+            "en": "/media/logo-suvoda.svg"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-2.alt-933d3430fbea",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Suvoda",
+            "en": "Suvoda"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-home-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Featured projects",
+      "layout": "home-featured-projects",
+      "fields": [
+        {
+          "id": "section-3.link-4d0b9ffdc097",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/suvoda/index.html",
+            "en": "/en/work/suvoda/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.video-ff18bd81f342",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/suvoda/SuvodaHeader.webm",
+            "en": "/media/work/suvoda/SuvodaHeader.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-9269798e6837",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/project-suvoda.webp",
+            "en": "/media/home/project-suvoda.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-6521f437d2f4",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Suvoda project preview",
+            "en": "Suvoda project preview"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-7f57a1769998",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda",
+            "en": "Suvoda"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-d0fb7fcfd2cb",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda Patient App",
+            "en": "Suvoda Patient App"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-aef045ae0775",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Experiență pentru pacienți în studii clinice",
+            "en": "Patient engagement in clinical trials"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-e786fbc3cdf0",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/elifinty/index.html",
+            "en": "/en/work/elifinty/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.video-89be3b465a9d",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/hero.webm",
+            "en": "/media/work/elihub/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-de450a4f030b",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/project-elifinty.webp",
+            "en": "/media/home/project-elifinty.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-d770fa4f5813",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Elifinty project preview",
+            "en": "Elifinty project preview"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-aee7792b0fff",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Elifinty",
+            "en": "Elifinty"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-ab984ea3221d",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "EliHub",
+            "en": "EliHub"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-2057a4130fec",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Sănătate financiară pentru gospodării vulnerabile",
+            "en": "Financial wellbeing for vulnerable households"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-4f3517741ca8",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/benefit/index.html",
+            "en": "/en/work/benefit/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.video-07e3eade13e7",
+          "label": "Video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/hero.webm",
+            "en": "/media/work/benefit/hero.webm"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-42cc3279bec9",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/project-benefit.webp",
+            "en": "/media/home/project-benefit.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-e982af47646a",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Benefit project preview",
+            "en": "Benefit project preview"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-4d30ca729fc1",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "EdenRed",
+            "en": "EdenRed"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-be315d7c3913",
+          "label": "Title",
+          "kind": "text",
+          "values": {
+            "ro": "Benefit Systems",
+            "en": "Benefit Systems"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-e1b91b061a96",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Platformă de beneficii pentru angajați",
+            "en": "Employee benefits platform"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-90cb2e8c247f",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "/work/all/index.html",
+            "en": "/en/work/all/index.html"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-2128dda46700",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "vezi toate",
+            "en": "view all"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-home-section-3"
+    },
+    {
+      "id": "section-4",
+      "label": "Footer",
+      "layout": "home-footer",
+      "fields": [
+        {
+          "id": "section-4.image-1fb071bf2e3a",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/adrian.webp",
+            "en": "/media/home/adrian.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.alt-86d871202e12",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Adrian Furtuna",
+            "en": "Adrian Furtuna"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-61896724b074",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "mailto:adrian@furtuna.ro",
+            "en": "mailto:adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-c19953987a20",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "adrian@furtuna.ro",
+            "en": "adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-e68ed094f3c6",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Din România & remote",
+            "en": "Based in Romania & remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-9698d5e6f666",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://www.linkedin.com/in/adrian-furtuna/",
+            "en": "https://www.linkedin.com/in/adrian-furtuna/"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-dd79263caf26",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "LinkedIn",
+            "en": "LinkedIn"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-7039779ccb0b",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://github.com/onutadrian",
+            "en": "https://github.com/onutadrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-b9cb3197c87f",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "GitHub",
+            "en": "GitHub"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.link-b7473ad9c852",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://x.com/OnutAdrian",
+            "en": "https://x.com/OnutAdrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-68dd20a15d48",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "X",
+            "en": "X"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-9a92788f5497",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Informații legale",
+            "en": "Legal info"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.text-55b83b758e1e",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Copyright furtuna.ro 2026",
+            "en": "Copyright furtuna.ro 2026"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.image-db01d499bc3c",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-left.webp",
+            "en": "/media/home/footer-left.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.alt-44cc689407d4",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.image-514c244da5e2",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-right.webp",
+            "en": "/media/home/footer-right.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-4.alt-582af7ca9fc1",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-home-section-4"
+    }
+  ]
+}

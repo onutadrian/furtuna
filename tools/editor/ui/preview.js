@@ -65,16 +65,17 @@
         sections.forEach(section => section.toggleAttribute('data-editor-selected', section === target));
         const index = sections.indexOf(target);
         const section = configuration.sections[index];
-        const locked = section.id === 'hero';
+        const locked = configuration.composable === false || section.id === 'hero';
         controls.drag.disabled = locked; controls.drag.draggable = !locked;
-        controls.up.disabled = index <= 1;
+        controls.up.disabled = locked || index <= 1;
         controls.down.disabled = locked || index === sections.length - 1;
         controls.remove.disabled = locked; controls.duplicate.disabled = locked;
+        controls.insert.disabled = configuration.composable === false;
         layouts.disabled = locked;
         layouts.replaceChildren();
         if (!configuration.layouts.some(layout => layout.id === section.template)) {
             const option = document.createElement('option');
-            option.value = section.template; option.textContent = locked ? 'Project overview / locked' : 'Current layout';
+            option.value = section.template; option.textContent = configuration.composable === false ? 'Page layout / protected' : locked ? 'Project overview / locked' : 'Current layout';
             layouts.append(option);
         }
         for (const layout of configuration.layouts) {
@@ -120,6 +121,11 @@
     document.addEventListener('click', event => {
         if (toolbar.contains(event.target)) return;
         if (event.target.closest('a')) event.preventDefault();
+        const prototype = event.target.closest('[data-playground-slug]');
+        if (prototype) {
+            window.parent.postMessage({type:'furtuna-open-page', project:'prototype-' + prototype.dataset.playgroundSlug}, location.origin);
+            return;
+        }
         const section = event.target.closest('[data-editor-section]');
         if (section) {
             select(section, false);

@@ -1,0 +1,324 @@
+{
+  "schema_version": 2,
+  "project": "playground",
+  "name": "Playground",
+  "kind": "page",
+  "outputs": {
+    "ro": "playground/index.html",
+    "en": "en/playground/index.html"
+  },
+  "shells": {
+    "ro": "pages/playground.ro.html",
+    "en": "pages/playground.en.html"
+  },
+  "body_scaffolds": {
+    "ro": "pages/playground.body.ro.html",
+    "en": "pages/playground.body.en.html"
+  },
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Lab",
+      "description": "Experimente vizuale, explorari si prototipuri din practica mea de Product Design.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Playground",
+      "description": "Visual experiments, explorations, and prototypes from my product design practice.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Page introduction",
+      "layout": "playground-hero",
+      "fields": [
+        {
+          "id": "hero.text-2ae3d631a1f6",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Loc de joaca",
+            "en": "Playground"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-playground-hero"
+    },
+    {
+      "id": "section-1",
+      "label": "Gallery copy",
+      "layout": "playground-webgl-item playground-webgl-item--copy",
+      "fields": [
+        {
+          "id": "section-1.text-254608efd928",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Explorări, prototipuri și fragmente vizuale din produse reale.",
+            "en": "Explorations, prototypes, and visual fragments from real products."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-playground-section-1"
+    },
+    {
+      "id": "section-2",
+      "label": "Gallery copy",
+      "layout": "playground-webgl-item playground-webgl-item--copy",
+      "fields": [
+        {
+          "id": "section-2.text-254608efd928",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Un playground mai aproape de proces: încercări, sisteme, eșecuri utile și direcții care au meritat păstrate.",
+            "en": "A playground closer to the process: attempts, systems, useful failures, and directions worth keeping."
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-playground-section-2"
+    },
+    {
+      "id": "section-3",
+      "label": "Footer",
+      "layout": "home-footer",
+      "fields": [
+        {
+          "id": "section-3.image-1fb071bf2e3a",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/adrian.webp",
+            "en": "/media/home/adrian.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-86d871202e12",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Adrian Furtuna",
+            "en": "Adrian Furtuna"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-61896724b074",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "mailto:adrian@furtuna.ro",
+            "en": "mailto:adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-c19953987a20",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "adrian@furtuna.ro",
+            "en": "adrian@furtuna.ro"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-e68ed094f3c6",
+          "label": "Location",
+          "kind": "text",
+          "values": {
+            "ro": "Din România & remote",
+            "en": "Based in Romania & remote"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-9698d5e6f666",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://www.linkedin.com/in/adrian-furtuna/",
+            "en": "https://www.linkedin.com/in/adrian-furtuna/"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-dd79263caf26",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "LinkedIn",
+            "en": "LinkedIn"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-7039779ccb0b",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://github.com/onutadrian",
+            "en": "https://github.com/onutadrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-b9cb3197c87f",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "GitHub",
+            "en": "GitHub"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.link-b7473ad9c852",
+          "label": "Link address",
+          "kind": "link",
+          "values": {
+            "ro": "https://x.com/OnutAdrian",
+            "en": "https://x.com/OnutAdrian"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-68dd20a15d48",
+          "label": "Link label",
+          "kind": "text",
+          "values": {
+            "ro": "X",
+            "en": "X"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-9a92788f5497",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Informații legale",
+            "en": "Legal info"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.text-55b83b758e1e",
+          "label": "Text",
+          "kind": "text",
+          "values": {
+            "ro": "Copyright furtuna.ro 2026",
+            "en": "Copyright furtuna.ro 2026"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-db01d499bc3c",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-left.webp",
+            "en": "/media/home/footer-left.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-44cc689407d4",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.image-514c244da5e2",
+          "label": "Image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/footer-right.webp",
+            "en": "/media/home/footer-right.webp"
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        },
+        {
+          "id": "section-3.alt-582af7ca9fc1",
+          "label": "Alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          },
+          "languages": [
+            "ro",
+            "en"
+          ]
+        }
+      ],
+      "template": "page-playground-section-3"
+    }
+  ]
+}

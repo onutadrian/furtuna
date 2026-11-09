@@ -32,6 +32,27 @@ kbd { margin-left: 0.75rem; opacity: 0.65; font: inherit; font-size: 0.7rem; }
 .eyebrow { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; }
 h1 { font-size: 1.625rem; font-weight: 400; letter-spacing: -0.04em; margin: 0.65rem 0 0.5rem; }
 .outline-heading p { font-size: 0.75rem; color: var(--muted); margin: 0; }
+#page-picker { position: relative; margin: .6rem 0; }
+#page-select { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; padding: .55rem .65rem; list-style: none; cursor: pointer; white-space: normal; }
+#page-select::-webkit-details-marker { display: none; }
+#page-select::after { content: ""; width: .35rem; height: .35rem; border: solid var(--muted); border-width: 0 1px 1px 0; transform: translateY(-.1rem) rotate(45deg); }
+#page-picker[open] > #page-select::after { transform: translateY(.1rem) rotate(225deg); }
+#page-select:not([aria-disabled="true"]):hover { border-color: var(--accent); }
+#page-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#page-select[aria-disabled="true"] { opacity: .5; cursor: default; }
+#page-select #page-name { margin: 0; font: 500 .85rem/1.4 "Montreal", sans-serif; letter-spacing: normal; overflow-wrap: anywhere; }
+#page-options { position: absolute; z-index: 5; inset: calc(100% + .3rem) auto auto 0; width: min(20rem, calc(100vw - 3rem)); max-height: min(22rem, 55dvh); overflow-y: auto; overscroll-behavior: contain; padding: .6rem; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); box-shadow: 0 .35rem 1rem #2928231a; }
+.page-group + .page-group { margin-top: 1rem; }
+.page-group h3 { margin: 0 0 .3rem; padding-inline: .65rem; font-weight: 400; }
+.page-choice { display: block; width: 100%; padding: .55rem .65rem; border: 0; border-radius: 3px; background: transparent; color: var(--ink); line-height: 1.4; text-align: left; overflow-wrap: anywhere; }
+.page-choice:hover { background: var(--paper); }
+.page-choice[aria-current="true"] { background: var(--soft-accent); color: var(--accent); }
+.page-choice:focus-visible { outline-offset: -2px; }
+.outline-heading > .button { width: 100%; font-size: .75rem; padding-inline: .5rem; }
+#new-case { margin: .8rem 0 .6rem; }
+#new-case-dialog { width: min(34rem, calc(100vw - 3rem)); }
+#new-case-form > label { display: block; margin: 1rem 0 .4rem; font-size: .8rem; }
+#new-case-error { color: var(--accent); font-size: .8rem; line-height: 1.5; }
 .outline-label { display: flex; justify-content: space-between; padding: 0 1.4rem 0.75rem; color: var(--muted); font-size: 0.7rem; }
 #sections { flex: 1; overflow-y: auto; padding: 0 0.6rem 1rem; }
 .section-link { display: flex; align-items: baseline; width: 100%; gap: 0.75rem; border: none; background: none; text-align: left; padding: 0.7rem 0.8rem; border-radius: 3px; color: #68655d; font-size: 0.77rem; line-height: 1.3; }
