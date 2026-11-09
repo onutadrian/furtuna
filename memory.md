@@ -1,6 +1,6 @@
 # Project Memory
 
-Last updated: 2026-04-07
+Last updated: 2026-11-09
 
 ## What this project is
 - Static multi-page portfolio/agency site (no app framework, no package manager config in repo).
@@ -47,7 +47,7 @@ Last updated: 2026-04-07
 - Serve as a static site from repo root (example): `python3 -m http.server 8080` then open `http://localhost:8080`.
 - This project is deployed as static files on Apache/Romarg via git pull. Avoid build-step-only solutions. Keep vendored browser dependencies local when needed.
 
-## Current repo state notes
+## Historical repo state notes (2026-04-07; inspect Git before publishing)
 - Correct remote: `origin -> git@github.com:onutadrian/furtuna.git`
 - Working branch: `fix-detached-changes`
 - Live/deploy branch: `production`
@@ -165,6 +165,10 @@ Last updated: 2026-04-07
 - English detail copy should remain English on `/en/playground/detail/...`; the bug was stale Barba document language.
 
 ## Update log
+- 2026-11-09: Added a shared mobile reading layout for case studies (existing breakpoint <=1024px). Main headings/eyebrows and project metadata span the full grid width within mobile gutters; all caption families, asymmetric pairs, and testimonial text containers stretch full width and align left. Desktop positioning, media cropping/order, and runtime animations are unchanged. Verified RO/EN in the 390px editor preview and desktop left/right geometry. Source rules are appended in `_project-pages.scss`; matching compiled rules are appended to `style.css`. A full Sass rebuild revealed pre-existing Playground typography drift between source and compiled CSS, so unrelated generated differences were excluded and the original source map retained (new appended block is unmapped). Resolve that pre-existing drift deliberately before adopting full stylesheet recompiles.
+- 2026-11-09: Corrected text-section selection geometry in the editor. Existing `cs-txt-main-left/right` text is correctly aligned, but the outer section spans the central grid row. Preview outlines/drop indicators now follow `._content`, and toolbar positioning uses the same content bounds. Public SCSS/CSS, content, and HTML output are unchanged. Verified both left and right edges in the browser. Use Refresh preview to load this UI-only change without losing draft content.
+- 2026-11-09: Extended the Agricover editor into a section composer (schema version 2). Structure is an ordered list shared by RO/EN; `content/templates/catalog.json` defines trusted field schemas and 18 library layouts, while `content/templates/sections/*.html` holds reusable fragments plus original variants. The single `agricover.body.html` was replaced by section rendering; existing page output still matches exactly. Editor supports preview selection/context toolbar, outline/preview drag handles, up/down, insert-before/after library modal, duplicate, remove, rename, layout switching with incompatible-content warning, and session undo/redo. New media sections preview with placeholders and cannot save incomplete required content. Preview-only placeholders include a hidden image proxy to satisfy existing animation assumptions without changing runtime JS. Added requested double-click inline text editing to preview p/h1 fields; Enter/blur commits, Escape cancels, plain-text paste only. Original text values are used instead of serializing SplitText DOM. A preview flush/ack handshake finishes active edits before save, language switch, refresh, or composition, preventing last-keystroke loss. Public output contains no editing attributes or controls. This is still Agricover-only; no site-wide SEO/performance or copy/paste changes, and nothing has been pushed.
+- 2026-11-09: Built a local-only content editor pilot for Agricover, following the user's preference for editing on their Mac rather than a hosted CMS. Launch with `Open Editor.command`; Python standard library only, loopback port 8765, editor at `/__editor/`. `content/agricover.json` stores 18 sections / 68 bilingual fields; `content/templates/agricover.body.html` is shared between languages, with existing RO/EN shells in separate templates. Saving regenerates both static HTML pages, checks for external changes, and backs up previous content/output under ignored `tools/editor/.local/history/`. Draft previews never write files or run analytics, support desktop/mobile views, and reload when switching size to avoid stale SplitText line wrapping. No Git publishing is built into the editor. Public body markup, runtime JavaScript, layout classes, headers/footers, animations and media paths were preserved; only Agricover meta descriptions and absolute sharing-image URLs were added to the generated heads. Tests and usage details live in `tools/editor/README.md`. Other projects have not been migrated; site-wide SEO, performance and copy/paste fixes are still pending.
 - 2026-03-12: Initial project scan and baseline memory created.
 - 2026-03-12: Reframed authored site copy from first-person plural to first-person singular (`we` -> `I`) across main pages/case studies. Kept client testimonial quotes in their original voice.
 - 2026-03-12: Added bilingual structure with EN mirror pages under `/en/` (home, capabilities, playground, work listing, and project pages). Added `RO | EN` header language switcher and active-language styling across all mirrored pages.

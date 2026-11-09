@@ -1,0 +1,775 @@
+{
+  "schema_version": 2,
+  "project": "agricover",
+  "name": "Agricover Pay",
+  "seo": {
+    "ro": {
+      "title": "FURTUNA - Agricover Pay",
+      "description": "Studiu de caz: Agricover Pay, o aplicație financiară pentru fermieri.",
+      "image": "/media/og-image.webp"
+    },
+    "en": {
+      "title": "FURTUNA - Agricover Pay",
+      "description": "Case study: Agricover Pay, a financial app designed for farmers.",
+      "image": "/media/og-image.webp"
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "label": "Project overview",
+      "layout": "project-hero",
+      "fields": [
+        {
+          "id": "hero.text-1",
+          "label": "Project title",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover Pay",
+            "en": "Agricover Pay"
+          }
+        },
+        {
+          "id": "hero.text-2",
+          "label": "Type",
+          "kind": "text",
+          "values": {
+            "ro": "Tip",
+            "en": "Type"
+          }
+        },
+        {
+          "id": "hero.text-3",
+          "label": "Type value",
+          "kind": "text",
+          "values": {
+            "ro": "Design de produs, end-to-end",
+            "en": "Product design, end to end"
+          }
+        },
+        {
+          "id": "hero.text-4",
+          "label": "Client",
+          "kind": "text",
+          "values": {
+            "ro": "Client",
+            "en": "Client"
+          }
+        },
+        {
+          "id": "hero.text-5",
+          "label": "Client value",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover",
+            "en": "Agricover"
+          }
+        },
+        {
+          "id": "hero.text-6",
+          "label": "Stage",
+          "kind": "text",
+          "values": {
+            "ro": "Stadiu",
+            "en": "Stage"
+          }
+        },
+        {
+          "id": "hero.text-7",
+          "label": "Stage value",
+          "kind": "text",
+          "values": {
+            "ro": "Enterprise",
+            "en": "Enterprise"
+          }
+        },
+        {
+          "id": "hero.text-8",
+          "label": "Services",
+          "kind": "text",
+          "values": {
+            "ro": "Servicii",
+            "en": "Services"
+          }
+        },
+        {
+          "id": "hero.text-9",
+          "label": "Services value",
+          "kind": "text",
+          "values": {
+            "ro": "Discovery, strategie, product design, UX design, UI design",
+            "en": "Discovery, strategy, product design, UX design, UI design"
+          }
+        },
+        {
+          "id": "hero.text-10",
+          "label": "Year",
+          "kind": "text",
+          "values": {
+            "ro": "An",
+            "en": "Year"
+          }
+        },
+        {
+          "id": "hero.text-11",
+          "label": "Year value",
+          "kind": "text",
+          "values": {
+            "ro": "2026",
+            "en": "2026"
+          }
+        },
+        {
+          "id": "hero.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/agricover/hero.webm",
+            "en": "/media/work/agricover/en/hero.webm"
+          }
+        }
+      ],
+      "template": "original-hero"
+    },
+    {
+      "id": "introduction",
+      "label": "Introduction",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "introduction.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Introducere",
+            "en": "Introduction"
+          }
+        },
+        {
+          "id": "introduction.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover reunește într-un portofoliu structurat linii de business, soluții și tehnologii de ultimă generație care aduc plus valoare în afacerile fermierilor, în activitățile de zi cu zi din fermă și, implicit, transformă agricultura din România.",
+            "en": "Agricover brings together business lines, solutions, and advanced technologies in a structured portfolio that creates value for farmers, supports daily work in the field, and helps move Romanian agriculture forward."
+          }
+        }
+      ],
+      "template": "original-introduction"
+    },
+    {
+      "id": "overview",
+      "label": "Product context",
+      "layout": "cs-fig-1-asym-left",
+      "fields": [
+        {
+          "id": "overview.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover avea nevoie de o soluție mobilă care să simplifice relația financiară a fermierilor cu businessul lor. Aplicația oferă acces rapid la credite, plăți și produse agricole, cu flexibilitatea necesară activităților de zi cu zi din fermă.",
+            "en": "Agricover needed a mobile product that simplifies the financial relationship between farmers and their business. The app gives quick access to credit, payments, and agricultural products, with the flexibility daily farm work requires."
+          }
+        },
+        {
+          "id": "overview.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/agricover/onboarding-left.webm",
+            "en": "/media/work/agricover/onboarding-left.webm"
+          }
+        }
+      ],
+      "template": "original-overview"
+    },
+    {
+      "id": "onboarding-heading",
+      "label": "Onboarding / heading",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "onboarding-heading.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Înrolare",
+            "en": "Enrollment"
+          }
+        },
+        {
+          "id": "onboarding-heading.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Am creat un parcurs de înrolare clar, potrivit atât clienților existenți, cât și celor noi.",
+            "en": "I designed a clear onboarding flow that works for both existing and new customers."
+          }
+        }
+      ],
+      "template": "original-onboarding-heading"
+    },
+    {
+      "id": "onboarding-media",
+      "label": "Onboarding / media",
+      "layout": "cs-fig-1x1-left cs-fig-1x1-onboarding",
+      "fields": [
+        {
+          "id": "onboarding-media.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/onboarding-left.webp",
+            "en": "/media/work/agricover/en/onboarding-left.webp"
+          }
+        },
+        {
+          "id": "onboarding-media.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Ecran de autentificare Agricover Pay",
+            "en": "Agricover Pay sign in screen"
+          }
+        },
+        {
+          "id": "onboarding-media.video-1-src",
+          "label": "Video 1",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/agricover/onboarding-right.webm",
+            "en": "/media/work/agricover/en/onboarding-right.webm"
+          }
+        },
+        {
+          "id": "onboarding-media.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Pașii sunt organizați în etape ușor de urmărit, fiecare cu o identitate vizuală distinctă, pentru o experiență simplă și fără efort.",
+            "en": "The steps are grouped into easy-to-follow stages, each with its own visual identity, creating a simple, low-effort experience."
+          }
+        }
+      ],
+      "template": "original-onboarding-media"
+    },
+    {
+      "id": "wallet-heading",
+      "label": "Wallet / heading",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "wallet-heading.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Portofel",
+            "en": "Wallet"
+          }
+        },
+        {
+          "id": "wallet-heading.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Portofelul aduce conturile, soldurile și operațiunile zilnice într-un singur loc.",
+            "en": "The wallet brings accounts, balances, and day-to-day operations into one place."
+          }
+        }
+      ],
+      "template": "original-wallet-heading"
+    },
+    {
+      "id": "wallet-media",
+      "label": "Wallet / media",
+      "layout": "cs-fig-1-full-right",
+      "fields": [
+        {
+          "id": "wallet-media.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/wallet.webp",
+            "en": "/media/work/agricover/en/wallet.webp"
+          }
+        },
+        {
+          "id": "wallet-media.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Portofelul Agricover Pay",
+            "en": "Agricover Pay wallet"
+          }
+        },
+        {
+          "id": "wallet-media.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Fermierii pot alimenta contul, iniția plăți, face schimburi valutare și urmări tranzacțiile, având permanent vizibilitate asupra fondurilor și creditului disponibil.",
+            "en": "Farmers can top up the account, initiate payments, exchange currency, and track transactions while keeping funds and available credit in view."
+          }
+        }
+      ],
+      "template": "original-wallet-media"
+    },
+    {
+      "id": "features-heading",
+      "label": "Features / heading",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "features-heading.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Funcționalități complete",
+            "en": "Full feature set"
+          }
+        },
+        {
+          "id": "features-heading.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicația oferă fermierilor o soluție financiară completă, în care pot gestiona carduri, conturi, plăți, credite și tranzacții dintr-un singur loc.",
+            "en": "The app gives farmers a complete financial workspace where cards, accounts, payments, credit, and transactions live in one place."
+          }
+        }
+      ],
+      "template": "original-features-heading"
+    },
+    {
+      "id": "features-media",
+      "label": "Features / media",
+      "layout": "cs-fig-1x1-asym-left",
+      "fields": [
+        {
+          "id": "features-media.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/features-left.webp",
+            "en": "/media/work/agricover/en/features-left.webp"
+          }
+        },
+        {
+          "id": "features-media.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Carduri și acțiuni în Agricover Pay",
+            "en": "Cards and actions in Agricover Pay"
+          }
+        },
+        {
+          "id": "features-media.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "De la administrarea cardurilor și inițierea plăților până la accesarea creditelor și urmărirea tranzacțiilor, toate operațiunile importante rămân la îndemână. O experiență unitară, construită pentru ritmul real al unei ferme.",
+            "en": "From managing cards and starting payments to accessing credit and reviewing transactions, the critical actions stay close at hand. One coherent experience built for the real pace of farm work."
+          }
+        },
+        {
+          "id": "features-media.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/features-right.webp",
+            "en": "/media/work/agricover/en/features-right.webp"
+          }
+        },
+        {
+          "id": "features-media.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Portofel și tranzacții în Agricover Pay",
+            "en": "Wallet and transactions in Agricover Pay"
+          }
+        }
+      ],
+      "template": "original-features-media"
+    },
+    {
+      "id": "market-heading",
+      "label": "Farmers exchange / heading",
+      "layout": "cs-txt-main-left",
+      "fields": [
+        {
+          "id": "market-heading.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Bursa fermierilor",
+            "en": "Farmers exchange"
+          }
+        },
+        {
+          "id": "market-heading.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Bursa Fermierilor oferă acces rapid la informațiile de piață relevante pentru activitatea din fermă.",
+            "en": "Bursa Fermierilor gives fast access to market information relevant to farm operations."
+          }
+        }
+      ],
+      "template": "original-market-heading"
+    },
+    {
+      "id": "market-media",
+      "label": "Farmers exchange / media",
+      "layout": "cs-fig-1x2-asym-right",
+      "fields": [
+        {
+          "id": "market-media.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/market-left.webp",
+            "en": "/media/work/agricover/en/market-left.webp"
+          }
+        },
+        {
+          "id": "market-media.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Prețuri și bursă în Agricover Pay",
+            "en": "Market prices in Agricover Pay"
+          }
+        },
+        {
+          "id": "market-media.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/market-top-right.webp",
+            "en": "/media/work/agricover/en/market-top-right.webp"
+          }
+        },
+        {
+          "id": "market-media.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Card informativ piață",
+            "en": "Market info card"
+          }
+        },
+        {
+          "id": "market-media.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/market-bottom-right.webp",
+            "en": "/media/work/agricover/en/market-bottom-right.webp"
+          }
+        },
+        {
+          "id": "market-media.image-3-alt",
+          "label": "Image 3 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Detalii bursă și prețuri",
+            "en": "Market detail views"
+          }
+        },
+        {
+          "id": "market-media.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Într-un singur loc, utilizatorii pot urmări prețurile cerealelor, motorinei și îngrășămintelor, atât la nivel local, cât și pe bursă, pentru a lua decizii comerciale mai bine informate.",
+            "en": "In one place, users can follow grain, fuel, and fertilizer prices both locally and on the exchange, making better-informed commercial decisions."
+          }
+        }
+      ],
+      "template": "original-market-media"
+    },
+    {
+      "id": "credit-heading",
+      "label": "Credit / heading",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "credit-heading.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Credite",
+            "en": "Credit lines"
+          }
+        },
+        {
+          "id": "credit-heading.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Creditele devin mai ușor de înțeles și de administrat. Utilizatorii pot vedea dintr-o privire sumele de plată, scadențele curente și viitoare, precum și soldul rămas pentru fiecare linie de credit, informația esențială pentru decizii rapide.",
+            "en": "Credit becomes easier to understand and manage. Users can see due amounts, current and upcoming deadlines, and the remaining balance for each credit line at a glance."
+          }
+        }
+      ],
+      "template": "original-credit-heading"
+    },
+    {
+      "id": "credit-media",
+      "label": "Credit / media",
+      "layout": "cs-fig-1-asym-left",
+      "fields": [
+        {
+          "id": "credit-media.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/credit.webp",
+            "en": "/media/work/agricover/en/credit.webp"
+          }
+        },
+        {
+          "id": "credit-media.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Gestionarea creditelor în Agricover Pay",
+            "en": "Credit management in Agricover Pay"
+          }
+        },
+        {
+          "id": "credit-media.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Am organizat informația într-o ierarhie clară, care pune scadențele și sumele de plată în prim-plan. Interfața compactă oferă contextul necesar dintr-o privire și ghidează natural utilizatorul spre acțiunile importante.",
+            "en": "I organized the information into a clear hierarchy that puts due dates and payment amounts first. The compact interface keeps the necessary context visible and naturally guides users toward important actions."
+          }
+        }
+      ],
+      "template": "original-credit-media"
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard / draggable gallery",
+      "layout": "cs-int-drag",
+      "fields": [
+        {
+          "id": "dashboard.text-1",
+          "label": "Drag label",
+          "kind": "text",
+          "values": {
+            "ro": "Trage",
+            "en": "Drag"
+          }
+        },
+        {
+          "id": "dashboard.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/dashboard-left.webp",
+            "en": "/media/work/agricover/en/dashboard-left.webp"
+          }
+        },
+        {
+          "id": "dashboard.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Dashboard desktop Agricover Pay",
+            "en": "Agricover Pay desktop dashboard"
+          }
+        },
+        {
+          "id": "dashboard.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/dashboard-right.webp",
+            "en": "/media/work/agricover/en/dashboard-right.webp"
+          }
+        },
+        {
+          "id": "dashboard.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Dashboard mobil Agricover Pay",
+            "en": "Agricover Pay mobile dashboard"
+          }
+        }
+      ],
+      "template": "original-dashboard"
+    },
+    {
+      "id": "exchange",
+      "label": "Currency exchange",
+      "layout": "cs-fig-1x2-asym-right",
+      "fields": [
+        {
+          "id": "exchange.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/exchange-left.webp",
+            "en": "/media/work/agricover/en/exchange-left.webp"
+          }
+        },
+        {
+          "id": "exchange.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Schimb valutar în Agricover Pay",
+            "en": "Currency exchange in Agricover Pay"
+          }
+        },
+        {
+          "id": "exchange.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/exchange-top-right.webp",
+            "en": "/media/work/agricover/en/exchange-top-right.webp"
+          }
+        },
+        {
+          "id": "exchange.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Rezumat tranzacție schimb valutar",
+            "en": "Exchange transaction summary"
+          }
+        },
+        {
+          "id": "exchange.image-3-src",
+          "label": "Image 3",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/exchange-bottom-right.webp",
+            "en": "/media/work/agricover/en/exchange-bottom-right.webp"
+          }
+        },
+        {
+          "id": "exchange.image-3-alt",
+          "label": "Image 3 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Drawer schimb valutar",
+            "en": "Exchange drawer"
+          }
+        }
+      ],
+      "template": "original-exchange"
+    },
+    {
+      "id": "invoices-heading",
+      "label": "Invoices / heading",
+      "layout": "cs-txt-main-right",
+      "fields": [
+        {
+          "id": "invoices-heading.text-1",
+          "label": "Eyebrow",
+          "kind": "text",
+          "values": {
+            "ro": "Facturi",
+            "en": "Invoices"
+          }
+        },
+        {
+          "id": "invoices-heading.text-2",
+          "label": "Heading",
+          "kind": "text",
+          "values": {
+            "ro": "Facturile sunt centralizate pentru consultare și plată direct din aplicație, integral sau parțial, în funcție de nevoile fermei. În același spațiu, utilizatorii își pot urmări documentele și vor putea semna contractele de credit, fără drumuri suplimentare.",
+            "en": "Invoices are centralized for review and payment directly in the app, in full or in part depending on the farm's needs. In the same space, users can keep track of documents and eventually sign credit contracts without extra trips."
+          }
+        }
+      ],
+      "template": "original-invoices-heading"
+    },
+    {
+      "id": "invoices-media",
+      "label": "Invoices / media",
+      "layout": "cs-fig-1x1-left",
+      "fields": [
+        {
+          "id": "invoices-media.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/invoices-left.webp",
+            "en": "/media/work/agricover/en/invoices-left.webp"
+          }
+        },
+        {
+          "id": "invoices-media.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Facturi în Agricover Pay",
+            "en": "Invoices in Agricover Pay"
+          }
+        },
+        {
+          "id": "invoices-media.image-2-src",
+          "label": "Image 2",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/invoices-right.webp",
+            "en": "/media/work/agricover/en/invoices-right.webp"
+          }
+        },
+        {
+          "id": "invoices-media.image-2-alt",
+          "label": "Image 2 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Documente în Agricover Pay",
+            "en": "Documents in Agricover Pay"
+          }
+        }
+      ],
+      "template": "original-invoices-media"
+    },
+    {
+      "id": "contract-signing",
+      "label": "Contract signing",
+      "layout": "cs-fig-1-asym-right",
+      "fields": [
+        {
+          "id": "contract-signing.image-1-src",
+          "label": "Image 1",
+          "kind": "image",
+          "values": {
+            "ro": "/media/work/agricover/contract-signing.webp",
+            "en": "/media/work/agricover/contract-signing.webp"
+          }
+        },
+        {
+          "id": "contract-signing.image-1-alt",
+          "label": "Image 1 alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "Semnarea documentelor în Agricover Pay",
+            "en": "Signing documents in Agricover Pay"
+          }
+        },
+        {
+          "id": "contract-signing.text-1",
+          "label": "Description",
+          "kind": "text",
+          "values": {
+            "ro": "Semnarea unei oferte sau a unui contract de creditare devine simplă și rapidă. Utilizatorii pot parcurge documentele, confirma acordul și finaliza procesul direct din aplicație, fără drumuri suplimentare sau pași inutili.",
+            "en": "Signing a financing offer or credit contract becomes simple and fast. Users can review the documents, confirm their agreement, and complete the process directly in the app without extra trips or unnecessary steps."
+          }
+        }
+      ],
+      "template": "original-contract-signing"
+    }
+  ]
+}

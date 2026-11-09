@@ -1,0 +1,1762 @@
+{
+  "original-hero": {
+    "label": "Project overview / original",
+    "group": "Original layouts",
+    "layout": "project-hero",
+    "file": "sections/original-hero.html",
+    "grid": false,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Project title",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Type",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-3",
+        "label": "Type value",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-4",
+        "label": "Client",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-5",
+        "label": "Client value",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-6",
+        "label": "Stage",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-7",
+        "label": "Stage value",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-8",
+        "label": "Services",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-9",
+        "label": "Services value",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-10",
+        "label": "Year",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-11",
+        "label": "Year value",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "video-1-src",
+        "label": "Video 1",
+        "kind": "video",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-introduction": {
+    "label": "Introduction / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-right",
+    "file": "sections/original-introduction.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-overview": {
+    "label": "Product context / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1-asym-left",
+    "file": "sections/original-overview.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "video-1-src",
+        "label": "Video 1",
+        "kind": "video",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-onboarding-heading": {
+    "label": "Onboarding / heading / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-right",
+    "file": "sections/original-onboarding-heading.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-onboarding-media": {
+    "label": "Onboarding / media / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1x1-left cs-fig-1x1-onboarding",
+    "file": "sections/original-onboarding-media.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "video-1-src",
+        "label": "Video 1",
+        "kind": "video",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-wallet-heading": {
+    "label": "Wallet / heading / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-right",
+    "file": "sections/original-wallet-heading.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-wallet-media": {
+    "label": "Wallet / media / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1-full-right",
+    "file": "sections/original-wallet-media.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-features-heading": {
+    "label": "Features / heading / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-left",
+    "file": "sections/original-features-heading.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-features-media": {
+    "label": "Features / media / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1x1-asym-left",
+    "file": "sections/original-features-media.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-market-heading": {
+    "label": "Farmers exchange / heading / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-left",
+    "file": "sections/original-market-heading.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-market-media": {
+    "label": "Farmers exchange / media / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1x2-asym-right",
+    "file": "sections/original-market-media.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-3-src",
+        "label": "Image 3",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-3-alt",
+        "label": "Image 3 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-credit-heading": {
+    "label": "Credit / heading / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-right",
+    "file": "sections/original-credit-heading.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-credit-media": {
+    "label": "Credit / media / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1-asym-left",
+    "file": "sections/original-credit-media.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-dashboard": {
+    "label": "Dashboard / draggable gallery / original",
+    "group": "Original layouts",
+    "layout": "cs-int-drag",
+    "file": "sections/original-dashboard.html",
+    "grid": false,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Drag label",
+        "kind": "text",
+        "defaults": {
+          "ro": "Trage",
+          "en": "Drag"
+        },
+        "required": false
+      },
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-exchange": {
+    "label": "Currency exchange / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1x2-asym-right",
+    "file": "sections/original-exchange.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-3-src",
+        "label": "Image 3",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-3-alt",
+        "label": "Image 3 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-invoices-heading": {
+    "label": "Invoices / heading / original",
+    "group": "Original layouts",
+    "layout": "cs-txt-main-right",
+    "file": "sections/original-invoices-heading.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "original-invoices-media": {
+    "label": "Invoices / media / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1x1-left",
+    "file": "sections/original-invoices-media.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "original-contract-signing": {
+    "label": "Contract signing / original",
+    "group": "Original layouts",
+    "layout": "cs-fig-1-asym-right",
+    "file": "sections/original-contract-signing.html",
+    "grid": true,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "text-right": {
+    "label": "Text / aligned right",
+    "group": "Text",
+    "layout": "cs-txt-main-right",
+    "file": "sections/text-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "text-left": {
+    "label": "Text / aligned left",
+    "group": "Text",
+    "layout": "cs-txt-main-left",
+    "file": "sections/text-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Eyebrow",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "Heading",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "image-full-right": {
+    "label": "Full-width image / caption right",
+    "group": "Single visual",
+    "layout": "cs-fig-1-full-right",
+    "file": "sections/image-full-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "image-full-left": {
+    "label": "Full-width image / caption left",
+    "group": "Single visual",
+    "layout": "cs-fig-1-full-left",
+    "file": "sections/image-full-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "image-asym-left": {
+    "label": "Image + text / caption left",
+    "group": "Single visual",
+    "layout": "cs-fig-1-asym-left",
+    "file": "sections/image-asym-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "image-asym-right": {
+    "label": "Image + text / caption right",
+    "group": "Single visual",
+    "layout": "cs-fig-1-asym-right",
+    "file": "sections/image-asym-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "video-asym-left": {
+    "label": "Video + text / caption left",
+    "group": "Single visual",
+    "layout": "cs-fig-1-asym-left",
+    "file": "sections/video-asym-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "video-1-src",
+        "label": "Video 1",
+        "kind": "video",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "video-asym-right": {
+    "label": "Video + text / caption right",
+    "group": "Single visual",
+    "layout": "cs-fig-1-asym-right",
+    "file": "sections/video-asym-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "video-1-src",
+        "label": "Video 1",
+        "kind": "video",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      }
+    ]
+  },
+  "pair-images-left": {
+    "label": "Two images / equal columns",
+    "group": "Two visuals",
+    "layout": "cs-fig-1x1-left",
+    "file": "sections/pair-images-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "pair-images-right": {
+    "label": "Two images / aligned right",
+    "group": "Two visuals",
+    "layout": "cs-fig-1x1-right",
+    "file": "sections/pair-images-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "pair-onboarding": {
+    "label": "Portrait image + video / Agricover fit",
+    "group": "Two visuals",
+    "layout": "cs-fig-1x1-left cs-fig-1x1-onboarding",
+    "file": "sections/pair-onboarding.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "video-1-src",
+        "label": "Video 1",
+        "kind": "video",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "pair-asym-left": {
+    "label": "Two images / narrow left with caption",
+    "group": "Two visuals",
+    "layout": "cs-fig-1x1-asym-left",
+    "file": "sections/pair-asym-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "pair-asym-right": {
+    "label": "Two images / narrow right with caption",
+    "group": "Two visuals",
+    "layout": "cs-fig-1x1-asym-right",
+    "file": "sections/pair-asym-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "triple-right": {
+    "label": "One large + two stacked / caption right",
+    "group": "Three visuals",
+    "layout": "cs-fig-1x2-asym-right",
+    "file": "sections/triple-right.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-3-src",
+        "label": "Image 3",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-3-alt",
+        "label": "Image 3 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "triple-left": {
+    "label": "One large + two stacked / caption left",
+    "group": "Three visuals",
+    "layout": "cs-fig-1x2-asym-left",
+    "file": "sections/triple-left.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-3-src",
+        "label": "Image 3",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-3-alt",
+        "label": "Image 3 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "text-1",
+        "label": "Description",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "gallery": {
+    "label": "Draggable image gallery",
+    "group": "Interactive",
+    "layout": "cs-int-drag",
+    "file": "sections/gallery.html",
+    "grid": false,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Drag label",
+        "kind": "text",
+        "defaults": {
+          "ro": "Trage",
+          "en": "Drag"
+        },
+        "required": false
+      },
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "compare": {
+    "label": "Before / after image comparison",
+    "group": "Interactive",
+    "layout": "cs-int-compare",
+    "file": "sections/compare.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Before label",
+        "kind": "text",
+        "defaults": {
+          "ro": "Înainte",
+          "en": "Before"
+        },
+        "required": false
+      },
+      {
+        "key": "text-2",
+        "label": "After label",
+        "kind": "text",
+        "defaults": {
+          "ro": "După",
+          "en": "After"
+        },
+        "required": false
+      },
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-2-src",
+        "label": "Image 2",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-2-alt",
+        "label": "Image 2 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  },
+  "testimonial": {
+    "label": "Testimonial + portrait",
+    "group": "Text",
+    "layout": "cs-testimonial",
+    "file": "sections/testimonial.html",
+    "grid": true,
+    "hidden": false,
+    "fields": [
+      {
+        "key": "text-1",
+        "label": "Quote",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "text-2",
+        "label": "Name",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "text-3",
+        "label": "Role",
+        "kind": "text",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      },
+      {
+        "key": "image-1-src",
+        "label": "Image 1",
+        "kind": "image",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": true
+      },
+      {
+        "key": "image-1-alt",
+        "label": "Image 1 alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        },
+        "required": false
+      }
+    ]
+  }
+}

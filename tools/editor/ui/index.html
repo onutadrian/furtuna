@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>FURTUNA / Local editor</title>
+    <link rel="icon" href="/media/home/adrian.webp" type="image/webp">
+    <link rel="stylesheet" href="/__editor/editor.css">
+    <script src="/__editor/editor.js" defer></script>
+</head>
+<body>
+    <header class="workspace-header">
+        <div class="workspace-brand"><img src="/media/furtunalogo.svg" alt="FURTUNA"><span>Content editor</span></div>
+        <div class="workspace-actions">
+            <div class="history-actions"><button class="button button--quiet" id="undo" disabled>Undo</button><button class="button button--quiet" id="redo" disabled>Redo</button></div>
+            <span class="save-status" id="save-status" role="status">Loading content</span>
+            <button class="button button--quiet" id="discard" disabled>Discard edits</button>
+            <button class="button button--primary" id="save" disabled>Save locally <kbd>&#8984; S</kbd></button>
+        </div>
+    </header>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="workspace" id="workspace" aria-busy="true">
+        <aside class="outline" aria-label="Project sections">
+            <div class="outline-heading"><span class="eyebrow">Case study / 01</span><h1>Agricover Pay</h1><p>One layout. Two languages.</p></div>
+            <div class="outline-label"><span>Sections</span><span id="section-count"></span></div>
+            <button id="add-section" class="button button--outline add-section">+ Add section</button>
+            <nav id="sections" aria-label="Choose a section"></nav>
+            <div class="outline-footer"><span class="local-indicator"></span><p>Only on your Mac.<br>Nothing is published here.</p></div>
+        </aside>
+
+        <main class="content-panel">
+            <div class="content-toolbar"><span class="eyebrow">Editing language</span><div class="segmented" role="group" aria-label="Editing language"><button id="language-ro" aria-pressed="true">RO</button><button id="language-en" aria-pressed="false">EN</button></div></div>
+            <div class="form-scroll" id="form-scroll"><div class="section-heading"><span class="eyebrow" id="section-number"></span><h2 id="section-title">Loading your content...</h2><p id="section-layout" class="layout-label"></p></div><div id="section-controls" class="section-controls"></div><form id="fields" autocomplete="off"></form></div>
+            <div class="content-footnote">Plain text, with the design taken care of.<br>Line wrapping follows the page layout.</div>
+        </main>
+
+        <section class="preview-panel" aria-label="Case study preview">
+            <div class="preview-toolbar"><div><span class="eyebrow">Page preview</span><span id="preview-state" class="preview-state">Your current layout</span></div><div class="preview-actions"><div class="segmented" role="group" aria-label="Preview size"><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button></div><button id="refresh-preview" class="button button--outline">Refresh preview</button><a id="open-preview" class="preview-open" target="_blank" rel="noopener" aria-disabled="true">Open</a></div></div>
+            <div class="preview-viewport" id="preview-viewport"><iframe id="preview" title="Agricover case study draft preview" sandbox="allow-scripts allow-same-origin"></iframe><div class="preview-loading" id="preview-loading">Preparing your preview...</div></div>
+            <div class="preview-footnote"><span id="preview-language">Romanian preview</span><span>Draft preview does not save your changes.</span></div>
+        </section>
+    </div>
+
+    <dialog id="media-library" aria-labelledby="library-title"><div class="library-heading"><div><span class="eyebrow">Existing project assets</span><h2 id="library-title">Choose media</h2></div><button class="button button--outline" id="close-library">Close</button></div><label class="library-search-label" for="media-search">Search files or folders</label><input id="media-search" type="search" placeholder="Try agricover, onboarding, or wallet"><p id="library-status" role="status"></p><div id="media-results" class="media-results"></div></dialog>
+    <dialog id="section-library" aria-labelledby="section-library-title"><div class="library-heading"><div><span class="eyebrow">Your existing design system</span><h2 id="section-library-title">Insert a section</h2></div><button class="button button--outline" id="close-section-library">Close</button></div><div class="insertion-controls"><label for="insert-placement">Position</label><select id="insert-placement"><option value="after">After the selected section</option><option value="before">Before the selected section</option></select><span>Structure is shared by RO and EN.</span></div><div id="section-layouts" class="section-layouts"></div></dialog>
+</body>
+</html>

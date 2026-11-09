@@ -4345,4 +4345,69 @@ footer ._logo {
   object-fit: cover;
 }
 
+@media screen and (max-width: 1024px) {
+  .project-hero ._project-metas {
+    grid-column: 1/-1;
+    min-width: 0;
+    text-align: left;
+  }
+  .cs-txt-main-left,
+  .cs-txt-main-right {
+    grid-column: 1/-1;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .cs-txt-main-left > ._content,
+  .cs-txt-main-right > ._content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    text-align: left;
+  }
+  .cs-fig-1-full-left > ._content,
+  .cs-fig-1-full-right > ._content,
+  .cs-fig-1-asym-left > ._content,
+  .cs-fig-1-asym-right > ._content,
+  .cs-fig-1x1-left > ._content,
+  .cs-fig-1x1-right > ._content,
+  .cs-fig-1x1-asym-left > ._content,
+  .cs-fig-1x1-asym-right > ._content,
+  .cs-fig-1x2-asym-left > ._content,
+  .cs-fig-1x2-asym-right > ._content,
+  .cs-testimonial > ._content {
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+    text-align: left;
+  }
+  .cs-fig-1-full-left > ._content ._description,
+  .cs-fig-1-full-right > ._content ._description,
+  .cs-fig-1-asym-left > ._content ._description,
+  .cs-fig-1-asym-right > ._content ._description,
+  .cs-fig-1x1-left > ._content ._description,
+  .cs-fig-1x1-right > ._content ._description,
+  .cs-fig-1x1-asym-left > ._content ._description,
+  .cs-fig-1x1-asym-right > ._content ._description,
+  .cs-fig-1x2-asym-left > ._content ._description,
+  .cs-fig-1x2-asym-right > ._content ._description,
+  .cs-testimonial > ._content ._description {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-left: 0;
+    text-align: left;
+  }
+  .cs-fig-1x1-asym-left > ._content > ._left,
+  .cs-fig-1x1-asym-left > ._content > ._right,
+  .cs-fig-1x1-asym-right > ._content > ._left,
+  .cs-fig-1x1-asym-right > ._content > ._right,
+  .cs-testimonial > ._content > ._left,
+  .cs-testimonial > ._content > ._right {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    align-items: stretch;
+  }
+}
+
 /*# sourceMappingURL=style.css.map */

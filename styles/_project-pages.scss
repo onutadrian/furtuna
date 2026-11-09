@@ -1126,3 +1126,65 @@
         }
     }
 }
+
+// Mobile reading layout replaces desktop left/right text composition.
+@include mobile() {
+    .project-hero ._project-metas {
+        grid-column: 1 / -1;
+        min-width: 0;
+        text-align: left;
+    }
+
+    .cs-txt-main-left,
+    .cs-txt-main-right {
+        grid-column: 1 / -1;
+        min-width: 0;
+        justify-content: flex-start;
+
+        > ._content {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            text-align: left;
+        }
+    }
+
+    .cs-fig-1-full-left,
+    .cs-fig-1-full-right,
+    .cs-fig-1-asym-left,
+    .cs-fig-1-asym-right,
+    .cs-fig-1x1-left,
+    .cs-fig-1x1-right,
+    .cs-fig-1x1-asym-left,
+    .cs-fig-1x1-asym-right,
+    .cs-fig-1x2-asym-left,
+    .cs-fig-1x2-asym-right,
+    .cs-testimonial {
+        > ._content {
+            width: 100%;
+            min-width: 0;
+            align-items: stretch;
+            text-align: left;
+
+            ._description {
+                width: 100%;
+                max-width: none;
+                min-width: 0;
+                margin-left: 0;
+                text-align: left;
+            }
+        }
+    }
+
+    .cs-fig-1x1-asym-left,
+    .cs-fig-1x1-asym-right,
+    .cs-testimonial {
+        > ._content > ._left,
+        > ._content > ._right {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            align-items: stretch;
+        }
+    }
+}
