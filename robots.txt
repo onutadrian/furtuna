@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /__editor
+Disallow: /content/
+Disallow: /tools/
+Disallow: /.git/
+
+Sitemap: https://furtuna.ro/sitemap.xml

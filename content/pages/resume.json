@@ -17,14 +17,14 @@
   },
   "seo": {
     "ro": {
-      "title": "FURTUNA - CV",
-      "description": "Parcurs profesional, colaborari si scris despre product design, de la roluri full-time la consultanta si contracte.",
-      "image": "/media/og-image.webp"
+      "title": "CV și experiență | Adrian Furtuna",
+      "description": "Experiența profesională a lui Adrian Furtuna în product design: roluri, proiecte de consultanță și articole.",
+      "image": "/media/home/adrian.webp"
     },
     "en": {
-      "title": "FURTUNA - Resume",
-      "description": "Work history, contracts, and writing about product design, from full-time roles to consulting engagements.",
-      "image": "/media/og-image.webp"
+      "title": "Resume and Experience | Adrian Furtuna",
+      "description": "Adrian Furtuna’s product design experience, including full-time roles, consulting engagements, and writing.",
+      "image": "/media/home/adrian.webp"
     }
   },
   "sections": [

@@ -3,7 +3,6 @@
   "project": "prototype-identity-study",
   "name": "Identity study",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "identity-study",
   "gallery_originals": {
     "ro": {
@@ -42,23 +41,23 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/identity-study/index.html",
+    "en": "en/playground/identity-study/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-identity-study.ro.html",
-    "en": "pages/prototype-identity-study.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {
       "title": "FURTUNA - Studiu de identitate",
       "description": "M-am jucat în Photoshop ca să testez un banner de anunț.",
-      "image": "/media/og-image.webp"
+      "image": "/media/playground/furtuna0525.webp"
     },
     "en": {
       "title": "FURTUNA - Identity study",
       "description": "Played around in Photoshop to test an announcement banner",
-      "image": "/media/og-image.webp"
+      "image": "/media/playground/furtuna0525.webp"
     }
   },
   "sections": [

@@ -514,302 +514,250 @@ body {
     }
 }
 
+// The 1440px editorial grid is shared by the home header, content and footer.
+.home-page .width-limiter-home,
+.header-wrapper--home .width-limiter-home {
+    width: calc(100% - clamp(2rem, 6vw, 6rem));
+    max-width: 90rem;
+    padding: 0;
+}
+
 .home-hero {
-    position: relative;
-    height: min(100vh, 66.875rem);
-    min-height: 42rem;
-    overflow: clip;
-    display: flex;
-    align-items: flex-end;
-    color: #ffffff;
-
-    @include mobile() {
-        height: auto;
-        min-height: 100svh;
-        min-height: 100dvh;
-    }
-
-    ._background {
-        position: absolute;
-        inset: 0;
-    }
-
-    ._background {
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-    }
-
-    .width-limiter-home {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-    }
+    color: $black;
+    padding: clamp(8.5rem, 12.66vw, 15.1875rem) 0 4.5rem;
 
     .homepage-hero {
-        width: 100%;
-        max-width: 102.75rem;
-        margin: 0 auto;
-        padding: 0 0 1.5rem 0;
         display: flex;
         flex-direction: column;
-        gap: 8.625rem;
+        gap: 3rem;
+    }
 
-        @include mobile() {
-            gap: $sp48;
-            padding-bottom: $sp16;
-        }
+    .hero-title {
+        max-width: 71.5625rem;
+        font: 500 clamp(3.5rem, 6.3vw, 6rem)/1.2 'mainfont', sans-serif;
+        letter-spacing: .01em;
+        text-box: trim-both cap alphabetic;
+    }
 
-        ._heading {
-            font-family: 'mainfont', sans-serif;
-            font-size: clamp(4.5rem, 8.1vw, 9.875rem);
-            font-weight: 500;
-            line-height: 0.95;
-            letter-spacing: 0.02rem;
-            max-width: none;
-            text-align: left;
-            overflow: visible;
+    ._supporting-copy {
+        align-self: flex-end;
+        max-width: 19.3125rem;
+        @include book-20;
+        line-height: 1.3;
+        text-box: trim-both cap alphabetic;
+    }
 
-            @include mobile() {
-                font-size: 3.25rem;
-                line-height: 0.98;
-            }
-        }
+    @media (max-width: 640px) {
+        padding: 7.5rem 0 2.5rem;
 
-        .hero-title {
-            font-size: 9.875rem;
-            font-style: normal;
-            font-weight: 700;
-            line-height: 9.375rem;
-            letter-spacing: 0.09875rem;
-
-            @media screen and (max-width: 1600px) {
-                font-size: clamp(4.625rem, 8.6vw, 8.5rem);
-                line-height: 0.95;
-                letter-spacing: 0.04rem;
-            }
-
-            @include mobile() {
-                font-size: 3.5rem;
-                line-height: 0.98;
-                letter-spacing: 0.02rem;
-            }
-        }
-
-        ._supporting-copy {
-            align-self: flex-end;
-            max-width: 29.5rem;
-            @include book-20;
-            line-height: 1.3;
-
-            @include mobile() {
-                align-self: flex-start;
-                max-width: 18rem;
-                font-size: 1rem;
-            }
-        }
+        .homepage-hero { gap: 1.75rem; }
+        .hero-title { font-size: clamp(2.5rem, 9.5vw, 3.5rem); }
+        ._supporting-copy { align-self: flex-start; font-size: 1rem; }
     }
 }
 
-.home-intro {
-    padding: 0;
+.home-showcase {
+    position: relative;
+    background: #14141a;
+    overflow: clip;
+}
 
-    @include mobile() {
-        padding: $sp80 0 $sp72 0;
+.home-showcase-track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &:focus-visible { outline: 2px solid $yellow; outline-offset: -2px; }
+}
+
+.home-showcase-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
+}
+
+.home-showcase-progress {
+    position: absolute;
+    inset: 0 0 auto;
+    height: .25rem;
+    background: $accentblue;
+    pointer-events: none;
+
+    span {
+        display: block;
+        height: 100%;
+        background: $blue;
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+}
+
+.home-showcase-cursor {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: grid;
+    place-items: center;
+    width: clamp(4.5rem, 7vw, 7.875rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: $yellow;
+    color: #111;
+    pointer-events: none;
+
+    &[hidden] { display: none; }
+    &.is-pressed { background: #111; color: $yellow; }
+    svg { width: 55.7%; }
+    &[data-direction="previous"] svg { transform: scaleX(-1); }
+}
+
+.home-showcase.has-cursor .home-showcase-track { cursor: none; }
+
+.home-showcase-playback {
+    position: absolute;
+    inset: auto 1rem 1rem auto;
+    padding: .65rem 1rem;
+    border: 0;
+    background: $yellow;
+    color: #111;
+    opacity: 0;
+    pointer-events: none;
+
+    &:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid #111; }
+}
+
+.home-intro {
+    padding: clamp(4rem, 8.333vw, 10rem) 0;
 
     ._content {
         display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        align-items: start;
-        column-gap: $sp24;
-        min-height: 51.125rem;
-        padding: 9.625rem 0;
-
-        @include mobile() {
-            grid-template-columns: 1fr;
-            gap: $sp40;
-            min-height: 0;
-            padding: 0;
-        }
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 7.083vw, 8.5rem) 1.5rem;
     }
 
     .home-intro-title {
-        grid-column: 3 / span 8;
-        font-family: 'mainfont', sans-serif;
-        font-size: 6rem;
-        font-weight: 400;
-        line-height: 1;
+        grid-column: 1 / -1;
+        font: 400 clamp(3.25rem, 6.3vw, 6rem)/1 'mainfont', sans-serif;
         color: #684d4d;
-        max-width: 56.375rem;
-
-        @include mobile() {
-            grid-column: 1;
-            font-size: 2.625rem;
-            line-height: 1;
-            max-width: 100%;
-        }
+        text-box: trim-both cap alphabetic;
     }
 
     .home-intro-copy {
-        grid-column: 7 / span 5;
-        justify-self: end;
-        align-self: start;
-        font-family: 'mainfont', sans-serif;
-        font-size: 2rem;
-        font-weight: 400;
-        line-height: 1.2;
+        grid-column: 2;
+        font: 400 clamp(1.25rem, 2.3vw, 2.25rem)/1.2 'mainfont', sans-serif;
         color: $gray40;
-        max-width: 43.5rem;
-        margin-top: 10rem;
+        text-box: trim-both cap alphabetic;
+    }
 
-        @include mobile() {
-            grid-column: 1;
-            justify-self: start;
-            @include book-20;
-            line-height: 1.25;
-            max-width: 100%;
-            margin-top: 0;
-        }
+    @media (max-width: 640px) {
+        ._content { grid-template-columns: 1fr; }
+        .home-intro-title { font-size: 2.625rem; }
+        .home-intro-copy { grid-column: 1; }
     }
 }
 
 .home-social-proof {
-    padding-bottom: 9.6875rem;
-
-    @include mobile() {
-        padding-bottom: $sp80;
-    }
+    padding: clamp(4rem, 8.07vw, 9.6875rem) 0;
 
     ._logos {
         display: flex;
-        align-items: center;
+        flex-wrap: wrap;
         justify-content: space-between;
-        gap: $sp48;
+        align-items: center;
+        gap: 2rem;
         width: 81.625rem;
         max-width: 100%;
         margin: 0 auto;
+    }
 
-        @include mobile() {
-            flex-wrap: wrap;
-            justify-content: start;
-            gap: $sp32 $sp40;
-        }
+    img { width: auto; max-width: 8.3125rem; max-height: 3.3125rem; }
 
-        img {
-            max-height: 3.25rem;
-            width: auto;
-
-            @include mobile() {
-                max-height: 1.75rem;
-            }
-        }
+    @media (max-width: 640px) {
+        ._logos { justify-content: center; gap: 1.5rem 2rem; }
+        img { max-width: 6rem; max-height: 2rem; }
     }
 }
 
-.home-featured-projects {
-    padding-bottom: 9.6875rem;
+.home-featured-projects ._grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
 
-    @include mobile() {
-        padding-bottom: $sp80;
-    }
-
-    ._grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8rem 1.5rem;
-
-        @include mobile() {
-            grid-template-columns: 1fr;
-            gap: $sp48;
-        }
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+        row-gap: 2rem;
     }
 }
 
 .home-project-card {
     display: block;
+    min-width: 0;
 
-    &--full {
-        grid-column: 1 / -1;
-    }
+    &--full { grid-column: 1 / -1; }
+    &:focus-visible { outline: 2px solid #684d4d; outline-offset: .25rem; }
 
     ._media {
-        position: relative;
+        aspect-ratio: 708 / 731;
         overflow: hidden;
-        margin-bottom: 1.75rem;
+        margin-bottom: 1.5rem;
         background: #f3f3f3;
 
-        img,
-        video {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-        }
-
-        ._transition-video {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            pointer-events: none;
-        }
+        img { width: 100%; height: 100%; display: block; object-fit: cover; }
     }
 
-    &--half ._media {
-        aspect-ratio: 974 / 730.77;
-    }
+    &--full ._media { aspect-ratio: 1440 / 731; }
 
-    &--full ._media {
-        aspect-ratio: 1972 / 920;
-    }
-
-    ._meta {
-        width: 19.3125rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        color: #000000;
-
-        @include mobile() {
-            width: 100%;
-            gap: $sp8;
-        }
-    }
-
+    ._meta,
     ._heading-group {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
     }
+
+    ._meta { gap: 1rem; color: #000; }
+    ._heading-group { gap: .5rem; }
 
     ._client,
     ._description {
         @include book-16;
-        letter-spacing: 0.02rem;
+        letter-spacing: .02em;
+        text-box: trim-both cap alphabetic;
     }
 
     ._title {
         @include medium-16;
-        letter-spacing: 0.02rem;
+        letter-spacing: .02em;
+        text-box: trim-both cap alphabetic;
     }
+
+    &:hover ._title { text-decoration: underline; text-underline-offset: .15em; }
 }
 
-.home-view-all {
-    display: block;
-    width: fit-content;
-    margin: 8rem auto 0 auto;
-    @include medium-20;
-    line-height: 1.3;
+.home-page .home-footer {
+    padding: 1.5rem 0;
 
-    @include mobile() {
-        margin-top: $sp56;
+    ._content { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    ._info { display: grid; grid-template-rows: auto auto 1fr; min-height: 0; gap: 0; }
+    ._socials { margin-top: 5rem; }
+    ._legal { align-self: end; width: fit-content; text-align: right; }
+    ._artworks { grid-column: span 2; gap: 2rem; }
+    ._artwork { min-height: 0; aspect-ratio: 459 / 890; }
+
+    @media (max-width: 800px) {
+        ._content { grid-template-columns: 1fr; gap: 2rem; }
+        ._info { gap: 2rem; }
+        ._socials { margin-top: 0; }
+        ._artworks { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        ._legal { text-align: left; }
     }
 }
 
@@ -2693,10 +2641,12 @@ footer {
     }
 }
 
-.is-webgl-ready .playground-webgl-item--media.is-webgl-media-ready {
+.is-webgl-pending .playground-webgl-item--media,
+.is-webgl-ready .playground-webgl-item--media:not(.is-webgl-media-failed) {
     img,
     video {
         opacity: 0;
+        transition: none;
     }
 }
 
@@ -2778,4 +2728,18 @@ footer {
     height: 100%;
     display: block;
     object-fit: cover;
+}
+
+[data-playground-detail-static] .playground-detail-media-shell {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+[data-playground-detail-static] .playground-detail-media {
+  height: auto;
+  max-height: max(16rem, calc(100svh - 13rem));
+  object-fit: contain;
 }

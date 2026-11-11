@@ -10,7 +10,7 @@ If that address is already in use by this editor, open it in your browser instea
 
 ## Connected Pages
 
-Under **Your website**, open the dropdown showing the current page to switch between all six case studies, the homepage, CV/Resume, Projects, Playground, and eleven prototype entries. Romanian and English are stored independently. The imports preserve the existing page bodies, including layout, copy, media, and animation hooks.
+Under **Page**, open the dropdown showing the current page to switch between all six case studies, the homepage, CV/Resume, Projects, Playground, and eleven prototype entries. Romanian and English are stored independently. The imports preserve the existing page bodies, including layout, copy, media, and animation hooks.
 
 Case studies support reordering, adding, duplicating, removing, renaming, and changing sections using 18 layouts from the existing design system. The project overview stays first; case-study navigation and footer remain protected. Main pages and prototype entries support text, media, and link editing inside their existing layouts, not case-study section composition. Footer content on main pages is editable per page; there is not yet a shared global header/footer settings panel.
 
@@ -24,7 +24,7 @@ Case studies support reordering, adding, duplicating, removing, renaming, and ch
 
 ## Compose A Page
 
-- Select a section in the preview or the outline. The preview shows a contextual toolbar; the left panel includes the same actions and a section-type dropdown.
+- Select a section in the preview or the outline. The preview shows a blue selection box and a six-icon action bar for case studies. Change a section's layout using the section-type dropdown in the left panel.
 - Text-section outlines and the toolbar follow the actual left- or right-aligned text container, not the wider grid row. This is preview-only; the public layout is unchanged.
 - Drag its handle in the outline or preview to reorder. Move up/down buttons provide an alternative.
 - **Insert** opens the visual section library. Choose whether to insert before or after the selected section, then pick a layout. **Add section** opens the same library.
@@ -35,7 +35,7 @@ Case studies support reordering, adding, duplicating, removing, renaming, and ch
 
 New sections start with empty content, not borrowed testimonials or images from another project. Blank media appears as a draft placeholder. Saving is blocked until required fields and media are supplied in both languages. Inserting and changing layouts refreshes the preview automatically; ordinary left-panel typing still uses the Refresh preview button.
 
-Desktop preview uses a 1440px layout scaled to fit. Mobile preview uses 390px. Changing size reloads the preview so SplitText recalculates its line wrappers correctly. Use **Open** for an unscaled preview in a separate tab (without editing controls). Preview links are disabled to keep you in the case study; preview analytics and cookie banners are suppressed. Public pages retain their original behavior. Inline editing supports plain text; pasted line breaks are normalized to spaces within the edited paragraph.
+Desktop preview fills the available pane at its actual width. Mobile preview uses a 390px layout, scaled down only when needed. Switching modes reloads the preview so SplitText recalculates its line wrappers correctly. Use **Open** for a preview in a separate tab (without editing controls). Preview links are disabled to keep you in the case study; preview analytics and cookie banners are suppressed. Public pages retain their original behavior. Inline editing supports plain text; pasted line breaks are normalized to spaces within the edited paragraph.
 
 Media browsing selects existing local files; it does not upload, convert, resize, or delete them. Selecting an untracked file does not add it to Git. New assets still need to be committed when publishing. Paragraph fields accept plain text, not HTML; the page controls visual line wrapping.
 
@@ -47,9 +47,13 @@ Blank drafts appear in the page selector with `/ draft`. They can be previewed b
 
 ## Edit Prototypes
 
-Pick an entry from the **Prototypes** group, or click its media in the main Playground preview. Each entry has a detail heading, description, gallery label, media, and alternative text. The separate gallery label preserves intentional differences from the detail title. Saving an entry updates the shared runtime data and both gallery pages without changing the existing detail routes or transitions. Main Playground copy is edited separately through the Playground page.
+Pick an entry from the **Prototypes** group, or click its media in the main Playground preview. Each entry has a detail heading, description, gallery label, media, and alternative text. Saving updates both static detail pages, the gallery, and the runtime data used by old bookmarks. The current detail URLs are `/playground/<item>/` and `/en/playground/<item>/`. Older `detail/?item=...` URLs still work but are not indexable. Main Playground copy is edited separately through the Playground page.
 
-Prototype details still use the existing JavaScript-filled generic page. Unique static detail pages and per-entry search metadata belong to the upcoming SEO phase; the editor does not claim to solve that yet.
+## Search And Sharing
+
+Edit the title, description, and sharing image in **Search & sharing**. Published pages get clean canonical URLs, reciprocal language links, and structured data generated from the same content. `robots.txt` points crawlers at the generated `sitemap.xml`; local drafts and legacy duplicate routes are excluded. Public search crawlers can access the portfolio; the file does not set a separate AI-training policy.
+
+After deployment, submit `https://furtuna.ro/sitemap.xml` in Search Console. Check URL Inspection on the homepage, a case study, and a prototype before measuring indexing or search performance.
 
 ## Files And Generation
 

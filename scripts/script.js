@@ -240,26 +240,9 @@ function cookiesConsent(container = document) {
 }
 
 function homeHeroIntro(container = document) {
-    let homeHero = container.querySelector(`.homepage-hero`)
-
-    if (homeHero) {
-        let homeHeroHeading = homeHero.querySelector(`._heading`)
-
-        let headingSplit = SplitText.create(homeHeroHeading, {
-            type: `chars`,
-            mask: `chars`,
-            smartWrap: true
-        });
-
-        gsap.from(headingSplit.chars, {
-            y: `-110%`,
-            autoAlpha: 0,
-            duration: 1.4,
-            stagger: 0.02,
-            ease: `power3.inOut`,
-            onComplete: () => headingSplit.revert()
-        })
-    }
+    const heading = container.querySelector('.homepage-hero .hero-title');
+    if (!heading || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.from(heading, {y: 16, opacity: 0, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity'});
 }
 
 function projectsSection(container = document) {
@@ -1146,17 +1129,21 @@ function caseStudyAnimations(container = document) {
     }
 }
 
+const compareSectionCleanups = new WeakMap();
+
 function caseStudySectionCompare(container = document) {
     let compareElements = container.getElementsByClassName(`cs-int-compare`);
 
     if (compareElements) {
 
         Array.from(compareElements).forEach(compareElement => {
+            compareSectionCleanups.get(compareElement)?.();
             let beforeImage = compareElement.getElementsByClassName(`_before`)[0]
             let dividerElement = compareElement.getElementsByClassName(`_divider`)[0]
             let pulsatingCircleElement = compareElement.getElementsByClassName(`_pulsating-circle`)[0]
 
             let ratio = 0.5;
+            let previousWidth = 0;
 
             let pulseTween = null;
 
@@ -1180,12 +1167,18 @@ function caseStudySectionCompare(container = document) {
                 pulseTween = null;
             }
 
-            function onDrag() {
-                let width = compareElement.getBoundingClientRect().width;
+            function revealBefore(width, position) {
                 gsap.set(beforeImage, {
-                    clipPath: `inset(0px ${width - draggable.x}px 0px 0px)`
+                    clipPath: `inset(0px ${width - position}px 0px 0px)`
                 });
-                ratio = draggable.x / width;
+            }
+
+            function onDrag() {
+                const width = compareElement.clientWidth;
+                if (!width) return;
+                const position = gsap.utils.clamp(0, width, draggable.x + dividerElement.offsetWidth / 2);
+                revealBefore(width, position);
+                ratio = position / width;
 
                 if (pulseTween !== null) {
                     stopPulse()
@@ -1194,7 +1187,6 @@ function caseStudySectionCompare(container = document) {
 
             let draggable = new Draggable(dividerElement, {
                 type: "x",
-                bounds: compareElement,
                 onDrag: onDrag,
                 onThrowUpdate: onDrag,
                 onDragEnd: startPulse,
@@ -1203,22 +1195,27 @@ function caseStudySectionCompare(container = document) {
             });
 
             function onResize() {
-                let width = compareElement.getBoundingClientRect().width;
-                let x = ratio * width;
-
-                gsap.set(dividerElement, {
-                    x: x
-                });
-
-                gsap.set(beforeImage, {
-                    clipPath: `inset(0px ${width - x}px 0px 0px)`
-                });
-
-                draggable.update(true);
+                const width = compareElement.clientWidth;
+                if (!width || width === previousWidth) return;
+                previousWidth = width;
+                const halfDivider = dividerElement.offsetWidth / 2;
+                const position = ratio * width;
+                gsap.set(dividerElement, {x: position - halfDivider});
+                revealBefore(width, position);
+                draggable.applyBounds({minX: -halfDivider, maxX: width - halfDivider});
             }
 
-            window.addEventListener("resize", onResize);
+            // Images and preview pane changes can resize the section without a window resize.
+            const resizeObserver = new ResizeObserver(onResize);
+            resizeObserver.observe(compareElement);
             onResize();
+
+            compareSectionCleanups.set(compareElement, () => {
+                resizeObserver.disconnect();
+                draggable.kill();
+                pulseTween?.revert();
+                compareSectionCleanups.delete(compareElement);
+            });
 
         });
     }
@@ -1503,19 +1500,182 @@ async function projectPageEnter(container = document) {
 
 }
 
-function homeHeaderTheme(container = document) {
-    let headerWrapperElement = container.querySelector(`.header-wrapper--home`)
-    let heroElement = container.querySelector(`.home-hero`)
+const homeShowcaseCleanups = new WeakMap();
 
-    if (!headerWrapperElement || !heroElement) return;
+function homeShowcase(container) {
+    const showcase = container.querySelector('.home-showcase');
+    if (!showcase) return;
+    homeShowcaseCleanups.get(container)?.();
 
-    headerWrapperElement.classList.remove(`is-light`);
+    const track = showcase.querySelector('.home-showcase-track');
+    const slides = Array.from(track.children);
+    const videos = slides.map(slide => slide.querySelector('video'));
+    const progress = showcase.querySelector('.home-showcase-progress span');
+    const cursor = showcase.querySelector('.home-showcase-cursor');
+    const playback = showcase.querySelector('.home-showcase-playback');
+    const english = window.location.pathname.startsWith('/en/');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const controller = new AbortController();
+    const {signal} = controller;
+    let active = 0;
+    let trackWidth = track.clientWidth;
+    let visible = false;
+    let paused = reducedMotion.matches;
+    let progressFrame = 0;
+    let pointerType = 'mouse';
 
-    ScrollTrigger.create({
-        trigger: heroElement,
-        start: `bottom top+=88`,
-        onEnter: () => headerWrapperElement.classList.add(`is-light`),
-        onLeaveBack: () => headerWrapperElement.classList.remove(`is-light`)
+    if (!english) showcase.setAttribute('aria-label', 'Prezentare proiecte');
+    track.setAttribute('aria-label', english
+        ? 'Project videos. Use the arrow keys to change videos and Space to pause or play.'
+        : 'Videoclipuri de proiect. Folosește săgețile pentru navigare și tasta Spațiu pentru pauză sau redare.');
+    playback.hidden = false;
+
+    function updateProgress() {
+        const video = videos[active];
+        const ratio = video && Number.isFinite(video.duration) && video.duration > 0
+            ? Math.min(1, video.currentTime / video.duration)
+            : 0;
+        progress.style.transform = `scaleX(${ratio})`;
+    }
+
+    function tickProgress() {
+        progressFrame = 0;
+        updateProgress();
+        const video = videos[active];
+        if (video && !video.paused && !video.ended) progressFrame = requestAnimationFrame(tickProgress);
+    }
+
+    function syncPlayback() {
+        playback.textContent = english
+            ? (paused ? 'Play video' : 'Pause video')
+            : (paused ? 'Redă videoclipul' : 'Pauză video');
+        videos.forEach((video, index) => {
+            if (!video) return;
+            if (index === active && visible && !paused && !document.hidden) {
+                if (video.paused) video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+        updateProgress();
+    }
+
+    function go(step) {
+        const index = (active + step + slides.length) % slides.length;
+        const wrapped = Math.abs(index - active) > 1;
+        track.scrollTo({
+            left: slides[index].offsetLeft,
+            behavior: reducedMotion.matches || wrapped ? 'auto' : 'smooth',
+        });
+    }
+
+    videos.forEach((video, index) => {
+        if (!video) return;
+        video.addEventListener('playing', () => {
+            if (index === active && !progressFrame) progressFrame = requestAnimationFrame(tickProgress);
+        }, {signal});
+        video.addEventListener('ended', () => {
+            if (index !== active) return;
+            updateProgress();
+            if (visible && !paused && !document.hidden) go(1);
+        }, {signal});
+    });
+
+    function togglePlayback() {
+        paused = !paused;
+        syncPlayback();
+    }
+
+    function pointerDirection(event, bounds = track.getBoundingClientRect()) {
+        return event.clientX - bounds.left < bounds.width / 2 ? 'previous' : 'next';
+    }
+
+    function moveCursor(event) {
+        if (event.pointerType !== 'mouse') return;
+        const bounds = showcase.getBoundingClientRect();
+        cursor.dataset.direction = pointerDirection(event, bounds);
+        cursor.style.transform = `translate3d(${event.clientX - bounds.left}px, ${event.clientY - bounds.top}px, 0) translate(-50%, -50%)`;
+        cursor.hidden = false;
+        showcase.classList.add('has-cursor');
+    }
+
+    function hideCursor() {
+        cursor.hidden = true;
+        cursor.classList.remove('is-pressed');
+        showcase.classList.remove('has-cursor');
+    }
+
+    track.addEventListener('pointerenter', moveCursor, {signal});
+    track.addEventListener('pointermove', moveCursor, {signal});
+    track.addEventListener('pointerleave', hideCursor, {signal});
+    track.addEventListener('pointercancel', hideCursor, {signal});
+    track.addEventListener('pointerdown', event => {
+        pointerType = event.pointerType;
+        if (pointerType === 'mouse' && event.button === 0) {
+            moveCursor(event);
+            cursor.classList.add('is-pressed');
+        }
+    }, {signal});
+    track.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'), {signal});
+    track.addEventListener('click', event => {
+        if (!event.detail) return;
+        if ((event.pointerType || pointerType) === 'mouse') {
+            go(pointerDirection(event) === 'previous' ? -1 : 1);
+        } else {
+            togglePlayback();
+        }
+    }, {signal});
+    playback.addEventListener('click', togglePlayback, {signal});
+    track.addEventListener('keydown', event => {
+        if (event.key === ' ') {
+            event.preventDefault();
+            if (!event.repeat) togglePlayback();
+            return;
+        }
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        go(event.key === 'ArrowLeft' ? -1 : 1);
+    }, {signal});
+    track.addEventListener('scroll', () => {
+        if (!trackWidth || trackWidth !== track.clientWidth) return;
+        const index = gsap.utils.clamp(0, slides.length - 1, Math.round(track.scrollLeft / trackWidth));
+        if (index !== active) {
+            const previous = videos[active];
+            active = index;
+            syncPlayback();
+            if (previous?.readyState) previous.currentTime = 0;
+        }
+    }, {passive: true, signal});
+    document.addEventListener('visibilitychange', syncPlayback, {signal});
+    reducedMotion.addEventListener('change', event => {
+        if (event.matches) {
+            paused = true;
+            syncPlayback();
+        }
+    }, {signal});
+
+    const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+        syncPlayback();
+    }, {threshold: 0.15});
+    observer.observe(showcase);
+    const resizeObserver = new ResizeObserver(() => {
+        const width = track.clientWidth;
+        if (!width || width === trackWidth) return;
+        trackWidth = width;
+        track.scrollTo({left: slides[active].offsetLeft, behavior: 'auto'});
+    });
+    resizeObserver.observe(track);
+    syncPlayback();
+
+    homeShowcaseCleanups.set(container, () => {
+        controller.abort();
+        observer.disconnect();
+        resizeObserver.disconnect();
+        cancelAnimationFrame(progressFrame);
+        hideCursor();
+        videos.forEach(video => video?.pause());
+        homeShowcaseCleanups.delete(container);
     });
 }
 
@@ -1697,6 +1857,7 @@ function createPlaygroundDetailMedia(item) {
 }
 
 function populatePlaygroundDetail(container = document, options = {}) {
+    if (container.querySelector('[data-playground-detail-static]')) return;
     const item = playgroundDetailTransitionItem || getPlaygroundDetailItem();
     const copy = getPlaygroundDetailCopy(item);
     const title = container.querySelector('[data-playground-detail-title]');
@@ -2104,13 +2265,30 @@ async function mainNavCrossfadeTransition(data) {
     isScrollProgrammatic = false;
 }
 
+function preparePlaygroundReveal(container) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        container.matches('.is-webgl-pending, .is-webgl-ready, .is-webgl-fallback')) return;
+    container.classList.add('is-webgl-pending');
+    // A slow module must not hide the usable HTML gallery indefinitely.
+    window.setTimeout(() => container.classList.replace('is-webgl-pending', 'is-webgl-fallback'), 2500);
+}
+
 function playgroundPage(container = document) {
 
     if (container.querySelector(`.playground-webgl-grid`)) {
         preparePlaygroundDetailLinks(container);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            container.classList.remove('is-webgl-pending');
+            return;
+        }
+        preparePlaygroundReveal(container);
         return import('/scripts/playground-webgl.js')
-            .then(module => module.initPlaygroundWebGLGallery({ container, gsap, ScrollTrigger }))
-            .catch(error => console.error('Failed to initialize playground WebGL gallery', error));
+            .then(module => {
+                if (!container.isConnected || container.classList.contains('is-webgl-fallback')) return;
+                return module.initPlaygroundWebGLGallery({ container, gsap, ScrollTrigger });
+            })
+            .catch(error => console.error('Failed to initialize playground WebGL gallery', error))
+            .finally(() => container.classList.remove('is-webgl-pending'));
     }
 
     let mm = gsap.matchMedia();
@@ -2350,7 +2528,7 @@ async function runViewInitializers(namespace, container) {
         case 'home':
             cookiesConsent(container)
             headerScrollAnimation(container)
-            homeHeaderTheme(container)
+            homeShowcase(container)
             toggleMobileMenu(container)
             textAnimations(container)
             initBlobs(container)
@@ -2525,12 +2703,20 @@ if (window.location.protocol === 'file:') {
         }],
         views: [{
                 namespace: 'home',
+                beforeLeave(data) {
+                    homeShowcaseCleanups.get(data.current.container)?.();
+                },
                 async afterEnter(data) {
                     await runViewInitializers('home', data.next.container);
                 }
             },
             {
                 namespace: 'project',
+                beforeLeave(data) {
+                    data.current.container.querySelectorAll('.cs-int-compare').forEach(section => {
+                        compareSectionCleanups.get(section)?.();
+                    });
+                },
                 async afterEnter(data) {
                     await runViewInitializers('project', data.next.container);
                 }
@@ -2543,6 +2729,9 @@ if (window.location.protocol === 'file:') {
             },
             {
                 namespace: 'playground',
+                beforeEnter(data) {
+                    preparePlaygroundReveal(data.next.container);
+                },
                 async afterEnter(data) {
                     await runViewInitializers('playground', data.next.container);
                 }

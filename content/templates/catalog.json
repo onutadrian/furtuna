@@ -7743,156 +7743,27 @@
     "label": "Homepage / Hero",
     "group": "Page layouts",
     "layout": "home-hero",
-    "file": "sections/page-home-hero.ro.html",
-    "files": {
-      "ro": "sections/page-home-hero.ro.html",
-      "en": "sections/page-home-hero.en.html"
-    },
+    "file": "sections/page-home-hero.html",
     "grid": false,
     "hidden": true,
     "fields": [
       {
-        "key": "image-75ef56843393",
-        "label": "Image",
-        "kind": "image",
-        "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/home/hero.webp",
-            "source": "media/home/hero.webp"
-          },
-          "en": {
-            "value": "/media/home/hero.webp",
-            "source": "../media/home/hero.webp"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
-      },
-      {
-        "key": "alt-b85f49784468",
-        "label": "Alternative text",
-        "kind": "alt",
-        "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "",
-            "source": ""
-          },
-          "en": {
-            "value": "",
-            "source": ""
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
-      },
-      {
-        "key": "text-5bb052ece40c",
+        "key": "heading",
         "label": "Heading",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Gândesc sisteme ce susțin produse reale.",
-            "source": "Gândesc sisteme ce susțin produse reale."
-          },
-          "en": {
-            "value": "I design systems,",
-            "source": "I design systems,"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Creez experiențe care susțin obiectivele de business.",
+          "en": "I design for experience driven business objectives."
+        }
       },
       {
-        "key": "text-6fc838a72bc9",
+        "key": "description",
         "label": "Description",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Muncă ancorată în lumea reală, în comportamentul oamenilor, dincolo de scenarii artificiale.",
-            "source": "Muncă ancorată în lumea reală, în comportamentul oamenilor, dincolo de scenarii artificiale."
-          },
-          "en": {
-            "value": "Work grounded in the real world for people's behavior, not artificial scenarios.",
-            "source": "Work grounded in the real world for people's behavior, not artificial scenarios."
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
-      },
-      {
-        "key": "text-213fff19f210",
-        "label": "Heading",
-        "kind": "text",
-        "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "en": {
-            "value": "not just screens.",
-            "source": "not just screens."
-          }
-        },
-        "languages": [
-          "en"
-        ],
-        "boundaries": {
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": true
+          "ro": "Sunt product designer și lucrez la aplicații mobile, de la idee la lansare.",
+          "en": "I am a product designer working on end-to-end mobile apps."
+        }
       }
     ]
   },
@@ -8012,7 +7883,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8037,7 +7909,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8062,7 +7935,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8087,7 +7961,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8112,7 +7987,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8137,7 +8013,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8162,7 +8039,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8187,7 +8065,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8212,7 +8091,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8237,7 +8117,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       }
     ]
@@ -8246,678 +8127,279 @@
     "label": "Homepage / Featured projects",
     "group": "Page layouts",
     "layout": "home-featured-projects",
-    "file": "sections/page-home-section-3.ro.html",
-    "files": {
-      "ro": "sections/page-home-section-3.ro.html",
-      "en": "sections/page-home-section-3.en.html"
-    },
+    "file": "sections/page-home-section-3.html",
     "grid": false,
     "hidden": true,
     "fields": [
       {
-        "key": "link-4d0b9ffdc097",
-        "label": "Link address",
+        "key": "suvoda-link",
+        "label": "Suvoda Patient App link",
         "kind": "link",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/work/suvoda/index.html",
-            "source": "work/suvoda/index.html"
-          },
-          "en": {
-            "value": "/en/work/suvoda/index.html",
-            "source": "work/suvoda/index.html"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/work/suvoda/index.html",
+          "en": "/en/work/suvoda/index.html"
+        }
       },
       {
-        "key": "video-ff18bd81f342",
-        "label": "Video",
-        "kind": "video",
-        "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/work/suvoda/SuvodaHeader.webm",
-            "source": "media/work/suvoda/SuvodaHeader.webm"
-          },
-          "en": {
-            "value": "/media/work/suvoda/SuvodaHeader.webm",
-            "source": "../media/work/suvoda/SuvodaHeader.webm"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
-      },
-      {
-        "key": "image-9269798e6837",
-        "label": "Image",
+        "key": "suvoda-image",
+        "label": "Suvoda Patient App image",
         "kind": "image",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/home/project-suvoda.webp",
-            "source": "media/home/project-suvoda.webp"
-          },
-          "en": {
-            "value": "/media/home/project-suvoda.webp",
-            "source": "../media/home/project-suvoda.webp"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/media/home/mobile-card-suvoda.webp",
+          "en": "/media/home/mobile-card-suvoda.webp"
+        }
       },
       {
-        "key": "alt-6521f437d2f4",
-        "label": "Alternative text",
+        "key": "suvoda-alt",
+        "label": "Suvoda Patient App image alternative text",
         "kind": "alt",
         "defaults": {
           "ro": "",
           "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Suvoda project preview",
-            "source": "Suvoda project preview"
-          },
-          "en": {
-            "value": "Suvoda project preview",
-            "source": "Suvoda project preview"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+        }
       },
       {
-        "key": "text-7f57a1769998",
-        "label": "Client",
+        "key": "suvoda-client",
+        "label": "Suvoda Patient App client",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Suvoda",
-            "source": "Suvoda"
-          },
-          "en": {
-            "value": "Suvoda",
-            "source": "Suvoda"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Suvoda",
+          "en": "Suvoda"
+        }
       },
       {
-        "key": "text-d0fb7fcfd2cb",
-        "label": "Title",
+        "key": "suvoda-title",
+        "label": "Suvoda Patient App title",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Suvoda Patient App",
-            "source": "Suvoda Patient App"
-          },
-          "en": {
-            "value": "Suvoda Patient App",
-            "source": "Suvoda Patient App"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Suvoda Patient App",
+          "en": "Suvoda Patient App"
+        }
       },
       {
-        "key": "text-aef045ae0775",
-        "label": "Description",
+        "key": "suvoda-description",
+        "label": "Suvoda Patient App description",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Experiență pentru pacienți în studii clinice",
-            "source": "Experiență pentru pacienți în studii clinice"
-          },
-          "en": {
-            "value": "Patient engagement in clinical trials",
-            "source": "Patient engagement in clinical trials"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Experiență pentru pacienți în studii clinice",
+          "en": "Patient engagement in clinical trials"
+        }
       },
       {
-        "key": "link-e786fbc3cdf0",
-        "label": "Link address",
+        "key": "agricover-link",
+        "label": "Agricover Pay link",
         "kind": "link",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/work/elifinty/index.html",
-            "source": "work/elifinty/index.html"
-          },
-          "en": {
-            "value": "/en/work/elifinty/index.html",
-            "source": "work/elifinty/index.html"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/work/agricover/index.html",
+          "en": "/en/work/agricover/index.html"
+        }
       },
       {
-        "key": "video-89be3b465a9d",
-        "label": "Video",
-        "kind": "video",
-        "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/work/elihub/hero.webm",
-            "source": "media/work/elihub/hero.webm"
-          },
-          "en": {
-            "value": "/media/work/elihub/hero.webm",
-            "source": "../media/work/elihub/hero.webm"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
-      },
-      {
-        "key": "image-de450a4f030b",
-        "label": "Image",
+        "key": "agricover-image",
+        "label": "Agricover Pay image",
         "kind": "image",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/home/project-elifinty.webp",
-            "source": "media/home/project-elifinty.webp"
-          },
-          "en": {
-            "value": "/media/home/project-elifinty.webp",
-            "source": "../media/home/project-elifinty.webp"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/media/home/mobile-card-agricover.webp",
+          "en": "/media/home/mobile-card-agricover.webp"
+        }
       },
       {
-        "key": "alt-d770fa4f5813",
-        "label": "Alternative text",
+        "key": "agricover-alt",
+        "label": "Agricover Pay image alternative text",
         "kind": "alt",
         "defaults": {
           "ro": "",
           "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Elifinty project preview",
-            "source": "Elifinty project preview"
-          },
-          "en": {
-            "value": "Elifinty project preview",
-            "source": "Elifinty project preview"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+        }
       },
       {
-        "key": "text-aee7792b0fff",
-        "label": "Client",
+        "key": "agricover-client",
+        "label": "Agricover Pay client",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Elifinty",
-            "source": "Elifinty"
-          },
-          "en": {
-            "value": "Elifinty",
-            "source": "Elifinty"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Agricover",
+          "en": "Agricover"
+        }
       },
       {
-        "key": "text-ab984ea3221d",
-        "label": "Title",
+        "key": "agricover-title",
+        "label": "Agricover Pay title",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "EliHub",
-            "source": "EliHub"
-          },
-          "en": {
-            "value": "EliHub",
-            "source": "EliHub"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Agricover Pay",
+          "en": "Agricover Pay"
+        }
       },
       {
-        "key": "text-2057a4130fec",
-        "label": "Description",
+        "key": "agricover-description",
+        "label": "Agricover Pay description",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Sănătate financiară pentru gospodării vulnerabile",
-            "source": "Sănătate financiară pentru gospodării vulnerabile"
-          },
-          "en": {
-            "value": "Financial wellbeing for vulnerable households",
-            "source": "Financial wellbeing for vulnerable households"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Portofel digital pentru fermieri",
+          "en": "Mobile wallet for farmers"
+        }
       },
       {
-        "key": "link-4f3517741ca8",
-        "label": "Link address",
+        "key": "elifinty-link",
+        "label": "Eli App link",
         "kind": "link",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/work/benefit/index.html",
-            "source": "work/benefit/index.html"
-          },
-          "en": {
-            "value": "/en/work/benefit/index.html",
-            "source": "work/benefit/index.html"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/work/elifinty/index.html",
+          "en": "/en/work/elifinty/index.html"
+        }
       },
       {
-        "key": "video-07e3eade13e7",
-        "label": "Video",
-        "kind": "video",
-        "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/work/benefit/hero.webm",
-            "source": "media/work/benefit/hero.webm"
-          },
-          "en": {
-            "value": "/media/work/benefit/hero.webm",
-            "source": "../media/work/benefit/hero.webm"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
-      },
-      {
-        "key": "image-42cc3279bec9",
-        "label": "Image",
+        "key": "elifinty-image",
+        "label": "Eli App image",
         "kind": "image",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/media/home/project-benefit.webp",
-            "source": "media/home/project-benefit.webp"
-          },
-          "en": {
-            "value": "/media/home/project-benefit.webp",
-            "source": "../media/home/project-benefit.webp"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/media/home/mobile-card-elifinty.webp",
+          "en": "/media/home/mobile-card-elifinty.webp"
+        }
       },
       {
-        "key": "alt-e982af47646a",
-        "label": "Alternative text",
+        "key": "elifinty-alt",
+        "label": "Eli App image alternative text",
         "kind": "alt",
         "defaults": {
           "ro": "",
           "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Benefit project preview",
-            "source": "Benefit project preview"
-          },
-          "en": {
-            "value": "Benefit project preview",
-            "source": "Benefit project preview"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+        }
       },
       {
-        "key": "text-4d30ca729fc1",
-        "label": "Client",
+        "key": "elifinty-client",
+        "label": "Eli App client",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "EdenRed",
-            "source": "EdenRed"
-          },
-          "en": {
-            "value": "EdenRed",
-            "source": "EdenRed"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Elifinty",
+          "en": "Elifinty"
+        }
       },
       {
-        "key": "text-be315d7c3913",
-        "label": "Title",
+        "key": "elifinty-title",
+        "label": "Eli App title",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Benefit Systems",
-            "source": "Benefit Systems"
-          },
-          "en": {
-            "value": "Benefit Systems",
-            "source": "Benefit Systems"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Eli App",
+          "en": "Eli App"
+        }
       },
       {
-        "key": "text-e1b91b061a96",
-        "label": "Description",
+        "key": "elifinty-description",
+        "label": "Eli App description",
         "kind": "text",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "Platformă de beneficii pentru angajați",
-            "source": "Platformă de beneficii pentru angajați"
-          },
-          "en": {
-            "value": "Employee benefits platform",
-            "source": "Employee benefits platform"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+          "ro": "Consiliere asistată de AI pentru gestionarea datoriilor",
+          "en": "AI-assisted financial debt advice"
+        }
       },
       {
-        "key": "link-90cb2e8c247f",
-        "label": "Link address",
+        "key": "sanopass-link",
+        "label": "SanoPass App link",
         "kind": "link",
         "defaults": {
-          "ro": "",
-          "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "/work/all/index.html",
-            "source": "work/all/index.html"
-          },
-          "en": {
-            "value": "/en/work/all/index.html",
-            "source": "work/all/index.html"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {},
-        "inline_span": false
+          "ro": "/work/sanopass/index.html",
+          "en": "/en/work/sanopass/index.html"
+        }
       },
       {
-        "key": "text-2128dda46700",
-        "label": "Link label",
-        "kind": "text",
+        "key": "sanopass-image",
+        "label": "SanoPass App image",
+        "kind": "image",
+        "defaults": {
+          "ro": "/media/home/mobile-card-sanopass.webp",
+          "en": "/media/home/mobile-card-sanopass.webp"
+        }
+      },
+      {
+        "key": "sanopass-alt",
+        "label": "SanoPass App image alternative text",
+        "kind": "alt",
         "defaults": {
           "ro": "",
           "en": ""
-        },
-        "originals": {
-          "ro": {
-            "value": "vezi toate",
-            "source": "vezi toate"
-          },
-          "en": {
-            "value": "view all",
-            "source": "view all"
-          }
-        },
-        "languages": [
-          "ro",
-          "en"
-        ],
-        "boundaries": {
-          "ro": {
-            "prefix": "",
-            "suffix": ""
-          },
-          "en": {
-            "prefix": "",
-            "suffix": ""
-          }
-        },
-        "inline_span": false
+        }
+      },
+      {
+        "key": "sanopass-client",
+        "label": "SanoPass App client",
+        "kind": "text",
+        "defaults": {
+          "ro": "MedLife",
+          "en": "MedLife"
+        }
+      },
+      {
+        "key": "sanopass-title",
+        "label": "SanoPass App title",
+        "kind": "text",
+        "defaults": {
+          "ro": "SanoPass App",
+          "en": "SanoPass App"
+        }
+      },
+      {
+        "key": "sanopass-description",
+        "label": "SanoPass App description",
+        "kind": "text",
+        "defaults": {
+          "ro": "Aplicație de sănătate și wellness",
+          "en": "Complete wellness solution"
+        }
+      },
+      {
+        "key": "benefit-link",
+        "label": "Benefit link",
+        "kind": "link",
+        "defaults": {
+          "ro": "/work/benefit/index.html",
+          "en": "/en/work/benefit/index.html"
+        }
+      },
+      {
+        "key": "benefit-image",
+        "label": "Benefit image",
+        "kind": "image",
+        "defaults": {
+          "ro": "/media/home/mobile-card-benefit.webp",
+          "en": "/media/home/mobile-card-benefit.webp"
+        }
+      },
+      {
+        "key": "benefit-alt",
+        "label": "Benefit image alternative text",
+        "kind": "alt",
+        "defaults": {
+          "ro": "",
+          "en": ""
+        }
+      },
+      {
+        "key": "benefit-client",
+        "label": "Benefit client",
+        "kind": "text",
+        "defaults": {
+          "ro": "Edenred Benefits",
+          "en": "Edenred Benefits"
+        }
+      },
+      {
+        "key": "benefit-title",
+        "label": "Benefit title",
+        "kind": "text",
+        "defaults": {
+          "ro": "Benefit",
+          "en": "Benefit"
+        }
+      },
+      {
+        "key": "benefit-description",
+        "label": "Benefit description",
+        "kind": "text",
+        "defaults": {
+          "ro": "Aplicație de beneficii pentru angajați",
+          "en": "Employee benefits app"
+        }
       }
     ]
   },
@@ -8955,7 +8437,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -8980,7 +8463,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9005,7 +8489,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9098,7 +8583,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9157,7 +8643,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9216,7 +8703,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9343,7 +8831,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9368,7 +8857,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9393,7 +8883,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -9418,7 +8909,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       }
     ]
@@ -10961,7 +10453,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11020,7 +10513,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11045,7 +10539,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11104,7 +10599,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11163,7 +10659,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11188,7 +10685,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11247,7 +10745,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11306,7 +10805,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11331,7 +10831,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11390,7 +10891,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11449,7 +10951,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11474,7 +10977,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11533,7 +11037,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11592,7 +11097,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11617,7 +11123,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11676,7 +11183,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11735,7 +11243,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11760,7 +11269,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11819,7 +11329,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11878,7 +11389,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11903,7 +11415,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       }
     ]
@@ -11942,7 +11455,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11967,7 +11481,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -11992,7 +11507,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12085,7 +11601,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12144,7 +11661,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12203,7 +11721,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12330,7 +11849,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12355,7 +11875,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12380,7 +11901,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12405,7 +11927,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       }
     ]
@@ -12492,7 +12015,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12517,7 +12041,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12658,7 +12183,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12683,7 +12209,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12824,7 +12351,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12849,7 +12377,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -12990,7 +12519,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13015,7 +12545,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13156,7 +12687,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13181,7 +12713,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13322,7 +12855,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13347,7 +12881,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13774,7 +13309,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13799,7 +13335,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13824,7 +13361,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13917,7 +13455,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -13976,7 +13515,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14035,7 +13575,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14162,7 +13703,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14187,7 +13729,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14212,7 +13755,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14237,7 +13781,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       }
     ]
@@ -14420,7 +13965,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14445,7 +13991,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14470,7 +14017,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14563,7 +14111,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14622,7 +14171,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14681,7 +14231,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14808,7 +14359,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14833,7 +14385,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14858,7 +14411,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       },
       {
@@ -14883,7 +14437,8 @@
           "ro",
           "en"
         ],
-        "boundaries": {},
+        "boundaries": {
+        },
         "inline_span": false
       }
     ]
@@ -15718,6 +15273,88 @@
           "en": ""
         },
         "required": true
+      }
+    ]
+  },
+  "page-home-showcase": {
+    "label": "Homepage / Project showcase",
+    "group": "Page layouts",
+    "layout": "home-showcase",
+    "file": "sections/page-home-showcase.html",
+    "grid": false,
+    "hidden": true,
+    "fields": [
+      {
+        "key": "benefit-video",
+        "label": "Benefit video",
+        "kind": "video",
+        "defaults": {
+          "ro": "/media/work/benefit/hero.webm",
+          "en": "/media/work/benefit/hero.webm"
+        }
+      },
+      {
+        "key": "benefit-poster",
+        "label": "Benefit still frame",
+        "kind": "image",
+        "defaults": {
+          "ro": "/media/home/showcase-benefit.webp",
+          "en": "/media/home/showcase-benefit.webp"
+        }
+      },
+      {
+        "key": "elifinty-video",
+        "label": "Elifinty video",
+        "kind": "video",
+        "defaults": {
+          "ro": "/media/work/elihub/hero.webm",
+          "en": "/media/work/elihub/hero.webm"
+        }
+      },
+      {
+        "key": "elifinty-poster",
+        "label": "Elifinty still frame",
+        "kind": "image",
+        "defaults": {
+          "ro": "/media/home/showcase-elifinty.webp",
+          "en": "/media/home/showcase-elifinty.webp"
+        }
+      },
+      {
+        "key": "suvoda-video",
+        "label": "Suvoda video",
+        "kind": "video",
+        "defaults": {
+          "ro": "/media/work/suvoda/SuvodaHeader-ro.webm",
+          "en": "/media/work/suvoda/SuvodaHeader.webm"
+        }
+      },
+      {
+        "key": "suvoda-poster",
+        "label": "Suvoda still frame",
+        "kind": "image",
+        "defaults": {
+          "ro": "/media/home/showcase-suvoda.webp",
+          "en": "/media/home/showcase-suvoda.webp"
+        }
+      },
+      {
+        "key": "agricover-video",
+        "label": "Agricover video",
+        "kind": "video",
+        "defaults": {
+          "ro": "/media/work/agricover/hero.webm",
+          "en": "/media/work/agricover/hero.webm"
+        }
+      },
+      {
+        "key": "agricover-poster",
+        "label": "Agricover still frame",
+        "kind": "image",
+        "defaults": {
+          "ro": "/media/home/showcase-agricover.webp",
+          "en": "/media/home/showcase-agricover.webp"
+        }
       }
     ]
   }

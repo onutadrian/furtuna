@@ -3,7 +3,6 @@
   "project": "prototype-mobile-detail",
   "name": "Card animation",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "mobile-detail",
   "gallery_originals": {
     "ro": {
@@ -34,12 +33,12 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/mobile-detail/index.html",
+    "en": "en/playground/mobile-detail/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-mobile-detail.ro.html",
-    "en": "pages/prototype-mobile-detail.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {

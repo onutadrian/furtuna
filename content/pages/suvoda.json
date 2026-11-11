@@ -59,14 +59,14 @@
   ],
   "seo": {
     "ro": {
-      "title": "FURTUNA - Suvoda App",
-      "description": "Studiu de caz: Suvoda Patient App, o experienta pentru pacienti in studii clinice.",
-      "image": "/media/og-image.webp"
+      "title": "Suvoda Patient App: design pentru studii clinice | Adrian Furtuna",
+      "description": "Cum am proiectat aplicația Suvoda pentru pacienții din studii clinice, cu programări, deconturi, plăți și chestionare.",
+      "image": "/media/home/mobile-card-suvoda.webp"
     },
     "en": {
-      "title": "FURTUNA - Suvoda App",
-      "description": "Case study: Suvoda Patient App, a patient experience product for clinical trials.",
-      "image": "/media/og-image.webp"
+      "title": "Suvoda Patient App: Clinical Trial Design | Adrian Furtuna",
+      "description": "How I designed Suvoda’s mobile app for clinical trial patients, bringing appointments, reimbursements, payments, and surveys into one place.",
+      "image": "/media/home/mobile-card-suvoda.webp"
     }
   },
   "sections": [
@@ -180,7 +180,7 @@
           "kind": "video",
           "values": {
             "ro": "/media/work/suvoda/SuvodaHeader-ro.webm",
-            "en": "/media/work/suvoda/SuvodaHeader.webm"
+            "en": "/media/work/suvoda/SuvodaHeader-ro.webm"
           }
         }
       ],
@@ -241,7 +241,7 @@
           "kind": "video",
           "values": {
             "ro": "/media/work/suvoda/suvodaapp-preview-ro.webm",
-            "en": "/media/work/suvoda/suvodaapp-preview.webm"
+            "en": "/media/work/suvoda/suvodaapp-preview-ro.webm"
           }
         },
         {

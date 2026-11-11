@@ -75,14 +75,14 @@
   ],
   "seo": {
     "ro": {
-      "title": "FURTUNA - Benefit",
-      "description": "Studiu de caz: Benefit Systems, o platforma de beneficii pentru angajati.",
-      "image": "/media/og-image.webp"
+      "title": "Benefit: design pentru beneficii flexibile | Adrian Furtuna",
+      "description": "Cum am proiectat aplicația Benefit, care le permite angajaților să își administreze bugetul de beneficii și să aleagă cum îl folosesc.",
+      "image": "/media/home/mobile-card-benefit.webp"
     },
     "en": {
-      "title": "FURTUNA - Benefit",
-      "description": "Case study: Benefit Systems, an employee benefits platform.",
-      "image": "/media/og-image.webp"
+      "title": "Benefit: Employee Benefits App Design | Adrian Furtuna",
+      "description": "How I designed the Benefit mobile app, which helps employees manage their benefits budget and choose how to spend it.",
+      "image": "/media/home/mobile-card-benefit.webp"
     }
   },
   "sections": [

@@ -3,7 +3,6 @@
   "project": "prototype-flow-fragment",
   "name": "Glitch navigation",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "flow-fragment",
   "gallery_originals": {
     "ro": {
@@ -34,12 +33,12 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/flow-fragment/index.html",
+    "en": "en/playground/flow-fragment/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-flow-fragment.ro.html",
-    "en": "pages/prototype-flow-fragment.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {

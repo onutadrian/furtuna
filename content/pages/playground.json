@@ -17,13 +17,13 @@
   },
   "seo": {
     "ro": {
-      "title": "FURTUNA - Lab",
-      "description": "Experimente vizuale, explorari si prototipuri din practica mea de Product Design.",
+      "title": "Lab: prototipuri și experimente | Adrian Furtuna",
+      "description": "Prototipuri și experimente de Adrian Furtuna: interfețe mobile, animație, WebGL și interacțiuni pentru web.",
       "image": "/media/og-image.webp"
     },
     "en": {
-      "title": "FURTUNA - Playground",
-      "description": "Visual experiments, explorations, and prototypes from my product design practice.",
+      "title": "Playground: Prototypes and Experiments | Adrian Furtuna",
+      "description": "Explore Adrian Furtuna’s design prototypes and experiments in mobile interfaces, motion, WebGL, and web interaction.",
       "image": "/media/og-image.webp"
     }
   },

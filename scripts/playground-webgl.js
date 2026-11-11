@@ -95,14 +95,17 @@ class PlaygroundWebGLMedia {
         this.isVideo = this.media?.tagName === 'VIDEO';
         this.resizeObserver = null;
         this.scrollTween = null;
+        this.mediaReady = false;
+        this.destroyed = false;
+        this.events = new AbortController();
 
         if (!this.media) return;
 
         this.createGeometry();
         this.createMaterial();
         this.createMesh();
-        this.createTexture();
         this.createScrollTrigger();
+        this.createTexture();
         this.scene.add(this.mesh);
     }
 
@@ -129,11 +132,25 @@ class PlaygroundWebGLMedia {
 
     createMesh() {
         this.mesh = new THREE.Mesh(this.geometry, this.material);
+        this.mesh.visible = false;
     }
 
     setResolution(width, height) {
         if (!width || !height) return;
         this.material.uniforms.uResolution.value.set(width, height);
+    }
+
+    markReady() {
+        if (this.destroyed || this.mediaReady) return;
+        this.mediaReady = true;
+        this.mesh.visible = true;
+        this.syncInitialProgress();
+    }
+
+    showFallback() {
+        if (this.destroyed) return;
+        this.mesh.visible = false;
+        this.element.classList.add('is-webgl-media-failed');
     }
 
     createTexture() {
@@ -153,21 +170,24 @@ class PlaygroundWebGLMedia {
 
             const updateVideoResolution = () => {
                 this.setResolution(video.videoWidth, video.videoHeight);
-                this.element.classList.add('is-webgl-media-ready');
+                if (video.readyState >= 2) this.markReady();
             };
-            if (video.videoWidth && video.videoHeight) updateVideoResolution();
-            video.addEventListener('loadedmetadata', updateVideoResolution, { once: true });
-            video.addEventListener('loadeddata', updateVideoResolution, { once: true });
-            video.load();
+            const options = { once: true, signal: this.events.signal };
+            video.addEventListener('loadedmetadata', updateVideoResolution, options);
+            video.addEventListener('loadeddata', updateVideoResolution, options);
+            video.addEventListener('error', () => this.showFallback(), options);
+            updateVideoResolution();
+            if (video.error) this.showFallback();
             return;
         }
 
         const image = this.media;
         this.texture = new THREE.TextureLoader().load(image.currentSrc || image.src, texture => {
+            if (this.destroyed) return;
             texture.colorSpace = THREE.SRGBColorSpace;
             this.setResolution(texture.image.naturalWidth || texture.image.width, texture.image.naturalHeight || texture.image.height);
-            this.element.classList.add('is-webgl-media-ready');
-        });
+            this.markReady();
+        }, undefined, () => this.showFallback());
         this.texture.colorSpace = THREE.SRGBColorSpace;
         this.material.uniforms.uTexture.value = this.texture;
     }
@@ -177,15 +197,16 @@ class PlaygroundWebGLMedia {
             value: 1,
             duration: 1.6,
             ease: 'linear',
+            paused: true,
             scrollTrigger: {
                 trigger: this.element,
                 start: 'top bottom',
                 end: 'bottom top',
-                toggleActions: 'play reset restart reset',
-                onEnter: () => this.play(),
-                onEnterBack: () => this.play(),
-                onLeave: () => this.pause(),
-                onLeaveBack: () => this.pause(),
+                toggleActions: 'none none none none',
+                onEnter: () => this.reveal(),
+                onEnterBack: () => this.reveal(),
+                onLeave: () => this.reset(),
+                onLeaveBack: () => this.reset(),
             },
         });
     }
@@ -194,9 +215,18 @@ class PlaygroundWebGLMedia {
         const bounds = this.element.getBoundingClientRect();
 
         if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-            this.material.uniforms.uProgress.value = 1;
-            this.play();
+            this.reveal();
         }
+    }
+
+    reveal() {
+        this.play();
+        if (this.mediaReady) this.scrollTween?.play();
+    }
+
+    reset() {
+        this.pause();
+        this.scrollTween?.pause(0);
     }
 
     play() {
@@ -232,6 +262,9 @@ class PlaygroundWebGLMedia {
     }
 
     destroy(options = {}) {
+        this.destroyed = true;
+        this.events.abort();
+        this.element.classList.remove('is-webgl-media-failed');
         if (options.preserveMedia !== this.media) {
             this.pause();
         }
@@ -258,28 +291,30 @@ class PlaygroundWebGLGallery {
         this.items = Array.from(container.querySelectorAll('[data-webgl-media]'));
         if (!this.items.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        this.createCanvas();
-        this.createScene();
-        this.createCamera();
-        this.createRenderer();
-        this.setCameraSizes();
-        this.createMedias();
-        this.createTextAnimations();
+        try {
+            this.createCanvas();
+            this.createScene();
+            this.createCamera();
+            this.createRenderer();
+            this.setCameraSizes();
+            this.createMedias();
+            this.createTextAnimations();
+            this.render();
+            this.container.classList.add('is-webgl-ready');
+        } catch (error) {
+            this.destroy();
+            throw error;
+        }
 
         requestAnimationFrame(() => {
             if (this.destroyed) return;
             this.ScrollTrigger.refresh();
             this.medias.forEach(media => media.syncInitialProgress());
             this.render();
-            requestAnimationFrame(() => {
-                if (this.destroyed) return;
-                this.container.classList.add('is-webgl-ready');
-            });
         });
 
         window.addEventListener('resize', this.onResize);
         this.gsap.ticker.add(this.render);
-        this.render();
     }
 
     createCanvas() {
@@ -314,13 +349,13 @@ class PlaygroundWebGLGallery {
     }
 
     createMedias() {
-        this.medias = this.items.map(element => new PlaygroundWebGLMedia({
+        this.items.forEach(element => this.medias.push(new PlaygroundWebGLMedia({
             element,
             scene: this.scene,
             cameraSizes: this.cameraSizes,
             gsap: this.gsap,
             ScrollTrigger: this.ScrollTrigger,
-        }));
+        })));
     }
 
     createTextAnimations() {

@@ -7,11 +7,17 @@
     }
     const configuration = JSON.parse(document.getElementById('editor-preview-data').textContent);
     const sections = Array.from(document.querySelectorAll('[data-editor-section]'));
+    const selectionBox = document.createElement('div');
+    selectionBox.id = 'editor-selection-box';
+    selectionBox.setAttribute('aria-hidden', 'true');
+    selectionBox.hidden = true;
+    for (let i = 0; i < 4; i++) selectionBox.append(document.createElement('span'));
     const toolbar = document.createElement('div');
     toolbar.id = 'editor-section-toolbar';
     toolbar.setAttribute('role', 'toolbar');
     toolbar.setAttribute('aria-label', 'Selected section controls');
     let selected = null;
+    let surface = null;
     let scrollRequest = 0;
     let dragging = null;
     let editing = null;
@@ -20,10 +26,21 @@
     function send(action, extra = {}) {
         if (selected) window.parent.postMessage({ type: 'furtuna-composer', action, id: selected.dataset.editorSection, ...extra }, location.origin);
     }
-    for (const [action, label] of [['drag', 'Drag'], ['up', 'Up'], ['down', 'Down']]) {
+    for (const [action, label] of [
+        ['drag', 'Drag selected section'], ['up', 'Move section up'], ['down', 'Move section down'],
+        ['insert', 'Insert section'], ['duplicate', 'Duplicate section'], ['remove', 'Delete section']
+    ]) {
         const button = document.createElement('button');
-        button.type = 'button'; button.textContent = label;
-        button.setAttribute('aria-label', action === 'drag' ? 'Drag selected section' : 'Move section ' + action);
+        button.type = 'button';
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const use = document.createElementNS(icon.namespaceURI, 'use');
+        icon.setAttribute('viewBox', '0 0 24 24');
+        icon.setAttribute('aria-hidden', 'true');
+        use.setAttribute('href', '/__editor/preview-icons.svg#' + action);
+        icon.append(use);
+        button.append(icon);
         if (action === 'drag') {
             button.draggable = true;
             button.className = 'editor-drag-handle';
@@ -35,58 +52,57 @@
         } else button.addEventListener('click', () => send(action));
         toolbar.append(button); controls[action] = button;
     }
-    const layouts = document.createElement('select');
-    layouts.setAttribute('aria-label', 'Section type');
-    layouts.addEventListener('change', () => send('change-layout', { template: layouts.value }));
-    toolbar.append(layouts);
-    for (const [action, label] of [['insert', 'Insert'], ['duplicate', 'Duplicate'], ['remove', 'Remove']]) {
-        const button = document.createElement('button');
-        button.type = 'button'; button.textContent = label;
-        button.addEventListener('click', () => send(action));
-        toolbar.append(button); controls[action] = button;
-    }
     toolbar.hidden = true;
     const hint = document.createElement('span');
     hint.id = 'editor-inline-hint';
+    hint.setAttribute('role', 'status');
     hint.textContent = 'Double-click text to edit. Enter applies; Escape cancels.';
-    toolbar.append(hint);
-    document.body.append(toolbar);
+    document.body.append(selectionBox, toolbar, hint);
+    const geometryObserver = new ResizeObserver(positionToolbar);
+    geometryObserver.observe(document.body);
 
     function positionToolbar() {
-        if (!selected) return;
-        const surface = selected.matches('.cs-txt-main-left, .cs-txt-main-right') ? selected.querySelector(':scope > ._content') : selected;
-        const rect = (surface || selected).getBoundingClientRect();
-        toolbar.style.left = Math.max(10, Math.min(rect.left, innerWidth - toolbar.offsetWidth - 10)) + 'px';
-        toolbar.style.top = Math.max(82, Math.min(rect.top - toolbar.offsetHeight - 8, innerHeight - toolbar.offsetHeight - 10)) + 'px';
+        if (!surface) return;
+        const rect = surface.getBoundingClientRect();
+        const viewport = document.documentElement;
+        const visible = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < viewport.clientHeight;
+        selectionBox.hidden = !visible;
+        toolbar.hidden = !visible || configuration.composable === false;
+        if (!visible) return;
+
+        const inset = 5;
+        const boxLeft = Math.max(inset, rect.left - inset);
+        const boxRight = Math.min(viewport.clientWidth - inset, rect.right + inset);
+        selectionBox.style.left = boxLeft + 'px';
+        selectionBox.style.top = rect.top - inset + 'px';
+        selectionBox.style.width = Math.max(0, boxRight - boxLeft) + 'px';
+        selectionBox.style.height = rect.height + 2 * inset + 'px';
+        if (toolbar.hidden) return;
+
+        const margin = 12;
+        const gap = 16;
+        const left = rect.left - inset - gap - toolbar.offsetWidth;
+        toolbar.style.left = Math.max(margin, left) + 'px';
+        const minTop = viewport.clientHeight > toolbar.offsetHeight + 94 ? 82 : margin;
+        toolbar.style.top = Math.max(minTop, Math.min(rect.top, viewport.clientHeight - toolbar.offsetHeight - margin)) + 'px';
     }
 
     async function select(target, scroll) {
+        const request = ++scrollRequest;
         selected = target;
+        if (surface && surface !== document.body) geometryObserver.unobserve(surface);
+        surface = target.matches('.cs-txt-main-left, .cs-txt-main-right') ? target.querySelector(':scope > ._content') || target : target;
+        geometryObserver.observe(surface);
         sections.forEach(section => section.toggleAttribute('data-editor-selected', section === target));
         const index = sections.indexOf(target);
-        const section = configuration.sections[index];
-        const locked = configuration.composable === false || section.id === 'hero';
+        const locked = configuration.composable === false || target.dataset.editorSection === 'hero';
         controls.drag.disabled = locked; controls.drag.draggable = !locked;
         controls.up.disabled = locked || index <= 1;
         controls.down.disabled = locked || index === sections.length - 1;
         controls.remove.disabled = locked; controls.duplicate.disabled = locked;
         controls.insert.disabled = configuration.composable === false;
-        layouts.disabled = locked;
-        layouts.replaceChildren();
-        if (!configuration.layouts.some(layout => layout.id === section.template)) {
-            const option = document.createElement('option');
-            option.value = section.template; option.textContent = configuration.composable === false ? 'Page layout / protected' : locked ? 'Project overview / locked' : 'Current layout';
-            layouts.append(option);
-        }
-        for (const layout of configuration.layouts) {
-            const option = document.createElement('option'); option.value = layout.id; option.textContent = layout.label;
-            layouts.append(option);
-        }
-        layouts.value = section.template;
-        toolbar.hidden = false;
         positionToolbar();
         if (!scroll || editing) return;
-        const request = ++scrollRequest;
         const earlierMedia = Array.from(document.querySelectorAll('img, video')).filter(media => media.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
         await Promise.race([
             Promise.all(earlierMedia.map(media => {
@@ -223,5 +239,6 @@
     document.addEventListener('dragend', () => { dragging = null; sections.forEach(section => section.removeAttribute('data-editor-drop')); });
     window.addEventListener('scroll', positionToolbar, { passive: true });
     window.addEventListener('resize', positionToolbar);
+    document.addEventListener('load', positionToolbar, true);
     window.parent.postMessage({ type: 'furtuna-preview-ready' }, location.origin);
 })();

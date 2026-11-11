@@ -4,14 +4,14 @@
   "name": "Agricover Pay",
   "seo": {
     "ro": {
-      "title": "FURTUNA - Agricover Pay",
-      "description": "Studiu de caz: Agricover Pay, o aplicație financiară pentru fermieri.",
-      "image": "/media/og-image.webp"
+      "title": "Agricover Pay: portofel digital pentru fermieri | Adrian Furtuna",
+      "description": "Cum am proiectat Agricover Pay, o aplicație prin care fermierii își gestionează plățile, creditele și operațiunile zilnice.",
+      "image": "/media/home/mobile-card-agricover.webp"
     },
     "en": {
-      "title": "FURTUNA - Agricover Pay",
-      "description": "Case study: Agricover Pay, a financial app designed for farmers.",
-      "image": "/media/og-image.webp"
+      "title": "Agricover Pay: Mobile Wallet for Farmers | Adrian Furtuna",
+      "description": "How I designed Agricover Pay, a mobile wallet for farmers to manage payments, credit, and day-to-day finances.",
+      "image": "/media/home/mobile-card-agricover.webp"
     }
   },
   "sections": [

@@ -11,7 +11,13 @@
 </head>
 <body>
     <header class="workspace-header">
-        <div class="workspace-brand"><img src="/media/furtunalogo.svg" alt="FURTUNA"><span>Content editor</span></div>
+        <div class="workspace-start">
+            <div class="workspace-brand"><img src="/media/furtunalogo.svg" alt="FURTUNA"><span>Content editor</span></div>
+            <div class="panel-toggles" role="group" aria-label="Editor panels">
+                <button type="button" class="button button--icon panel-toggle" aria-controls="outline-panel" aria-expanded="true" aria-label="Sections panel" title="Hide sections panel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/__editor/preview-icons.svg#panel-sections"/></svg></button>
+                <button type="button" class="button button--icon panel-toggle" aria-controls="content-panel" aria-expanded="true" aria-label="Editing panel" title="Hide editing panel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/__editor/preview-icons.svg#panel-fields"/></svg></button>
+            </div>
+        </div>
         <div class="workspace-actions">
             <div class="history-actions"><button class="button button--quiet" id="undo" disabled>Undo</button><button class="button button--quiet" id="redo" disabled>Redo</button></div>
             <span class="save-status" id="save-status" role="status">Loading content</span>
@@ -22,33 +28,38 @@
 
     <div id="notice" class="notice" role="status" hidden></div>
     <div class="workspace" id="workspace" aria-busy="true">
-        <aside class="outline" aria-label="Project sections">
+        <aside class="outline" id="outline-panel" aria-label="Project sections">
             <div class="outline-heading">
-                <span class="eyebrow">Your website</span>
+                <span class="eyebrow">PAGE</span>
                 <details id="page-picker">
                     <summary id="page-select" class="button button--outline" aria-controls="page-options" aria-disabled="true"><h1 id="page-name">Agricover Pay</h1></summary>
                     <div id="page-options"></div>
                 </details>
-                <span class="eyebrow" id="page-kind">Case study</span>
-                <button id="new-case" class="button button--outline">+ New case study</button>
                 <p>One layout. Two languages.</p>
             </div>
             <div class="outline-label"><span>Sections</span><span id="section-count"></span></div>
             <button id="add-section" class="button button--outline add-section">+ Add section</button>
             <nav id="sections" aria-label="Choose a section"></nav>
-            <div class="outline-footer"><span class="local-indicator"></span><p>Only on your Mac.<br>Nothing is published here.</p></div>
+            <div class="outline-footer"><button id="new-case" class="button button--outline">+ New case study</button></div>
         </aside>
 
-        <main class="content-panel">
-            <div class="content-toolbar"><span class="eyebrow">Editing language</span><div class="segmented" role="group" aria-label="Editing language"><button id="language-ro" aria-pressed="true">RO</button><button id="language-en" aria-pressed="false">EN</button></div></div>
+        <main class="content-panel" id="content-panel">
             <div class="form-scroll" id="form-scroll"><div class="section-heading"><span class="eyebrow" id="section-number"></span><h2 id="section-title">Loading your content...</h2><p id="section-layout" class="layout-label"></p></div><div id="section-controls" class="section-controls"></div><form id="fields" autocomplete="off"></form></div>
             <div class="content-footnote">Plain text, with the design taken care of.<br>Line wrapping follows the page layout.</div>
         </main>
 
         <section class="preview-panel" aria-label="Case study preview">
-            <div class="preview-toolbar"><div><span class="eyebrow">Page preview</span><span id="preview-state" class="preview-state">Your current layout</span></div><div class="preview-actions"><div class="segmented" role="group" aria-label="Preview size"><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button></div><button id="refresh-preview" class="button button--outline">Refresh preview</button><a id="open-preview" class="preview-open" target="_blank" rel="noopener" aria-disabled="true">Open</a></div></div>
-            <div class="preview-viewport" id="preview-viewport"><iframe id="preview" title="Agricover case study draft preview" sandbox="allow-scripts allow-same-origin"></iframe><div class="preview-loading" id="preview-loading">Preparing your preview...</div></div>
-            <div class="preview-footnote"><span id="preview-language">Romanian preview</span><span>Draft preview does not save your changes.</span></div>
+            <div class="preview-toolbar">
+                <div><span class="eyebrow">Page preview</span><span id="preview-state" class="preview-state">Your current layout</span></div>
+                <div class="preview-actions">
+                    <div class="segmented" role="group" aria-label="Editing language"><button id="language-ro" aria-pressed="true">RO</button><button id="language-en" aria-pressed="false">EN</button></div>
+                    <div class="segmented" role="group" aria-label="Preview size"><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button></div>
+                    <button id="refresh-preview" class="button button--preview">Refresh preview</button>
+                    <a id="open-preview" class="button button--preview button--icon preview-open" target="_blank" rel="noopener" aria-disabled="true" aria-label="Open preview in a new tab" title="Open preview in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/__editor/preview-icons.svg#export"/></svg></a>
+                </div>
+            </div>
+            <div class="preview-viewport" id="preview-viewport" data-preview-size="desktop"><iframe id="preview" title="Agricover case study draft preview" sandbox="allow-scripts allow-same-origin"></iframe><div class="preview-loading" id="preview-loading">Preparing your preview...</div></div>
+            <div class="preview-footnote"><span id="preview-language">Romanian preview</span><span>Double-click text to edit. Enter applies; Escape cancels.</span></div>
         </section>
     </div>
 

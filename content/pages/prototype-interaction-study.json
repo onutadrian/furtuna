@@ -3,7 +3,6 @@
   "project": "prototype-interaction-study",
   "name": "macOS app for my Govee lights",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "interaction-study",
   "gallery_originals": {
     "ro": {
@@ -34,12 +33,12 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/interaction-study/index.html",
+    "en": "en/playground/interaction-study/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-interaction-study.ro.html",
-    "en": "pages/prototype-interaction-study.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {

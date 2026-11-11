@@ -7,26 +7,22 @@
     <link rel="icon" href="/media/home/adrian.webp" type="image/webp">
     <link rel="apple-touch-icon" href="/media/home/adrian.webp">
 
-    <link rel="canonical" href="https://furtuna.ro/en/playground/">
-    <link rel="alternate" hreflang="ro" href="https://furtuna.ro/playground/">
-    <link rel="alternate" hreflang="en" href="https://furtuna.ro/en/playground/">
-    <link rel="alternate" hreflang="x-default" href="https://furtuna.ro/playground/">
 
-    <meta property="og:title" content="FURTUNA - Playground">
+    <meta property="og:title" content="Playground: Prototypes and Experiments | Adrian Furtuna">
     <meta property="og:description"
-        content="Visual experiments, explorations, and prototypes from my product design practice.">
+        content="Explore Adrian Furtuna’s design prototypes and experiments in mobile interfaces, motion, WebGL, and web interaction.">
     <meta property="og:image" content="https://furtuna.ro/media/og-image.webp">
     <meta property="og:type" content="website">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FURTUNA - Playground">
+    <meta name="twitter:title" content="Playground: Prototypes and Experiments | Adrian Furtuna">
     <meta name="twitter:description"
-        content="Visual experiments, explorations, and prototypes from my product design practice.">
+        content="Explore Adrian Furtuna’s design prototypes and experiments in mobile interfaces, motion, WebGL, and web interaction.">
     <meta name="twitter:image" content="https://furtuna.ro/media/og-image.webp">
 
-    <meta name="description" content="Visual experiments, explorations, and prototypes from my product design practice.">
+    <meta name="description" content="Explore Adrian Furtuna’s design prototypes and experiments in mobile interfaces, motion, WebGL, and web interaction.">
 
-    <title>FURTUNA - Playground</title>
+    <title>Playground: Prototypes and Experiments | Adrian Furtuna</title>
     <link rel="stylesheet" href="../../styles/reset.css?v=1">
     <link rel="stylesheet" href="../../styles/style.css?v=1">
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.4/dist/lenis.css">
@@ -61,11 +57,28 @@
         gtag('config', 'G-XF269LY2EZ');
     </script>
 
+    <link rel="canonical" href="https://furtuna.ro/en/playground/">
+    <link rel="alternate" hreflang="ro" href="https://furtuna.ro/playground/">
+    <link rel="alternate" hreflang="en" href="https://furtuna.ro/en/playground/">
+    <link rel="alternate" hreflang="x-default" href="https://furtuna.ro/playground/">
+    <meta property="og:url" content="https://furtuna.ro/en/playground/">
+    <meta property="og:site_name" content="FURTUNA">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ro_RO">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://furtuna.ro/#adrian-furtuna", "name": "Adrian Furtuna", "url": "https://furtuna.ro/", "jobTitle": "Product Designer", "image": "https://furtuna.ro/media/home/adrian.webp", "sameAs": ["https://www.linkedin.com/in/adrian-furtuna/", "https://github.com/onutadrian", "https://x.com/OnutAdrian"]}, {"@type": "WebSite", "@id": "https://furtuna.ro/#website", "url": "https://furtuna.ro/", "name": "FURTUNA", "inLanguage": ["ro", "en"], "publisher": {"@id": "https://furtuna.ro/#adrian-furtuna"}}, {"@type": "CollectionPage", "@id": "https://furtuna.ro/en/playground/#page", "url": "https://furtuna.ro/en/playground/", "name": "Playground: Prototypes and Experiments | Adrian Furtuna", "description": "Explore Adrian Furtuna’s design prototypes and experiments in mobile interfaces, motion, WebGL, and web interaction.", "inLanguage": "en", "isPartOf": {"@id": "https://furtuna.ro/#website"}}]}</script>
 </head>
 
 <body data-barba="wrapper">
 
     <div data-barba="container" data-barba-namespace="playground">
+        <script>
+            (() => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.protocol === 'file:') return;
+                const page = document.currentScript.parentElement;
+                page.classList.add('is-webgl-pending');
+                setTimeout(() => page.classList.replace('is-webgl-pending', 'is-webgl-fallback'), 2500);
+            })();
+        </script>
 
         <div class="cookies-wrapper">
             <div class="_content">
@@ -141,22 +154,22 @@
 
                 <div class="playground-webgl-grid">
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="system-prototype" href="/en/playground/detail/index.html?item=system-prototype" style="--r: 1; --c: 1; --s: 4; --ar: 3802 / 2224;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="system-prototype" href="/en/playground/system-prototype/" style="--r: 1; --c: 1; --s: 4; --ar: 3802 / 2224;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/screen-recording-2026-02-09-13-32-35.webm"></video>
                             <span>Portfolio showcase section.</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="interaction-study" href="/en/playground/detail/index.html?item=interaction-study" style="--r: 1; --c: 6; --s: 3; --ar: 2160 / 3840;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="interaction-study" href="/en/playground/interaction-study/" style="--r: 1; --c: 6; --s: 3; --ar: 2160 / 3840;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/govee.webm"></video>
                             <span>macOS app for my Govee lights</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="prototype-pass" href="/en/playground/detail/index.html?item=prototype-pass" style="--r: 2; --c: 1; --s: 5; --ar: 3816 / 2004;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="prototype-pass" href="/en/playground/prototype-pass/" style="--r: 2; --c: 1; --s: 5; --ar: 3816 / 2004;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/screen-recording-2025-05-23-11-41-42.webm"></video>
                             <span>Shader interactive footer</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="hero-prototype" href="/en/playground/detail/index.html?item=hero-prototype" style="--r: 3; --c: 4; --s: 5; --ar: 3328 / 1480;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="hero-prototype" href="/en/playground/hero-prototype/" style="--r: 3; --c: 4; --s: 5; --ar: 3328 / 1480;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/portfolio-background-hero-testimonials.webm"></video>
                             <span>Projects with testimonials</span>
                     </a>
@@ -165,12 +178,12 @@
                             <p>Explorations, prototypes, and visual fragments from real products.</p>
                     </div>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="motion-systems" href="/en/playground/detail/index.html?item=motion-systems" style="--r: 5; --c: 1; --s: 4; --ar: 16 / 9;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="motion-systems" href="/en/playground/motion-systems/" style="--r: 5; --c: 1; --s: 4; --ar: 16 / 9;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/6.webm"></video>
                             <span>Animated landing page intro.</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="visual-direction" href="/en/playground/detail/index.html?item=visual-direction" style="--r: 6; --c: 5; --s: 3; --ar: 2000 / 1500;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="visual-direction" href="/en/playground/visual-direction/" style="--r: 6; --c: 5; --s: 3; --ar: 2000 / 1500;">
                             <img data-playground-transition-media loading="eager" src="../../media/playground/pungicafea-az.jpg" alt="Two bags of coffee on an espresso machine.">
                             <span>Coffee shop branding</span>
                     </a>
@@ -179,27 +192,27 @@
                             <p>A playground closer to the process: attempts, systems, useful failures, and directions worth keeping.</p>
                     </div>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="app-flow" href="/en/playground/detail/index.html?item=app-flow" style="--r: 8; --c: 1; --s: 4; --ar: 1242 / 776;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="app-flow" href="/en/playground/app-flow/" style="--r: 8; --c: 1; --s: 4; --ar: 1242 / 776;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/5.webm"></video>
                             <span>Logo animation</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="ui-exploration" href="/en/playground/detail/index.html?item=ui-exploration" style="--r: 9; --c: 5; --s: 3; --ar: 2288 / 1313;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="ui-exploration" href="/en/playground/ui-exploration/" style="--r: 9; --c: 5; --s: 3; --ar: 2288 / 1313;">
                             <img data-playground-transition-media loading="eager" src="../../media/playground/illustrationvsicon.jpg" alt="Side by side screens comparing illustrations vs icons.">
                             <span>Visual exploration</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="mobile-detail" href="/en/playground/detail/index.html?item=mobile-detail" style="--r: 10; --c: 6; --s: 2; --ar: 2160 / 2852;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="mobile-detail" href="/en/playground/mobile-detail/" style="--r: 10; --c: 6; --s: 2; --ar: 2160 / 2852;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/4.webm"></video>
                             <span>Card animation</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="identity-study" href="/en/playground/detail/index.html?item=identity-study" style="--r: 11; --c: 1; --s: 4; --ar: 2200 / 1467;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="identity-study" href="/en/playground/identity-study/" style="--r: 11; --c: 1; --s: 4; --ar: 2200 / 1467;">
                             <img data-playground-transition-media loading="eager" src="../../media/playground/furtuna0525.webp" alt="Man walking by a billboard.">
                             <span>Identity study</span>
                     </a>
 
-                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="flow-fragment" href="/en/playground/detail/index.html?item=flow-fragment" style="--r: 12; --c: 3; --s: 3; --ar: 902 / 704;">
+                    <a class="playground-webgl-item playground-webgl-item--media" data-webgl-media data-playground-detail-link data-playground-slug="flow-fragment" href="/en/playground/flow-fragment/" style="--r: 12; --c: 3; --s: 3; --ar: 902 / 704;">
                             <video data-playground-transition-media muted loop playsinline preload="metadata" src="../../media/playground/screen-recording-2025-10-27-13-16-16.webm"></video>
                             <span>Glitch navigation</span>
                     </a>

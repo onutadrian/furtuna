@@ -1,0 +1,13 @@
+/* FURTUNA site palette and Figma editor action bar. */
+:root {
+    --editor-charcoal: #111111;
+    --editor-ink: #212020;
+    --editor-gray: #545454;
+    --editor-paper: #eef3f9;
+    --editor-white: #ffffff;
+    --editor-blue: #3975ca;
+    --editor-blue-gray: #c2d0d4;
+    --editor-yellow: #ffbf00;
+    --editor-green: #22823f;
+    --editor-red: #f77070;
+}

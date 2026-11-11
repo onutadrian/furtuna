@@ -17,14 +17,14 @@
   },
   "seo": {
     "ro": {
-      "title": "FURTUNA",
-      "description": "Product Designer din Romania. Traduc fluxuri tehnice complexe in produse rapide, intuitive si placute de folosit.",
-      "image": "/media/og-image.webp"
+      "title": "Adrian Furtuna | Product designer pentru aplicații mobile",
+      "description": "Adrian Furtuna, product designer din România. Creez aplicații mobile, de la idee la lansare, pentru afaceri cu procese complexe.",
+      "image": "/media/home/mobile-card-suvoda.webp"
     },
     "en": {
-      "title": "FURTUNA",
-      "description": "Product Designer based in Romania. I translate complex technical workflows into fast, intuitive, delightful products.",
-      "image": "/media/og-image.webp"
+      "title": "Adrian Furtuna | Mobile Product Designer",
+      "description": "Adrian Furtuna, product designer based in Romania. I design end-to-end mobile apps for complex businesses.",
+      "image": "/media/home/mobile-card-suvoda.webp"
     }
   },
   "sections": [
@@ -34,75 +34,109 @@
       "layout": "home-hero",
       "fields": [
         {
-          "id": "hero.image-75ef56843393",
-          "label": "Image",
-          "kind": "image",
-          "values": {
-            "ro": "/media/home/hero.webp",
-            "en": "/media/home/hero.webp"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "hero.alt-b85f49784468",
-          "label": "Alternative text",
-          "kind": "alt",
-          "values": {
-            "ro": "",
-            "en": ""
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "hero.text-5bb052ece40c",
+          "id": "hero.heading",
           "label": "Heading",
           "kind": "text",
           "values": {
-            "ro": "Gândesc sisteme ce susțin produse reale.",
-            "en": "I design systems,"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
+            "ro": "Creez experiențe ce susțin obiectivele de business.",
+            "en": "I design for experience driven business objectives."
+          }
         },
         {
-          "id": "hero.text-6fc838a72bc9",
+          "id": "hero.description",
           "label": "Description",
           "kind": "text",
           "values": {
-            "ro": "Muncă ancorată în lumea reală, în comportamentul oamenilor, dincolo de scenarii artificiale.",
-            "en": "Work grounded in the real world for people's behavior, not artificial scenarios."
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "hero.text-213fff19f210",
-          "label": "Heading",
-          "kind": "text",
-          "values": {
-            "ro": "",
-            "en": "not just screens."
-          },
-          "languages": [
-            "en"
-          ]
+            "ro": "Sunt product designer și lucrez la aplicații mobile, de la idee la lansare.",
+            "en": "I am a product designer working on end-to-end mobile apps."
+          }
         }
       ],
       "template": "page-home-hero"
     },
     {
+      "id": "showcase",
+      "label": "Project showcase",
+      "layout": "home-showcase",
+      "fields": [
+        {
+          "id": "showcase.benefit-video",
+          "label": "Benefit video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/benefit/hero.webm",
+            "en": "/media/work/benefit/hero.webm"
+          }
+        },
+        {
+          "id": "showcase.benefit-poster",
+          "label": "Benefit still frame",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/showcase-benefit.webp",
+            "en": "/media/home/showcase-benefit.webp"
+          }
+        },
+        {
+          "id": "showcase.elifinty-video",
+          "label": "Elifinty video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/elihub/hero.webm",
+            "en": "/media/work/elihub/hero.webm"
+          }
+        },
+        {
+          "id": "showcase.elifinty-poster",
+          "label": "Elifinty still frame",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/showcase-elifinty.webp",
+            "en": "/media/home/showcase-elifinty.webp"
+          }
+        },
+        {
+          "id": "showcase.suvoda-video",
+          "label": "Suvoda video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/suvoda/SuvodaHeader-ro.webm",
+            "en": "/media/work/suvoda/SuvodaHeader.webm"
+          }
+        },
+        {
+          "id": "showcase.suvoda-poster",
+          "label": "Suvoda still frame",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/showcase-suvoda.webp",
+            "en": "/media/home/showcase-suvoda.webp"
+          }
+        },
+        {
+          "id": "showcase.agricover-video",
+          "label": "Agricover video",
+          "kind": "video",
+          "values": {
+            "ro": "/media/work/agricover/hero.webm",
+            "en": "/media/work/agricover/hero.webm"
+          }
+        },
+        {
+          "id": "showcase.agricover-poster",
+          "label": "Agricover still frame",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/showcase-agricover.webp",
+            "en": "/media/home/showcase-agricover.webp"
+          }
+        }
+      ],
+      "template": "page-home-showcase"
+    },
+    {
       "id": "section-1",
-      "label": "Introduction",
+      "label": "What I do",
       "layout": "home-intro",
       "fields": [
         {
@@ -133,6 +167,284 @@
         }
       ],
       "template": "page-home-section-1"
+    },
+    {
+      "id": "section-3",
+      "label": "Featured projects",
+      "layout": "home-featured-projects",
+      "fields": [
+        {
+          "id": "section-3.suvoda-link",
+          "label": "Suvoda Patient App link",
+          "kind": "link",
+          "values": {
+            "ro": "/work/suvoda/index.html",
+            "en": "/en/work/suvoda/index.html"
+          }
+        },
+        {
+          "id": "section-3.suvoda-image",
+          "label": "Suvoda Patient App image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/mobile-card-suvoda.webp",
+            "en": "/media/home/mobile-card-suvoda.webp"
+          }
+        },
+        {
+          "id": "section-3.suvoda-alt",
+          "label": "Suvoda Patient App image alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.suvoda-client",
+          "label": "Suvoda Patient App client",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda",
+            "en": "Suvoda"
+          }
+        },
+        {
+          "id": "section-3.suvoda-title",
+          "label": "Suvoda Patient App title",
+          "kind": "text",
+          "values": {
+            "ro": "Suvoda Patient App",
+            "en": "Suvoda Patient App"
+          }
+        },
+        {
+          "id": "section-3.suvoda-description",
+          "label": "Suvoda Patient App description",
+          "kind": "text",
+          "values": {
+            "ro": "Experiență pentru pacienți în studii clinice",
+            "en": "Patient engagement in clinical trials"
+          }
+        },
+        {
+          "id": "section-3.agricover-link",
+          "label": "Agricover Pay link",
+          "kind": "link",
+          "values": {
+            "ro": "/work/agricover/index.html",
+            "en": "/en/work/agricover/index.html"
+          }
+        },
+        {
+          "id": "section-3.agricover-image",
+          "label": "Agricover Pay image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/mobile-card-agricover.webp",
+            "en": "/media/home/mobile-card-agricover.webp"
+          }
+        },
+        {
+          "id": "section-3.agricover-alt",
+          "label": "Agricover Pay image alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.agricover-client",
+          "label": "Agricover Pay client",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover",
+            "en": "Agricover"
+          }
+        },
+        {
+          "id": "section-3.agricover-title",
+          "label": "Agricover Pay title",
+          "kind": "text",
+          "values": {
+            "ro": "Agricover Pay",
+            "en": "Agricover Pay"
+          }
+        },
+        {
+          "id": "section-3.agricover-description",
+          "label": "Agricover Pay description",
+          "kind": "text",
+          "values": {
+            "ro": "Portofel digital pentru fermieri",
+            "en": "Mobile wallet for farmers"
+          }
+        },
+        {
+          "id": "section-3.elifinty-link",
+          "label": "Eli App link",
+          "kind": "link",
+          "values": {
+            "ro": "/work/elifinty/index.html",
+            "en": "/en/work/elifinty/index.html"
+          }
+        },
+        {
+          "id": "section-3.elifinty-image",
+          "label": "Eli App image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/mobile-card-elifinty.webp",
+            "en": "/media/home/mobile-card-elifinty.webp"
+          }
+        },
+        {
+          "id": "section-3.elifinty-alt",
+          "label": "Eli App image alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.elifinty-client",
+          "label": "Eli App client",
+          "kind": "text",
+          "values": {
+            "ro": "Elifinty",
+            "en": "Elifinty"
+          }
+        },
+        {
+          "id": "section-3.elifinty-title",
+          "label": "Eli App title",
+          "kind": "text",
+          "values": {
+            "ro": "Eli App",
+            "en": "Eli App"
+          }
+        },
+        {
+          "id": "section-3.elifinty-description",
+          "label": "Eli App description",
+          "kind": "text",
+          "values": {
+            "ro": "Consiliere asistată de AI pentru gestionarea datoriilor",
+            "en": "AI-assisted financial debt advice"
+          }
+        },
+        {
+          "id": "section-3.sanopass-link",
+          "label": "SanoPass App link",
+          "kind": "link",
+          "values": {
+            "ro": "/work/sanopass/index.html",
+            "en": "/en/work/sanopass/index.html"
+          }
+        },
+        {
+          "id": "section-3.sanopass-image",
+          "label": "SanoPass App image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/mobile-card-sanopass.webp",
+            "en": "/media/home/mobile-card-sanopass.webp"
+          }
+        },
+        {
+          "id": "section-3.sanopass-alt",
+          "label": "SanoPass App image alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.sanopass-client",
+          "label": "SanoPass App client",
+          "kind": "text",
+          "values": {
+            "ro": "MedLife",
+            "en": "MedLife"
+          }
+        },
+        {
+          "id": "section-3.sanopass-title",
+          "label": "SanoPass App title",
+          "kind": "text",
+          "values": {
+            "ro": "SanoPass App",
+            "en": "SanoPass App"
+          }
+        },
+        {
+          "id": "section-3.sanopass-description",
+          "label": "SanoPass App description",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicație de sănătate și wellness",
+            "en": "Complete wellness solution"
+          }
+        },
+        {
+          "id": "section-3.benefit-link",
+          "label": "Benefit link",
+          "kind": "link",
+          "values": {
+            "ro": "/work/benefit/index.html",
+            "en": "/en/work/benefit/index.html"
+          }
+        },
+        {
+          "id": "section-3.benefit-image",
+          "label": "Benefit image",
+          "kind": "image",
+          "values": {
+            "ro": "/media/home/mobile-card-benefit.webp",
+            "en": "/media/home/mobile-card-benefit.webp"
+          }
+        },
+        {
+          "id": "section-3.benefit-alt",
+          "label": "Benefit image alternative text",
+          "kind": "alt",
+          "values": {
+            "ro": "",
+            "en": ""
+          }
+        },
+        {
+          "id": "section-3.benefit-client",
+          "label": "Benefit client",
+          "kind": "text",
+          "values": {
+            "ro": "Edenred Benefits",
+            "en": "Edenred Benefits"
+          }
+        },
+        {
+          "id": "section-3.benefit-title",
+          "label": "Benefit title",
+          "kind": "text",
+          "values": {
+            "ro": "Benefit",
+            "en": "Benefit"
+          }
+        },
+        {
+          "id": "section-3.benefit-description",
+          "label": "Benefit description",
+          "kind": "text",
+          "values": {
+            "ro": "Aplicație de beneficii pentru angajați",
+            "en": "Employee benefits app"
+          }
+        }
+      ],
+      "template": "page-home-section-3"
     },
     {
       "id": "section-2",
@@ -271,313 +583,6 @@
         }
       ],
       "template": "page-home-section-2"
-    },
-    {
-      "id": "section-3",
-      "label": "Featured projects",
-      "layout": "home-featured-projects",
-      "fields": [
-        {
-          "id": "section-3.link-4d0b9ffdc097",
-          "label": "Link address",
-          "kind": "link",
-          "values": {
-            "ro": "/work/suvoda/index.html",
-            "en": "/en/work/suvoda/index.html"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.video-ff18bd81f342",
-          "label": "Video",
-          "kind": "video",
-          "values": {
-            "ro": "/media/work/suvoda/SuvodaHeader.webm",
-            "en": "/media/work/suvoda/SuvodaHeader.webm"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.image-9269798e6837",
-          "label": "Image",
-          "kind": "image",
-          "values": {
-            "ro": "/media/home/project-suvoda.webp",
-            "en": "/media/home/project-suvoda.webp"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.alt-6521f437d2f4",
-          "label": "Alternative text",
-          "kind": "alt",
-          "values": {
-            "ro": "Suvoda project preview",
-            "en": "Suvoda project preview"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-7f57a1769998",
-          "label": "Client",
-          "kind": "text",
-          "values": {
-            "ro": "Suvoda",
-            "en": "Suvoda"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-d0fb7fcfd2cb",
-          "label": "Title",
-          "kind": "text",
-          "values": {
-            "ro": "Suvoda Patient App",
-            "en": "Suvoda Patient App"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-aef045ae0775",
-          "label": "Description",
-          "kind": "text",
-          "values": {
-            "ro": "Experiență pentru pacienți în studii clinice",
-            "en": "Patient engagement in clinical trials"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.link-e786fbc3cdf0",
-          "label": "Link address",
-          "kind": "link",
-          "values": {
-            "ro": "/work/elifinty/index.html",
-            "en": "/en/work/elifinty/index.html"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.video-89be3b465a9d",
-          "label": "Video",
-          "kind": "video",
-          "values": {
-            "ro": "/media/work/elihub/hero.webm",
-            "en": "/media/work/elihub/hero.webm"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.image-de450a4f030b",
-          "label": "Image",
-          "kind": "image",
-          "values": {
-            "ro": "/media/home/project-elifinty.webp",
-            "en": "/media/home/project-elifinty.webp"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.alt-d770fa4f5813",
-          "label": "Alternative text",
-          "kind": "alt",
-          "values": {
-            "ro": "Elifinty project preview",
-            "en": "Elifinty project preview"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-aee7792b0fff",
-          "label": "Client",
-          "kind": "text",
-          "values": {
-            "ro": "Elifinty",
-            "en": "Elifinty"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-ab984ea3221d",
-          "label": "Title",
-          "kind": "text",
-          "values": {
-            "ro": "EliHub",
-            "en": "EliHub"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-2057a4130fec",
-          "label": "Description",
-          "kind": "text",
-          "values": {
-            "ro": "Sănătate financiară pentru gospodării vulnerabile",
-            "en": "Financial wellbeing for vulnerable households"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.link-4f3517741ca8",
-          "label": "Link address",
-          "kind": "link",
-          "values": {
-            "ro": "/work/benefit/index.html",
-            "en": "/en/work/benefit/index.html"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.video-07e3eade13e7",
-          "label": "Video",
-          "kind": "video",
-          "values": {
-            "ro": "/media/work/benefit/hero.webm",
-            "en": "/media/work/benefit/hero.webm"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.image-42cc3279bec9",
-          "label": "Image",
-          "kind": "image",
-          "values": {
-            "ro": "/media/home/project-benefit.webp",
-            "en": "/media/home/project-benefit.webp"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.alt-e982af47646a",
-          "label": "Alternative text",
-          "kind": "alt",
-          "values": {
-            "ro": "Benefit project preview",
-            "en": "Benefit project preview"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-4d30ca729fc1",
-          "label": "Client",
-          "kind": "text",
-          "values": {
-            "ro": "EdenRed",
-            "en": "EdenRed"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-be315d7c3913",
-          "label": "Title",
-          "kind": "text",
-          "values": {
-            "ro": "Benefit Systems",
-            "en": "Benefit Systems"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-e1b91b061a96",
-          "label": "Description",
-          "kind": "text",
-          "values": {
-            "ro": "Platformă de beneficii pentru angajați",
-            "en": "Employee benefits platform"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.link-90cb2e8c247f",
-          "label": "Link address",
-          "kind": "link",
-          "values": {
-            "ro": "/work/all/index.html",
-            "en": "/en/work/all/index.html"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        },
-        {
-          "id": "section-3.text-2128dda46700",
-          "label": "Link label",
-          "kind": "text",
-          "values": {
-            "ro": "vezi toate",
-            "en": "view all"
-          },
-          "languages": [
-            "ro",
-            "en"
-          ]
-        }
-      ],
-      "template": "page-home-section-3"
     },
     {
       "id": "section-4",

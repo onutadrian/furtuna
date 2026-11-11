@@ -3,7 +3,6 @@
   "project": "prototype-motion-systems",
   "name": "Animated landing page intro.",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "motion-systems",
   "gallery_originals": {
     "ro": {
@@ -34,12 +33,12 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/motion-systems/index.html",
+    "en": "en/playground/motion-systems/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-motion-systems.ro.html",
-    "en": "pages/prototype-motion-systems.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {

@@ -1,6 +1,9 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 
 RewriteEngine On
+
+# Local editing files and source data are not public routes.
+RewriteRule ^(?:__editor|content|tools|\.git)(?:/|$) - [R=404,L,NC]
 
 # Force HTTPS.
 RewriteCond %{HTTPS} !=on

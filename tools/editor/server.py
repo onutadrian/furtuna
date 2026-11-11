@@ -21,8 +21,10 @@ from model import (
 )
 
 UI = Path(__file__).resolve().parent / "ui"
+UI_ASSETS = {"/__editor/" + name for name in ("editor.js", "editor.css", "preview.js", "preview.css", "theme.css", "preview-icons.svg")}
 PUBLIC_DIRECTORIES = {"media", "styles", "scripts", "vendor", "work", "en", "resume", "playground"}
 PUBLIC_EXTENSIONS = {".html", ".css", ".js", ".mjs", ".woff", ".woff2", ".ttf", ".ico", *IMAGE_EXTENSIONS, *VIDEO_EXTENSIONS}
+PUBLIC_ROOT_FILES = {"index.html", "robots.txt", "sitemap.xml"}
 MAX_BODY = 512 * 1024
 
 
@@ -36,8 +38,6 @@ def preview_html(document, language):
         "composable": document.get("kind", "case-study") == "case-study",
         "language": language,
         "texts": {field["id"]: {"value": field["values"][language], "label": field["label"]} for section in document["sections"] for field in section["fields"] if field["kind"] == "text"},
-        "sections": [{"id": section["id"], "template": section["template"], "label": section["label"]} for section in document["sections"]],
-        "layouts": [{"id": key, "label": item["label"]} for key, item in load_catalog().items() if not item["hidden"]],
     }, ensure_ascii=False).replace("<", "\\u003c")
     preview_script = '<link rel="stylesheet" href="/__editor/preview.css">\n<script id="editor-preview-data" type="application/json">' + configuration + '</script>\n<script src="/__editor/preview.js" defer></script>\n'
     if document.get("kind") == "playground-item":
@@ -162,7 +162,7 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     if not (ROOT / output).parent.is_dir():
                         url = "/" + output.as_posix()
                     url += "?editor-preview=" + draft
-                    if document.get("item_slug"):
+                    if document.get("virtual") and document.get("item_slug"):
                         url += "&item=" + document["item_slug"]
                     self.send_json({"url": url})
         except ConflictError as error:
@@ -176,14 +176,14 @@ class EditorHandler(SimpleHTTPRequestHandler):
         pathname = unquote(urlsplit(path).path)
         if pathname in {"/__editor", "/__editor/"}:
             return str(UI / "index.html")
-        if pathname in {"/__editor/editor.js", "/__editor/editor.css", "/__editor/preview.js", "/__editor/preview.css"}:
+        if pathname in UI_ASSETS:
             return str(UI / pathname.rsplit("/", 1)[-1])
         return super().translate_path(path)
 
     def send_head(self):
         pathname = unquote(urlsplit(self.path).path)
         if pathname.startswith("/__editor"):
-            if pathname not in {"/__editor", "/__editor/", "/__editor/editor.js", "/__editor/editor.css", "/__editor/preview.js", "/__editor/preview.css"}:
+            if pathname not in UI_ASSETS and pathname not in {"/__editor", "/__editor/"}:
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return None
         else:
@@ -192,7 +192,7 @@ class EditorHandler(SimpleHTTPRequestHandler):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return None
             relative = path.relative_to(ROOT)
-            if relative.parts and relative.parts[0] not in PUBLIC_DIRECTORIES and relative.as_posix() != "index.html":
+            if relative.parts and relative.parts[0] not in PUBLIC_DIRECTORIES and relative.as_posix() not in PUBLIC_ROOT_FILES:
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return None
             if path.is_dir() or pathname.endswith("/"):
@@ -206,7 +206,7 @@ class EditorHandler(SimpleHTTPRequestHandler):
                     return None
                 self.send_bytes(entry[1].encode("utf-8"), "text/html; charset=utf-8")
                 return None
-            if path.suffix.lower() not in PUBLIC_EXTENSIONS or not path.is_file():
+            if (path.suffix.lower() not in PUBLIC_EXTENSIONS and relative.as_posix() not in PUBLIC_ROOT_FILES) or not path.is_file():
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return None
             range_header = self.headers.get("Range")

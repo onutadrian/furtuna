@@ -3,7 +3,6 @@
   "project": "prototype-app-flow",
   "name": "Logo animation",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "app-flow",
   "gallery_originals": {
     "ro": {
@@ -34,12 +33,12 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/app-flow/index.html",
+    "en": "en/playground/app-flow/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-app-flow.ro.html",
-    "en": "pages/prototype-app-flow.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {

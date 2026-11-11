@@ -1,7 +1,7 @@
 'use strict';
 
 const ui = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), element => [element.id, element]));
-const state = { document: null, saved: null, revision: null, token: null, language: 'ro', section: 'hero', busy: false, width: 1440, media: [], pick: null, previewVersion: 0, editVersion: 0, catalog: {}, past: [], future: [], dragging: null, insertTarget: null, previewReady: false, inlineActive: false, flushCounter: 0, pendingFlush: new Map() };
+const state = { document: null, saved: null, revision: null, token: null, language: 'ro', section: 'hero', busy: false, media: [], pick: null, previewVersion: 0, editVersion: 0, catalog: {}, past: [], future: [], dragging: null, insertTarget: null, previewReady: false, inlineActive: false, flushCounter: 0, pendingFlush: new Map() };
 state.project = new URLSearchParams(location.search).get('page') || 'agricover';
 if (state.project === 'capabilities') state.project = 'agricover';
 state.pages = [];
@@ -81,7 +81,9 @@ function outline() {
     state.document.sections.forEach((section, index) => {
         const row = element('div', 'section-row');
         if (index > 0 && composable()) {
-            const handle = element('button', 'section-drag', '::');
+            const handle = element('button', 'section-drag');
+            handle.type = 'button';
+            handle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="/__editor/preview-icons.svg#drag"/></svg>';
             handle.draggable = true;
             handle.setAttribute('aria-label', 'Drag ' + section.label);
             handle.title = 'Drag to reorder. You can also use Move up / Move down.';
@@ -400,14 +402,13 @@ function renderFields() {
     section.fields.filter(field => !field.languages || field.languages.includes(state.language)).forEach(field => addField(field, language => field.values[language], (language, value) => { field.values[language] = value; }));
 }
 
-function scalePreview() {
-    const width = ui['preview-viewport'].clientWidth;
-    const height = ui['preview-viewport'].clientHeight;
-    const scale = Math.min(1, width / state.width);
+function fitMobilePreview() {
+    const viewport = ui['preview-viewport'];
+    if (viewport.dataset.previewSize !== 'mobile' || !ui.preview.offsetWidth) return;
+    const scale = Math.min(1, viewport.clientWidth / ui.preview.offsetWidth);
     if (!scale) return;
-    ui.preview.style.width = state.width + 'px';
-    ui.preview.style.height = Math.ceil(height / scale) + 'px';
-    ui.preview.style.transform = 'translateX(-50%) scale(' + scale + ')';
+    ui.preview.style.setProperty('--mobile-preview-height', Math.ceil(viewport.clientHeight / scale) + 'px');
+    ui.preview.style.setProperty('--mobile-preview-scale', scale);
 }
 
 let previewRequest = 0;
@@ -483,8 +484,19 @@ function renderMedia() {
     });
 }
 
+for (const toggle of document.querySelectorAll('.panel-toggle')) {
+    const panel = ui[toggle.getAttribute('aria-controls')];
+    const label = toggle.getAttribute('aria-label').toLowerCase();
+    toggle.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        toggle.title = (panel.hidden ? 'Show ' : 'Hide ') + label;
+    });
+}
+
 for (const language of ['ro', 'en']) {
     ui['language-' + language].addEventListener('click', async () => {
+        if (state.language === language) return;
         if (!await flushInlineEdit()) return;
         state.language = language;
         for (const value of ['ro', 'en']) ui['language-' + value].setAttribute('aria-pressed', String(language === value));
@@ -492,12 +504,14 @@ for (const language of ['ro', 'en']) {
         refreshPreview();
     });
 }
-for (const [id, width] of [['desktop', 1440], ['mobile', 390]]) {
+for (const id of ['desktop', 'mobile']) {
     ui[id].addEventListener('click', () => {
-        state.width = width;
+        const viewport = ui['preview-viewport'];
+        if (viewport.dataset.previewSize === id) return;
+        viewport.dataset.previewSize = id;
         ui.desktop.setAttribute('aria-pressed', String(id === 'desktop'));
         ui.mobile.setAttribute('aria-pressed', String(id === 'mobile'));
-        scalePreview();
+        fitMobilePreview();
         refreshPreview();
     });
 }
@@ -516,7 +530,7 @@ ui['add-section'].addEventListener('click', () => openSectionLibrary());
 ui['close-section-library'].addEventListener('click', () => ui['section-library'].close());
 ui.fields.addEventListener('submit', event => event.preventDefault());
 ui['refresh-preview'].addEventListener('click', refreshPreview);
-ui.preview.addEventListener('load', () => { ui['preview-loading'].hidden = true; scalePreview(); focusPreview(); });
+ui.preview.addEventListener('load', () => { ui['preview-loading'].hidden = true; fitMobilePreview(); focusPreview(); });
 ui['close-library'].addEventListener('click', () => ui['media-library'].close());
 ui['media-search'].addEventListener('input', renderMedia);
 window.addEventListener('beforeunload', event => { if (dirty()) { event.preventDefault(); event.returnValue = ''; } });
@@ -553,14 +567,13 @@ window.addEventListener('message', event => {
     if (message.action === 'select') chooseSection(message.id, false);
     if (message.action === 'up') moveSection(message.id, -1);
     if (message.action === 'down') moveSection(message.id, 1);
-    if (message.action === 'change-layout') changeLayout(message.id, message.template);
     if (message.action === 'insert') openSectionLibrary(message.id);
     if (message.action === 'duplicate') duplicateSection(message.id);
     if (message.action === 'remove') removeSection(message.id);
     if (message.action === 'drop') dropSection(message.id, message.target, message.placement);
     if (message.action === 'save') save();
 });
-new ResizeObserver(scalePreview).observe(ui['preview-viewport']);
+new ResizeObserver(fitMobilePreview).observe(ui['preview-viewport']);
 
 function renderPagePicker() {
     ui['page-options'].replaceChildren();
@@ -599,8 +612,6 @@ async function load() {
         state.past = []; state.future = []; state.inlineActive = false;
         state.editVersion = 0; state.previewVersion = 0; state.previewReady = false;
         ui['page-name'].textContent = result.document.name;
-        const kind = composable() ? 'Case study' : result.document.kind === 'playground-item' ? 'Prototype' : 'Main page';
-        ui['page-kind'].textContent = kind + (result.pages.find(page => page.id === state.project)?.draft ? ' / draft' : '');
         ui.preview.title = result.document.name + ' draft preview';
         ui['add-section'].hidden = !composable();
         state.pages = result.pages;

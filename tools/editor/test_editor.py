@@ -9,6 +9,7 @@ import tempfile
 import threading
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 import model
 import server
@@ -22,11 +23,13 @@ class EditorTests(unittest.TestCase):
         shutil.copytree(model.ROOT / "content", self.root / "content")
         documents = [model.load_document(item["id"]) for item in model.list_documents()]
         output_paths = {path for document in documents for path in model.output_paths(document).values()}
-        output_paths.add(Path("scripts/script.js"))
+        output_paths.update(Path(path) for path in ("scripts/script.js", "robots.txt", "sitemap.xml",
+                                                    "playground/detail/index.html", "en/playground/detail/index.html"))
         for path in output_paths:
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(model.ROOT / path, self.root / path)
         assets = {field["values"][language] for document in documents for field in model.fields(document) if field["kind"] in {"image", "video"} for language in ("ro", "en") if field["values"][language]}
+        assets.update(settings["image"] for document in documents for settings in document["seo"].values())
         assets.add("/media/og-image.webp")
         for asset in assets:
             path = self.root / asset.lstrip("/")
@@ -79,7 +82,7 @@ class EditorTests(unittest.TestCase):
             generated = model.render(document, language)
             self.assertEqual(generated.split("<body", 1)[1], (self.original_root / path).read_text().split("<body", 1)[1])
             self.assertIn('<meta name="description"', generated)
-            self.assertIn('content="https://furtuna.ro/media/og-image.webp"', generated)
+            self.assertIn('content="https://furtuna.ro' + document["seo"][language]["image"] + '"', generated)
 
     def test_bilingual_edits_are_independent_and_escaped(self):
         document = model.load_document()
@@ -146,6 +149,8 @@ class EditorTests(unittest.TestCase):
         self.assertNotIn("h._hjSettings", preview)
         self.assertNotIn("gtag(", preview)
         self.assertNotIn("googletagmanager.com", preview)
+        self.assertIn('<meta name="robots" content="noindex, nofollow">', preview)
+        self.assertNotIn('rel="canonical"', preview)
         self.assertIn("ScrollTrigger.min.js", preview)
         self.assertEqual(original, model.revision())
 
@@ -158,6 +163,19 @@ class EditorTests(unittest.TestCase):
         self.assertIn('src="/__editor/preview.js"', preview)
         self.assertIn('"language": "en"', preview)
         self.assertNotIn("data-editor-field", model.render(document, "en"))
+
+    def test_editor_icons_and_theme_are_editor_only(self):
+        self.start_server()
+        status, icons, headers = self.request("GET", "/__editor/preview-icons.svg")
+        self.assertEqual(status, 200)
+        self.assertIn("image/svg+xml", {key.lower(): value for key, value in headers.items()}["content-type"])
+        symbols = ElementTree.fromstring(icons).findall("{http://www.w3.org/2000/svg}symbol")
+        self.assertTrue(
+            {"drag", "up", "down", "insert", "duplicate", "remove", "export", "panel-sections", "panel-fields"}
+            .issubset(symbol.get("id") for symbol in symbols)
+        )
+        self.assertEqual(self.request("GET", "/__editor/theme.css")[0], 200)
+        self.assertEqual(self.request("GET", "/tools/editor/ui/preview-icons.svg")[0], 404)
 
     def test_api_preview_and_local_save(self):
         self.start_server()
@@ -358,10 +376,32 @@ class EditorTests(unittest.TestCase):
         with self.assertRaises(model.ContentError):
             model.apply_edits(document, edits)
 
+    def test_home_showcase_and_project_cards_render_in_both_languages(self):
+        document = model.load_document("home")
+        for language in ("ro", "en"):
+            with self.subTest(language=language):
+                rendered = model.render(document, language)
+                sections = ("home-hero", "home-showcase", "home-intro", "home-featured-projects", "home-social-proof", "home-footer")
+                offsets = [rendered.index('class="' + section + '"') for section in sections]
+                self.assertEqual(offsets, sorted(offsets))
+                self.assertEqual(rendered.count('class="home-showcase-slide"'), 4)
+                showcase = rendered[offsets[1]:offsets[2]]
+                self.assertIn('class="home-showcase-progress"', showcase)
+                self.assertIn('class="home-showcase-cursor"', showcase)
+                self.assertNotIn(' loop ', showcase)
+                self.assertNotIn('class="home-showcase-controls"', showcase)
+                self.assertEqual(rendered.count('class="home-project-card '), 5)
+                self.assertNotIn("media/home/hero.webp", rendered)
+                links = [rendered.index('href="work/' + project + '/index.html" class="home-project-card')
+                         for project in ("suvoda", "agricover", "elifinty", "sanopass", "benefit")]
+                self.assertEqual(links, sorted(links))
+                self.assertIn('data-editor-section="showcase"', model.render(document, language, preview=True))
+
     def test_new_case_study_draft_and_listing_generation(self):
         document = model.create_case_study("new-test-case", "New test case")
         self.assertTrue(model.content_path("new-test-case").is_file())
         self.assertFalse((self.root / "work/new-test-case/index.html").exists())
+        self.assertNotIn("/work/new-test-case/", model.render_sitemap())
         self.assertIn("Choose video in the editor", model.render(document, "ro", preview=True))
         edits = copy.deepcopy(model.editable_values(document))
         edits["fields"]["hero.text-5"] = {"ro": "Client test", "en": "Test client"}
@@ -375,12 +415,13 @@ class EditorTests(unittest.TestCase):
         self.assertIn('href="/en/work/new-test-case/"', listing)
         self.assertIn("Test summary", listing)
         self.assertIn("Test client", listing)
+        self.assertIn("https://furtuna.ro/en/work/new-test-case/", model.read_file(self.root / "sitemap.xml"))
         with self.assertRaises(model.ConflictError):
             model.create_case_study("new-test-case", "Another project")
         with self.assertRaises(model.ConflictError):
             model.create_case_study("suvoda", "Another project")
 
-    def test_prototype_edits_update_runtime_and_gallery_without_rewriting_detail_shell(self):
+    def test_prototype_edits_update_static_pages_runtime_and_gallery(self):
         import playground_content
 
         document = model.load_document("prototype-interaction-study")
@@ -396,9 +437,11 @@ class EditorTests(unittest.TestCase):
         self.assertIn("Updated prototype description", model.read_file(self.root / "scripts/script.js"))
         self.assertIn("Updated Govee label", model.read_file(self.root / "en/playground/index.html"))
         self.assertNotIn("Updated Govee label", model.read_file(self.root / "playground/index.html"))
+        self.assertIn("Updated prototype description", model.read_file(self.root / "en/playground/interaction-study/index.html"))
+        self.assertNotIn("Updated prototype description", model.read_file(self.root / "playground/interaction-study/index.html"))
         self.assertEqual(detail, model.read_file(self.root / "playground/detail/index.html"))
 
-    def test_prototype_draft_uses_current_copy_and_original_item_route(self):
+    def test_prototype_draft_uses_current_copy_and_canonical_item_route(self):
         document = model.load_document("prototype-interaction-study")
         edits = copy.deepcopy(model.editable_values(document))
         edits["fields"]["hero.title"]["en"] = "Draft prototype title"
@@ -410,8 +453,53 @@ class EditorTests(unittest.TestCase):
         payload = {"project": document["project"], "revision": model.revision(document["project"]), "edits": edits, "language": "en"}
         status, result, _ = self.request("POST", "/__editor/api/preview", payload)
         self.assertEqual(status, 200)
-        self.assertIn("&item=interaction-study", result["url"])
+        self.assertTrue(result["url"].startswith("/en/playground/interaction-study/?editor-preview="))
         self.assertEqual(self.request("GET", result["url"])[0], 200)
+
+    def test_sitemap_and_page_metadata_agree_for_all_public_routes(self):
+        from import_pages import Tree
+        from seo import ORIGIN, route_paths
+
+        sitemap = ElementTree.fromstring(model.render_sitemap())
+        sitemap_urls = {node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        canonicals = set()
+        for item in model.list_documents():
+            if item["draft"]:
+                continue
+            document = model.load_document(item["id"])
+            paths = route_paths(model.output_paths(document))
+            for language in ("ro", "en"):
+                with self.subTest(page=item["id"], language=language):
+                    page = model.render(document, language)
+                    tree = Tree(page)
+                    canonical = ORIGIN + paths[language]
+                    self.assertNotIn(canonical, canonicals)
+                    canonicals.add(canonical)
+                    links = [node.attrs for node in tree.nodes if node.tag == "link"]
+                    self.assertEqual([link["href"] for link in links if link.get("rel") == "canonical"], [canonical])
+                    self.assertEqual({link["hreflang"]: link["href"] for link in links if "hreflang" in link},
+                                     {"ro": ORIGIN + paths["ro"], "en": ORIGIN + paths["en"], "x-default": ORIGIN + paths["ro"]})
+                    script = next(node for node in tree.nodes if node.attrs.get("type") == "application/ld+json")
+                    schema = json.loads(page[script.open_end:script.close_start])
+                    self.assertTrue(any(node.get("url") == canonical and node.get("inLanguage") == language for node in schema["@graph"]))
+                    self.assertNotIn('content="noindex', page)
+                    if item["kind"] == "playground-item":
+                        heading = next(node for node in tree.nodes if "data-playground-detail-title" in node.attrs)
+                        media = next(node for node in tree.nodes if node.tag in {"img", "video"} and "playground-detail-media" in node.classes)
+                        self.assertTrue(page[heading.open_end:heading.close_start].strip())
+                        self.assertTrue(media.attrs["src"])
+        self.assertEqual(canonicals, sitemap_urls)
+        self.assertEqual(model.render_sitemap(), model.read_file(self.root / "sitemap.xml"))
+
+    def test_crawler_files_and_legacy_detail_route(self):
+        self.start_server()
+        status, robots, _ = self.request("GET", "/robots.txt")
+        self.assertEqual(status, 200)
+        self.assertIn(b"Sitemap: https://furtuna.ro/sitemap.xml", robots)
+        self.assertEqual(self.request("GET", "/sitemap.xml")[0], 200)
+        status, page, _ = self.request("GET", "/playground/detail/?item=interaction-study")
+        self.assertEqual(status, 200)
+        self.assertIn(b'content="noindex, follow"', page)
 
     def test_creation_api_does_not_publish_incomplete_case(self):
         self.start_server()

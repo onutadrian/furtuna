@@ -3,7 +3,6 @@
   "project": "prototype-hero-prototype",
   "name": "Projects with testimonials",
   "kind": "playground-item",
-  "virtual": true,
   "item_slug": "hero-prototype",
   "gallery_originals": {
     "ro": {
@@ -34,12 +33,12 @@
     "content/pages/playground.json"
   ],
   "outputs": {
-    "ro": "playground/detail/index.html",
-    "en": "en/playground/detail/index.html"
+    "ro": "playground/hero-prototype/index.html",
+    "en": "en/playground/hero-prototype/index.html"
   },
   "shells": {
-    "ro": "pages/prototype-hero-prototype.ro.html",
-    "en": "pages/prototype-hero-prototype.en.html"
+    "ro": "pages/prototype.ro.html",
+    "en": "pages/prototype.en.html"
   },
   "seo": {
     "ro": {

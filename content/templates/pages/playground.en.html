@@ -66,6 +66,14 @@
 <body data-barba="wrapper">
 
     <div data-barba="container" data-barba-namespace="playground">
+        <script>
+            (() => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.protocol === 'file:') return;
+                const page = document.currentScript.parentElement;
+                page.classList.add('is-webgl-pending');
+                setTimeout(() => page.classList.replace('is-webgl-pending', 'is-webgl-fallback'), 2500);
+            })();
+        </script>
 
         <div class="cookies-wrapper">
             <div class="_content">

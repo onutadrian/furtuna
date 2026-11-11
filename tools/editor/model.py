@@ -11,6 +11,8 @@ import tempfile
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
+from seo import ORIGIN, enrich_head, route_paths, sitemap_xml
+
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content" / "agricover.json"
@@ -48,6 +50,12 @@ def load_document(project="agricover"):
 
 def output_paths(document):
     return {language: Path(path) for language, path in document.get("outputs", OUTPUTS).items()}
+
+
+def render_sitemap(overrides=None):
+    published = {item["id"]: load_document(item["id"]) for item in list_documents() if not item["draft"]}
+    published.update(overrides or {})
+    return sitemap_xml(route_paths(output_paths(document)) for document in published.values() if not document.get("virtual"))
 
 
 def list_documents():
@@ -254,14 +262,18 @@ def render(document, language, preview=False, related=None):
     if document.get("body_scaffolds") and (fixed_layout(document) or original_structure == [(item["id"], item["template"]) for item in document["sections"]]):
         body = substitute(read_file(TEMPLATES / document["body_scaffolds"][language]), fragments)
     settings = document["seo"][language]
+    paths = route_paths(outputs)
     shell_values = {
         "case_study": body,
         "seo.title": html.escape(settings["title"], quote=True),
         "seo.description": html.escape(settings["description"], quote=True),
-        "seo.image": html.escape("https://furtuna.ro" + settings["image"], quote=True),
+        "seo.image": html.escape(ORIGIN + settings["image"], quote=True),
+        "seo.ro_path": html.escape(paths["ro"], quote=True),
+        "seo.en_path": html.escape(paths["en"], quote=True),
     }
     shell = document.get("shells", {}).get(language, "agricover." + language + ".html")
-    return substitute(read_file(TEMPLATES / shell), shell_values)
+    page = substitute(read_file(TEMPLATES / shell), shell_values)
+    return enrich_head(page, document, language, paths, preview)
 
 
 def fixed_layout(document):
@@ -371,6 +383,10 @@ def save_document(document, expected_revision):
         outputs[ROOT / "scripts/script.js"] = generated_script(related).encode("utf-8")
         gallery = load_document("playground")
         outputs.update({ROOT / path: render(gallery, language, related=related).encode("utf-8") for language, path in output_paths(gallery).items()})
+    sitemap = render_sitemap(related).encode("utf-8")
+    sitemap_path = ROOT / "sitemap.xml"
+    if not sitemap_path.is_file() or sitemap_path.read_bytes() != sitemap:
+        outputs[sitemap_path] = sitemap
     outputs[content_path(project)] = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     backup = ROOT / "tools" / "editor" / ".local" / "history" / timestamp
@@ -398,12 +414,17 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Check generated pages without writing anything.")
     parser.add_argument("--project", default="agricover", help="Page identifier, or 'all'.")
     arguments = parser.parse_args()
-    documents = [load_document(item["id"]) for item in list_documents() if not item["draft"]] if arguments.project == "all" else [load_document(arguments.project)]
+    documents = [load_document(item["id"]) for item in list_documents() if not item["draft"] or item["kind"] == "playground-item"] if arguments.project == "all" else [load_document(arguments.project)]
     changed = [str(path) for document in documents if not document.get("virtual") for language, path in output_paths(document).items() if not (ROOT / path).is_file() or read_file(ROOT / path) != render(document, language)]
-    if any(document.get("virtual") for document in documents) and (ROOT / "content/playground-source.json").is_file():
+    if any(document.get("kind") == "playground-item" for document in documents) and (ROOT / "content/playground-source.json").is_file():
         from playground_content import generated_script
         if generated_script() != read_file(ROOT / "scripts/script.js"):
             changed.append("scripts/script.js")
+    if arguments.project == "all":
+        sitemap = render_sitemap({document["project"]: document for document in documents})
+        sitemap_path = ROOT / "sitemap.xml"
+        if not sitemap_path.is_file() or read_file(sitemap_path) != sitemap:
+            changed.append("sitemap.xml")
     if arguments.check:
         if changed:
             parser.exit(1, "Generated pages differ: " + ", ".join(changed) + "\n")
@@ -419,4 +440,6 @@ if __name__ == "__main__":
         if arguments.project == "all" and (ROOT / "content/playground-source.json").is_file():
             from playground_content import generated_script
             atomic_write(ROOT / "scripts/script.js", generated_script().encode("utf-8"))
+        if arguments.project == "all":
+            atomic_write(sitemap_path, sitemap.encode("utf-8"))
         print("Generated {} documents. Nothing has been committed or published.".format(len(documents)))
