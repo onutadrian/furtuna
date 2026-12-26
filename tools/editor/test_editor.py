@@ -4,6 +4,7 @@ import copy
 from http.client import HTTPConnection
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import threading
@@ -153,6 +154,24 @@ class EditorTests(unittest.TestCase):
         self.assertNotIn('rel="canonical"', preview)
         self.assertIn("ScrollTrigger.min.js", preview)
         self.assertEqual(original, model.revision())
+
+    def test_analytics_uses_only_furtuna_stream_and_stays_out_of_previews(self):
+        tracked_pages = 0
+        for item in model.list_documents():
+            document = model.load_document(item["id"])
+            for language in ("ro", "en"):
+                with self.subTest(page=item["id"], language=language):
+                    page = model.render(document, language)
+                    ids = set(re.findall(r"\bG-[A-Z0-9]{6,}\b", page))
+                    if ids:
+                        tracked_pages += 1
+                        self.assertEqual(ids, {"G-LMGRK8FTS6"})
+                        self.assertEqual(page.count("googletagmanager.com/gtag/js?id=G-LMGRK8FTS6"), 1)
+                        self.assertEqual(page.count("gtag('config', 'G-LMGRK8FTS6')"), 1)
+                    preview = server.preview_html(document, language)
+                    self.assertNotIn("googletagmanager.com", preview)
+                    self.assertNotIn("gtag(", preview)
+        self.assertGreater(tracked_pages, 0)
 
     def test_inline_edit_bindings_exist_only_in_preview(self):
         document = model.load_document()

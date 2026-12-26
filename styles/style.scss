@@ -514,9 +514,9 @@ body {
     }
 }
 
-// The 1440px editorial grid is shared by the home header, content and footer.
+// Keep the shared header aligned with the 1440px home grid on every page.
 .home-page .width-limiter-home,
-.header-wrapper--home .width-limiter-home {
+.header-wrapper > .width-limiter-home {
     width: calc(100% - clamp(2rem, 6vw, 6rem));
     max-width: 90rem;
     padding: 0;
